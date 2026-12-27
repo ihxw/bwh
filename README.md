@@ -30,3 +30,9 @@ cp -a dist/. /var/www/bwh-aff-site/
 - 站点规范域名：`astro.config.mjs`
 
 套餐价格、库存和服务条件会变化，发布前应核对官方信息。推广链接和披露文案也应保持准确。
+
+## 文章
+
+- `src/pages/articles/bwh-2026-coupon-guide.astro`：优惠码核验与付款周期
+- `src/pages/articles/bwh-2026-vps-selection.astro`：用途、线路与运维成本
+- `src/pages/articles/index.astro`：文章目录
