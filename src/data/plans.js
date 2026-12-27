@@ -1,4 +1,6 @@
 import catalog from './catalog.json';
+import {locations} from './lines';
+export {locations};
 
 export const updated = catalog.date;
 export const catalogChanged = catalog.catalogChanged || updated;
@@ -10,35 +12,12 @@ export const traffic = gb => gb % 1000 ? gb+' GB' : gb/1000+' TB';
 export const ram = p => Math.round(p.ram/1024)+' GB';
 export const path = p => '/plans/'+p.id+'/';
 
-export const locations = {
-  USCA_6:['洛杉矶 DC6','电信 CN2 GIA、移动 CMIN2、联通 Premium'],
-  USCA_9:['洛杉矶 DC9','AMD + NVMe，CN2 GIA、CMIN2、联通 Premium'],
-  USCA_5:['洛杉矶 DC5','SLA、CN2 GIA、CMIN2、联通 Premium'],
-  USCA_2:['洛杉矶 DC2','三网互联，普通线路'],
-  USCA_FMT:['弗里蒙特','美西本地互联'],
-  USCA_SJC5:['圣何塞','CN2 GIA、CMIN2、联通 Premium'],
-  USNY_6:['纽约 DC6','纽约本地互联'],
-  USNY_8:['纽约 DC8','CN2 GIA、CMIN2、联通 Premium'],
-  CABC_1:['温哥华 DC1','加拿大本地互联'],
-  CABC_6:['温哥华 DC6','CN2 GIA、CMIN2、联通 Premium'],
-  JPTY_1:['东京 DC1','SoftBank、China Direct'],
-  JPTY_8:['东京 DC8','CN2 GIA 互联'],
-  JPOS_1:['大阪 DC1','SoftBank 互联'],
-  JPOS_6:['大阪 DC6','CN2 GIA 互联'],
-  HK_8:['香港 DC8','CN2 GIA、中国移动互联'],
-  SG_8:['新加坡 DC8','电信 CN2 GIA、移动 CMIN2'],
-  AEDXB_1:['迪拜','阿联酋 DU 与 Etisalat 本地互联'],
-  EUNL_1:['阿姆斯特丹 DC1','CTGNet、CMIN2、联通 Premium'],
-  EUNL_2:['阿姆斯特丹 DC2','欧洲本地互联'],
-  EUNL_9:['阿姆斯特丹 DC9','联通 Premium 互联']
-};
-
 export const groups = {
-  basic:['Basic KVM','外贸展示站','主要读者在北美或欧洲，站点又能缓存时，先把预算用在内存和备份上。洛杉矶 DC2 有三网互联，不能套用 DC9 的测速。','basic'],
-  pro:['CN2 GIA-E','跨境线路与电商','对应官方 E-Commerce 系列。做平台订单同步、海外仓对接或跨境建站，可先比较洛杉矶 DC6 和 DC9。东京 DC1 和大阪 DC1 属于另一种路由，别把整个系列都当成相同的 GIA 线路。','routes'],
+  basic:['Basic KVM','外贸展示站','主要读者在北美或欧洲，站点又能缓存时，先把预算用在内存和备份上。洛杉矶 DC2 列有电信 ChinaNet、联通互联和移动互联，适合先验证买家访问速度。','basic'],
+  pro:['CN2 GIA-E','跨境线路与电商','对应官方 E-Commerce 系列。做平台订单同步、海外仓对接或跨境建站，可先比较洛杉矶 DC6 和 DC9 的电信 CN2 GIA、联通 Premium 和移动 CMIN2 互联。东京 DC1 有 SoftBank 和 China Direct，大阪 DC1 有 SoftBank。','routes'],
   sla:['E-Commerce SLA','订单系统','固定在洛杉矶 DC5，适合需要书面可用率承诺、持续使用 CPU 的服务。更换到其他地区的灵活性较低。','sla'],
   HK_8:['香港 Ultra','华南访客','适合频繁提交表单、订单查询等需要多次往返的应用。香港的月流量额度相对紧张，图片和视频宜独立分发。','asia'],
-  JPTY_8:['东京 Ultra','日本业务','适合需要东京落地且依赖 CN2 GIA 互联的业务。若只为接近日本用户，可先比较 E-Commerce 的东京 DC1，两者线路不同。','asia'],
+  JPTY_8:['东京 Ultra','日本业务','适合需要东京落地且依赖 CN2 GIA 互联的业务。若只为接近日本用户，可先比较 E-Commerce 的东京 DC1，它提供 SoftBank 和 China Direct 互联。','asia'],
   JPOS_6:['大阪 Ultra','日本低延迟','适合关西用户或数据库也在大阪的应用。与东京 Ultra 比价时，要把应用到数据库的距离也算进去。','asia'],
   SG_8:['新加坡 Ultra','东南亚业务','面向新加坡及周边市场，优先考虑有当地用户或上游接口的应用。国内访客较多时应单独检查晚高峰的去程。','singapore'],
   dubai:['Dubai VPS','中东业务','阿联酋本地 DU、Etisalat 互联是主要卖点。若同时服务其他地区，可与支持迪拜的 E-Commerce 比较流量和付款周期。','dubai']

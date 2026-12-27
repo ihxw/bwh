@@ -2,7 +2,7 @@ import {samples} from './benchmarks';
 
 // 摘要直接从对应样本取值，避免把不同测试端点的延迟和吞吐量拼在一起。
 const read=(id,caption,point,column)=>{
- const data=samples[id].tables.find(t=>t.caption.startsWith(caption));
+ const data=samples[id].tables.find(t=>t.kind==='network'&&!t.route&&t.caption.startsWith(caption));
  const value=data?.rows.find(r=>r[0]===point)?.[column];
  if(value==null)throw new Error('Missing network measurement '+[id,caption,point,column].join(' / '));
  return String(value);

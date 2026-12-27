@@ -1,0 +1,41 @@
+---
+import {lines} from '../data/lines';
+const {article}=Astro.props;
+const groups=new Map();
+for(const code of article.datacenters){
+ const route=lines[code].brief;
+ if(!groups.has(route))groups.set(route,[]);
+ groups.get(route).push(code);
+}
+---
+{(groups.size>0||article.key==='limited')&&<aside class="article-lines" id="lines" aria-labelledby="lines-title">
+  <div class="split">
+    <h2 id="lines-title">{article.key==='limited'?'常规机房互联与限量样机回程':'本文机房的官方互联'}</h2>
+    <a href="/datacenters/#line-key">线路说明 →</a>
+  </div>
+  {Array.from(groups).map(([route,codes])=>
+    <div class="connection">
+      <div>{codes.map((code,i)=><>{i>0&&'、'}<a href={'/datacenters/#'+code}>{lines[code].name}</a></>)}</div>
+      <div>{route}</div>
+    </div>)}
+  {article.key==='basic'&&<p>洛杉矶 DC9 用于对照，Basic 的洛杉矶机房为 DC2。</p>}
+  {article.key==='limited'&&<p>上方为常规机房对照。12 月 24 日晚间，MEGABOX PRO 返回广东电信和移动的探测均显示 CN2 GIA，广东联通显示 AS10099 → AS9929。此处仅指当晚样机，未确认常规机房编号。</p>}
+  {article.key==='roundup'&&<p>MINIBOX 的监测窗口未提供可核实的机房编号，单独列示丢包数据。</p>}
+  {article.key==='singapore'&&<p>早期测试机迁入的 SG_1 标注 CN2 GIA，其测速与 SG_8 分开列出。</p>}
+  {article.key!=='limited'&&<p>具体去回程随地区和运营商变化。<a href="/datacenters/#network-samples">查本地三网回程与速度 →</a></p>}
+</aside>}
+<style>
+ .article-lines{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:white;clear:both;font-size:14px}
+ .article-lines h2{font-size:18px;margin:0}
+ .split{gap:8px;flex-wrap:wrap;margin-bottom:8px}
+ .connection{display:grid;grid-template-columns:minmax(145px,32%) 1fr;gap:16px;padding:7px 0;border-bottom:1px solid #e8edf6}
+ .connection a{font-weight:600}
+ .article-lines p{font-size:13px;margin:10px 0 0;line-height:1.7;color:#4a6382}
+ @media(max-width:600px){
+ .article-lines{padding:12px 14px}
+ .connection{display:block}
+ .connection>div+div{margin-top:3px}
+ .article-lines h2{font-size:17px}
+ .split a{font-size:13px}
+ }
+</style>

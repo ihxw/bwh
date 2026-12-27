@@ -3,7 +3,7 @@ import {plans,path,cycles,traffic,money,catalogChanged,planChanged} from './plan
 import {centers} from './datacenters';
 
 export const siteName='BWH VPS 指南';
-const edition='2026-12-27T10:23:03+08:00';
+const edition='2026-12-27T11:08:02+08:00';
 const latest=(one,two)=>one>two?one:two;
 const planEdition=latest(catalogChanged,edition);
 const productEdition=p=>latest(planChanged(p.id),edition);

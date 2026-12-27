@@ -21,12 +21,23 @@ const products={
  platform:[88,89,173],export:[45,88,89,165],hangzhou:[88,89],routes:[88,89],asia:[95,108,134],sla:[88,165],
  singapore:[173,175],basic:[45,46,47,48,49],dubai:[88,89,115,116],operations:[89],limited:[45]
 };
+// 只列文中涉及的在售机房。旧机房与限量样机单列在对应记录里。
+const articleDC={
+ platform:['SG_8','USCA_6','USCA_9','JPTY_1','JPOS_1','EUNL_9'],
+ export:['EUNL_2','EUNL_1','USNY_8','USCA_6','USCA_9'],
+ hangzhou:['JPTY_1','JPOS_1','USCA_6','USCA_9','EUNL_9','EUNL_2'],
+ routes:['USCA_6','USCA_9','USCA_SJC5','CABC_6','USNY_8','JPTY_1','JPTY_8'],
+ asia:['HK_8','JPTY_8','JPOS_6','JPTY_1','JPOS_1'],sla:['USCA_5'],singapore:['SG_8'],
+ limited:['USCA_2','USCA_5','USCA_9'],
+ basic:['USCA_2','USCA_FMT','CABC_1','USNY_6','EUNL_2','USCA_9'],dubai:['AEDXB_1'],
+ roundup:['HK_8','USCA_9']
+};
 export const articles = [
  ['platform','bwh-platform-network','平台店铺选线','跨境电商只需要优质线路，怎么选搬瓦工 VPS？','不建独立站，如何为平台上新、订单同步和海外仓选线路？结合上传、下载、延迟和重传判断。',89],
  ['export','bwh-export','外贸独立站','外贸独立站怎么选搬瓦工机房？欧美询盘站与跨境商城对比','用欧美询盘站和跨境商城两个场景，比较线路和全年账单。',88],
  ['hangzhou','bwh-hangzhou-network','跨境数据同步','搬瓦工 15 个机房实测对比，杭州同步海外订单要等多久？','从杭州阿里云到东京、洛杉矶、荷兰等地，查看 Ping、iPerf3 与 HTTP 下载结果，估算库存接口等待时间。',89],
  ['operations','bwh-store-operations','店铺运维','搬瓦工 KiwiVM 自动备份、快照与客服工单怎么用？','用一次支付插件升级，说明 KiwiVM 的自动备份、快照和客服分工。',89],
- ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','对照 DC6、DC9 和东京 DC1 的三网延迟、上传、下载与重传，另有两台洛杉矶样机的硬件测试。',88],
+ ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','对照 DC6、DC9 和东京 DC1 的三网延迟、上传、下载与重传，另有两台洛杉矶样机的 TCP、UDP 回程与硬件测试。',88],
  ['asia','bwh-asia','亚太评测','香港、东京、大阪 Ultra，哪些访问值得多花钱？','对比浙江三网下载、香港和大阪的双向速度、东京丢包率与 YABS 跑分。',95],
  ['sla','bwh-dc5-sla','性能与保障','搬瓦工 DC5 SLA 评测，和普通电商款一年差多少？','查看 DC5 对国内三网的双向测速和 NQ 硬件成绩，核对持续使用规则与 SLA 补偿。',165],
  ['singapore','bwh-singapore','新加坡评测','搬瓦工新加坡 SG8 评测，晚高峰下载和白天差多少？','比较上海移动昼夜上传下载、京沪粤三网重传和 6 核机器的跑分。',173],
@@ -38,8 +49,8 @@ export const articles = [
  ['selection','bwh-2026-vps-selection','购买入门','首次购买 BWH VPS，如何选线路和估算运维成本？','判断业务是否适合自管 VPS，了解开通后的维护工作。']
 ].map(([key,slug,tag,title,desc,pid])=>{
   const [published,topic,answer]=meta[key];
-  const revision=['coupon','operations'].includes(key)?'2026-12-27T09:36:19+08:00':'2026-12-27T10:23:03+08:00';
+  const revision=key==='coupon'?'2026-12-27T09:36:19+08:00':'2026-12-27T11:08:02+08:00';
   const modified=[revision,...(products[key]||[pid].filter(Boolean)).map(planChanged)].sort().at(-1);
-  return {key,slug,tag,title,desc,pid,url:'/articles/'+slug+'/',published,modified,topic,answer};
+  return {key,slug,tag,title,desc,pid,datacenters:articleDC[key]||[],url:'/articles/'+slug+'/',published,modified,topic,answer};
 });
 export const guide = key => articles.find(a=>a.key===key);

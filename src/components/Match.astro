@@ -1,11 +1,12 @@
 ---
+import {lineChoices} from '../data/lines';
 import {groups,cycles,affiliate} from '../data/plans';
 ---
 <section data-no-markdown id="budget" aria-label="按预算找套餐">
  <div class="panel">
   <div>
    <h2>按预算找一款</h2>
-   <p>按用途和最低配置，推荐单次付款最少的可选方案。</p>
+   <p>按用途、官方互联和最低配置，推荐单次付款最少的可选方案。</p>
    <form action="/plans/" id="quick">
     <label>主要用途<select name="group">
       {Object.entries(groups).map(([key,[series,use]])=><option value={key} selected={key==='pro'}>{use} · {series}</option>)}
@@ -15,24 +16,29 @@ import {groups,cycles,affiliate} from '../data/plans';
       {Object.entries(cycles).map(([key,title])=><option value={key} selected={key==='3'}>{title}</option>)}
     </select></label>
     <label>最低内存<select name="ram">{[2,4,8,16,32,64].map(size=><option value={size}>{size} GB</option>)}</select></label>
+    <label class="line-select">所需线路 / 互联<select name="line">
+      <option value="">不限线路</option>
+      {Object.entries(lineChoices).map(([value,label])=><option value={value}>{label}</option>)}
+    </select></label>
     <button class="btn light">查看全部匹配方案 →</button>
    </form>
   </div>
   <div id="quick-result" aria-live="polite" hidden>
    <small>符合条件的最低首付</small>
-   <h3></h3><b class="price"></b><p class="spec"></p><p class="reason"></p>
+   <h3></h3><b class="price"></b><p class="spec"></p><p class="selection"></p><p class="reason"></p>
    <div class="actions"><a class="btn" target="_blank" rel="sponsored nofollow noopener" href={affiliate()}>官网购买 ↗</a><a class="more" href="/plans/">查看详情 →</a></div>
   </div>
  </div>
 </section>
 <script>
+ import {availableAt,shortLines,groupedLines} from '../data/lines';
  import {plans,cycles,money,path,ram,traffic,affiliate} from '../data/plans';
  const form=document.querySelector<HTMLFormElement>('#quick')!;
  const box=document.querySelector<HTMLElement>('#quick-result')!;
  function recommend(){
-   const {group,cycle,budget,ram:min}=Object.fromEntries(new FormData(form)) as Record<string,string>;
+   const {group,line,cycle,budget,ram:min}=Object.fromEntries(new FormData(form)) as Record<string,string>;
    const m=Number(cycle);
-   const choices=plans.filter(p=>p.group===group&&Math.round(p.ram/1024)>=+min&&p.periods.includes(m))
+   const choices=plans.filter(p=>p.group===group&&Math.round(p.ram/1024)>=+min&&p.periods.includes(m)&&availableAt(p,m,null,line).length)
      .sort((a,b)=>a.prices[m]-b.prices[m]);
    const p=choices[0];
    const ok=p&&(!budget||p.prices[m]<=Math.round(+budget*100));
@@ -41,7 +47,10 @@ import {groups,cycles,affiliate} from '../data/plans';
    box.querySelector('h3')!.textContent=ok?p.title:p?'可以调整单次预算':'试试其他周期或配置';
    box.querySelector('b')!.textContent=ok?money(p.prices[m])+' / '+cycles[m]:'';
    box.querySelector('.spec')!.textContent=ok?p.cpu+' 核 · '+ram(p)+' 内存 · '+traffic(p.traffic)+' 月流量':'';
-   box.querySelector('.reason')!.textContent=ok?p.note:p?'符合配置的最低报价是 '+money(p.prices[m])+'，超出预算 '+money(p.prices[m]-Math.round(+budget*100))+'。可比较其他系列或周期。':'该系列没有符合当前内存和付款周期的报价。迪拜独立款只收录月付。';
+   const codes=ok?availableAt(p,m,null,line):[];
+   box.querySelector('.selection')!.textContent=ok?
+    (line?groupedLines(codes).map(g=>g.places.join('、')+' · '+g.network).join(' / '):shortLines(codes)):'';
+   box.querySelector('.reason')!.textContent=ok?p.note:p?'符合配置的最低报价是 '+money(p.prices[m])+'，超出预算 '+money(p.prices[m]-Math.round(+budget*100))+'。可比较其他系列或周期。':'该系列没有同时符合线路、内存和付款周期的报价。迪拜独立款只收录月付。';
    box.querySelector<HTMLElement>('.actions')!.hidden=!ok;
    if(ok){
      box.querySelector<HTMLAnchorElement>('a.btn')!.href=affiliate(p.id);
@@ -59,6 +68,8 @@ import {groups,cycles,affiliate} from '../data/plans';
  #quick-result{background:var(--ice);border-radius:12px;padding:24px}
  p{font-size:14px}
  .actions{margin-top:18px}
- form button{grid-column:1/-1}
+ form button,.line-select{grid-column:1/-1}
+ .selection{color:#163e9e;font-weight:600}
+ .selection:empty{display:none}
  @media(max-width:780px){.panel{grid-template-columns:1fr;padding:16px;gap:14px}.panel>div{min-width:0}#quick-result{padding:16px}}
 </style>

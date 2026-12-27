@@ -13,11 +13,19 @@ cp -a dist/. /var/www/bwh-aff-site/
 
 只修改文章可跳过 catalog。价格使用北京时间的快照，页面不向商家发起后台请求。更新时检查 catalog.json 的差异，特别是下架产品、价格、机房和新增 PID。删除页面时也需处理线上旧路径。Nginx 配置在 /etc/nginx/sites-available/bwh-aff-site。
 
-- scripts/catalog.py 按 PID 合并 [官方目录](https://bwh88.net/order/catalog.json) 中的机房、价格和缺货状态。金额为美元分。另读 [迪拜独立产品页](https://bwh88.net/dubai-vps.php) 的月价，独立页未提供逐机房库存。
-- src/data/plans.js 维护系列、机房中文标签、套餐点评和推广链接。购买只按[官方镜像规则](https://bwh88.net/kb.php?action=displayarticle&id=28)传 aff 和 pid，周期和机房由读者在购物车选择。
+- scripts/catalog.py 按 PID 合并 [官方目录](https://bwh88.net/order/catalog.json) 中的机房、价格、网络互联、设施和缺货状态。金额为美元分。另读 [迪拜独立产品页](https://bwh88.net/dubai-vps.php) 的月价，独立页未提供逐机房库存。
+- src/data/plans.js 维护系列、套餐点评和推广链接。购买只按[官方镜像规则](https://bwh88.net/kb.php?action=displayarticle&id=28)传 aff 和 pid，周期和机房由读者在购物车选择。
 - src/data/articles.js 维护文章列表。带 pid 的条目从 src/reviews/ 加载同名 Markdown。三篇早期文章保留原 Astro 路径。
-- src/pages/plans/ 生成列表与详情。src/components/Match.astro 按用途、单次预算、付款周期与最低内存筛选。
+- src/pages/plans/ 生成列表与详情。src/components/Match.astro 按用途、官方互联、单次预算、付款周期与最低内存筛选。
 - 价格或配置改变后，检查文章中的例子、首页精选和相邻产品说明，重新构建。未设置定时任务。
+
+## 机房网络和实际路由
+
+- `src/data/lines.js` 从 `catalog.json` 的 `networks` 读取每个机房的互联。维护机房名、运营商分类、常见 AS 编号和筛选项时，核实原目录的 `locations[].datacenters[].desc`。未分列三网就保留本地或国际互联。AS 编号只用于解释名称。
+- `/plans/?line=cn2-gia` 可按线路查价。与 `dc` 或 `cycle` 一起使用时，同一个机房在该周期必须可选且列有相应互联。当前筛选支持 `cn2-gia`、`ctgnet`、`chinanet`、`premium`、`cmin2`、`softbank`、`china-direct`、`uae`、`local`。迪拜独立系列库存未知。
+- `src/data/probes.js` 记录 TCPQuality 报告编号、实测日期和 IPv4 样本。延迟、探测丢包率和线路按地区及电信、联通、移动排序，上传与下载单独按测速端点整理。原始标签 `failed` 只表示未识别线路。定期核对零丢包计数和测速单位。
+- `src/data/observed.js` 和 `src/data/netquality.js` 按报告分别保存去程、回程、协议及节点。表格的 `route: true` 区分线路和测速。客户端测速方向与 VPS 发送接收相反。
+- `src/data/pathExamples.js` 用文章、报告和行名引用样本，每个链接定位到相应报告。机房表、套餐页及 `plans.json` 的 `routeSample` 来自相同记录，可以通过 `id` 在 `benchmarks.json` 查找原表。历史限量套餐需保留提示。
 
 ## 编辑记录
 
@@ -26,9 +34,11 @@ NodeSeek 公开索引中的帖子编号供复核。数据均为第三方观察�
 | 选题 | 帖号 |
 | --- | --- |
 | 杭州十五机房与郑州三网回程 | 945932、942908 |
-| 广东电信、广东联通、DC6 与 DC9 跑分 | 943221、939065、1097051、1105481 |
+| 广东电信、广东联通、DC6 与 DC9 回程和跑分 | 943221、939065、931644、866574、1097051、1105481 |
 | 香港、大阪、亚太样机 | 615014、1070191、711928、715179 |
 | 新加坡 | 1078593、763580 |
+| TCPQuality 北美、荷兰 | 1099245、1141829、1146844、952311（The Amsterdam Plan） |
+| TCPQuality 香港、日本、新加坡 | 867503、938434、1080894、1054248 |
 | DC5 SLA | 707928 |
 | MEGABOX PRO | 1153690 |
 | DC2、迪拜电商系列 | 594371、594894 |

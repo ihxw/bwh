@@ -15,7 +15,7 @@ export function asMarkdown(html,canonical){
   });
   md.addRule('summary',{
     filter:'summary',
-    replacement:(s,n)=>n.parentNode.id==='results'?'':'\n\n### '+s.trim()+'\n\n'
+    replacement:(s,n)=>n.parentNode.id==='results'?'':n.parentNode.classList.contains('evidence')?' **'+s.trim().replace(/^查看/,'')+'** ':'\n\n### '+s.trim()+'\n\n'
   });
   md.addRule('cells',{
     filter:['th','td'],

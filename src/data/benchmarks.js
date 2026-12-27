@@ -1,3 +1,5 @@
+import {netQuality,networkNote} from './netquality';
+import {observed} from './observed';
 import {netTable,networkReports,networkTables,zhejiangContext} from './network';
 // 仅保留公开样本中的数值，按工具区分。每份数据都指明来源编号、样机和测量范围。
 const table = (caption, headings, rows) => ({kind:'hardware',caption,headings,rows});
@@ -96,10 +98,14 @@ const reports = {
     ])],
     caveat:'仅为一次末跳读数，无法推算晚高峰平均延迟。东京样本为 JPTY_1，不能套用到东京 Ultra。'
   },
-  dc6:nq('洛杉矶 DC6 · 两核样机',1097051,'2026-12-01 14:22 CST','Intel Xeon Sierra Forest，2 核、2.0 GB 内存、系统识别磁盘 38G。',
+  dc6:{...nq('洛杉矶 DC6 · 两核样机',1097051,'2026-12-01 14:22 CST','Intel Xeon Sierra Forest，2 核、2.0 GB 内存、系统识别磁盘 38G。',
     ['737.96','1443.93'],[500,952],[['11.0','10.9'],[166,79.5],[756,948],[2583,1930]]),
-  dc9:nq('洛杉矶 DC9 · 两核样机',1105481,'2026-12-04 10:40 CST','AMD EPYC Genoa，2 核、2.0 GB 内存、系统识别磁盘 38G。',
+    method:'NodeQuality、NetQuality',caveat:networkNote
+  },
+  dc9:{...nq('洛杉矶 DC9 · 两核样机',1105481,'2026-12-04 10:40 CST','AMD EPYC Genoa，2 核、2.0 GB 内存、系统识别磁盘 38G。',
     ['3467.78','6761.17'],[966,1735],[[20.8,26.8],[353,327],[1401,2398],[7915,5835]]),
+    method:'NodeQuality、NetQuality',caveat:networkNote
+  },
   dc5:{...nq('洛杉矶 DC5 · E-Commerce SLA',707928,'2026-04-30 13:03 CST','AMD EPYC Genoa，3 核、2.0 GB 内存、系统识别磁盘 39G。',
     ['3625.93','10669.17'],null,[[26.6,35.5],[413,372],[2490,2447],[10296,6282]],'Crystal'),
     method:'NodeQuality、融合怪',caveat:'测速和硬件采集分属同帖两轮测试。未列丢包率。苏州移动接收仅 0.07 Mbps，自动测速点的延迟也偏高，均保留原值。SLA 不保证这些节点的速度。'
@@ -161,14 +167,14 @@ const reports = {
     caveat:'两组发包方式与时间窗口不同。中间节点不回复 ICMP，无法据此判定终点有同样的丢包率。'
   },
   sgJs:{
-    name:'江苏常州移动到新加坡',source:'NodeSeek #1078593',when:'2026-11-18',method:'Windows Ping、Speedtest',
+    name:'江苏常州移动到新加坡',source:'NodeSeek #1078593',when:'2026-11-18',method:'Windows Ping、Speedtest、NetQuality',
     machine:'常州移动 200M 家宽。Ping 目标是 VPS，测速目标为 ViewQwest Singapore。',
     tables:[netTable('对 VPS 的 Ping 统计',['测量项目','白天','晚间'],[
       ['收到 / 发出','100 / 100','100 / 100'],['最低 / 最高','73 / 79 ms','76 / 95 ms'],['均值','73 ms','78 ms'],['丢包率','0%','0%']
     ]),netTable('对 ViewQwest 测速节点的吞吐量（Mbps）',['测量项目','白天','晚间'],[
       ['单连接下载','231.31','241.82'],['单连接上传','116.43','114.16'],['多连接下载','236.75','236.03'],['多连接上传','124.26','125.60']
     ])],
-    caveat:'Speedtest 节点与 BWH 实例不同。评估 VPS 的实际下载，请看上海移动直连 VPS 的 iPerf3 结果。'
+    caveat:networkNote+'Speedtest 节点与 BWH 实例不同。评估 VPS 的实际下载，请看上海移动直连 VPS 的 iPerf3 结果。'
   },
   sgSh:{
     name:'上海移动与新加坡 40G · 昼夜对照',source:'NodeSeek #1052095 / VPS 侦探',when:'2026-11-13 至 11-14',method:'iPerf3、Ping',
@@ -205,12 +211,12 @@ const reports = {
 
 // 优先展示网络测试，同一来源的机器和硬件信息只保留一份。
 export const samples=Object.fromEntries(Object.entries({...reports,...networkReports}).map(([id,report])=>{
- const tables=[...report.tables.filter(t=>t.kind==='network'),...(networkTables[id]||[]),...report.tables.filter(t=>t.kind==='hardware')];
+ const tables=[...(observed[id]||[]),...(netQuality[id]||[]),...report.tables.filter(t=>t.kind==='network'),...(networkTables[id]||[]),...report.tables.filter(t=>t.kind==='hardware')];
  return [id,{...report,tables}];
 }));
 
 export const articleSamples = {
-  platform:['sgSh','hangzhou'],export:['guangdong','telecom','unicom'],hangzhou:['hangzhou','zhengzhou','tqNl9'],
+  platform:['sgSh','hangzhou'],export:['guangdong','tqNl1','telecom','unicom'],hangzhou:['hangzhou','zhengzhou','tqNl9'],
   routes:['guangdong','tqUs6','tqUs9','tqTokyo','dc9Peak','telecom','unicom','dc6','dc9'],
   asia:['hkBench','tokyo','osakaNet','osakaJs','tqHk','tqOsakaDay','tqOsakaNight','henan','hkProbe','hkNight','osaka'],
   sla:['dc5'],singapore:['sgSh','tqSg','sgJs','sg160','sg1'],

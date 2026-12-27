@@ -1,18 +1,19 @@
 ---
 import {articleSamples,samples} from '../data/benchmarks';
 import {articles} from '../data/articles';
-import {locations} from '../data/plans';
+import {locations,lines} from '../data/lines';
 const {list=articles,searchable=false}=Astro.props;
 const Heading=searchable?'h2':'h3';
 function searchText(a){
  const terms=(articleSamples[a.key]||[]).flatMap(id=>{
   const item=samples[id];
   const labels=item.tables.some(t=>t.kind==='network')?'网络质量 延迟 测速 速度':'';
-  return [item.name,item.label,item.source,item.method,item.machine,labels,item.caveat,...item.tables.flatMap(t=>[t.caption,...t.headings,...t.rows.map(r=>r[0])])];
+  return [item.name,item.label,item.source,item.method,item.machine,labels,item.caveat,...item.tables.flatMap(t=>[t.caption,...t.headings,...(t.route?t.rows.flat():t.rows.map(r=>r[0]))])];
  });
- let text=[a.answer,...terms].join(' ');
+ const declared=a.datacenters.flatMap(code=>[code,lines[code].name,lines[code].summary,...lines[code].carriers.map(c=>c?.asn)]);
+ let text=[a.answer,...declared,...terms].join(' ');
  if(/VPS 发送|VPS 接收|去程为国内/.test(text))text+=' 上传 下载 双向测速';
- if(text.includes('TCPQuality'))text+=' TQ 单线程 上传 下载 去程 回程';
+ if(text.includes('TCPQuality'))text+=' TQ 单线程 上传 下载 回程';
  if(text.includes('NodeQuality'))text+=' NQ';
  const places=Object.entries(locations).flatMap(([dc,[name]])=>text.includes(dc)||text.includes(name)?[dc,name]:[]);
  const japan=/东京|大阪|JPTY|JPOS/.test(text)?'日本':'';

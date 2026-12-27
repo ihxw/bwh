@@ -1,6 +1,11 @@
 ---
 import {getPlan,cycles,money,path,locations} from '../data/plans';
+import {lines} from '../data/lines';
 import {guide} from '../data/articles';
+const showCodes={
+ USCA_9:['USCA_6','USCA_9'], HK_8:['HK_8'], JPTY_1:['JPTY_1','JPOS_1','JPTY_8','JPOS_6'],
+ SG_8:['SG_8'],EUNL_9:['EUNL_1','EUNL_9','EUNL_2'],AEDXB_1:['AEDXB_1']
+};
 const markets=[
  ['北美','洛杉矶 DC6 / DC9','USCA_9',88,'平台订单与美西仓库同步','国内 ERP 和美国仓频繁交换小订单，优先看三网往返延迟。传输对账文件，再看单连接速度。','深圳电信发起探测，DC9 约 156 ms、DC6 约 162 ms。','routes','telecom'],
  ['香港','香港 DC8','HK_8',95,'华南团队频繁查询库存','小批量补货、查价和状态查询对往返时间敏感。素材上传量大时，先核对每月 500 GB 流量是否够用。','浙江联通样本平均 Ping 32.82 ms，香港到本地单连接下载 737 Mbps。','asia','hkBench'],
@@ -23,6 +28,9 @@ const markets=[
       <div class="market-copy">
         <small>{market} · {job}</small><h3>{city}</h3>
         <p>{description}</p>
+        <div class="market-lines">
+         {showCodes[dc].map(code=><p><a href={'/datacenters/#'+code}>{lines[code].name}</a>　{lines[code].brief}</p>)}
+        </div>
         <p class="observation"><b>第三方样本</b>　{example} <a href={guide(key).url+'#sample-'+sample}>查看网络实测 →</a></p>
       </div>
       <div class="quote">
@@ -60,6 +68,9 @@ const markets=[
  .market-copy{max-width:700px}
  h3{font-size:24px;margin:7px 0}
  article p{font-size:15px;line-height:1.8}
+ .market-lines{border-left:3px solid #c9d9f9;padding-left:12px}
+ .market-lines p{color:#28466f;font-size:14px;margin:5px 0}
+ .market-lines a{font-weight:650}
  .observation{background:#f1f6ff;border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:0}
  .observation b{color:#214cb1}
  .observation a{white-space:nowrap}

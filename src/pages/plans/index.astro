@@ -1,9 +1,10 @@
 ---
+import {lineChoices,lines,shortLines} from '../../data/lines';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} from '../../data/plans';
 ---
-<Base title="搬瓦工全套餐价格对比｜按预算、机房、内存筛选 BWH VPS" description="查看 BWH 各档配置和付款周期，比较月均成本、流量、带宽与实际首付金额。">
+<Base title="搬瓦工全套餐价格对比｜按线路、机房和预算筛选 BWH VPS" description="按电信 CN2 GIA、CTGNet、联通 Premium、移动 CMIN2、SoftBank 等互联筛选 BWH 机房，比较配置、付款周期和实际首付金额。">
 <div class="wrap section">
   <small>美元计价　/　<time datetime={updated}>{updated}</time> 价格快照</small>
   <h1>搬瓦工套餐对比</h1>
@@ -12,6 +13,7 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
   <form id="filters" class="filters">
    <label>用途 / 系列<select name="group"><option value="">全部系列</option>{Object.entries(groups).map(([id,[name,use]])=><option value={id}>{use} · {name}</option>)}</select></label>
    <label>机房<select name="dc"><option value="">全部机房</option>{Object.entries(locations).map(([dc,[city]])=><option value={dc}>{city} · {dc}</option>)}</select></label>
+   <label>官方线路 / 互联<select name="line"><option value="">全部线路</option>{Object.entries(lineChoices).map(([key,title])=><option value={key}>{title}</option>)}</select></label>
    <label>付款周期<select name="cycle"><option value="">最短周期</option>{Object.entries(cycles).map(([m,c])=><option value={m}>{c}</option>)}</select></label>
    <label>单次预算（美元）<input type="number" min="0" step="0.01" name="budget" placeholder="不限金额"/></label>
    <label>最低内存<select name="ram"><option value="">不限内存</option>{[2,4,8,16,24,32,64].map(n=><option value={n}>{n} GB</option>)}</select></label>
@@ -19,22 +21,65 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
    <label>排序<select name="sort"><option value="">首付从低到高</option><option value="avg">月均从低到高</option><option value="ram">内存从大到小</option></select></label>
    <button class="btn light" type="reset">清空筛选</button>
   </form>
+  <div class="line-note">按官方互联筛选，线路和机房需在同一地点匹配。各地实际路径可查<a href="/datacenters/#network-samples">三网回程</a>。<a href="/datacenters/#line-key">线路名称说明 →</a></div>
   <noscript>下方列出全部套餐的起付价格。开启 JavaScript 可使用筛选与对比。</noscript>
   <div class="results"><b id="count" aria-live="polite">共 {plans.length} 款</b>　<span>官网购买为推广链接，机房与周期请在结账时选择。迪拜独立款只收录月价。</span></div>
   <div class="list" id="list">
   {plans.map(p=><article data-id={p.id}>
-    <div><small>{p.use} · {p.locations.length} 个机房</small><h2><a href={path(p)}>{p.title}</a></h2><p>{p.cpu} 核 · {ram(p)} 内存 · {p.disk} GB SSD · {traffic(p.traffic)}/月 · {p.port/1000} Gbps</p></div>
+    <div><small>{p.use} · <span data-matched>{p.locations.length} 个机房</span></small><h2><a href={path(p)}>{p.title}</a></h2><p>{p.cpu} 核 · {ram(p)} 内存 · {p.disk} GB SSD · {traffic(p.traffic)}/月 · {p.port/1000} Gbps</p>
+      <p class="line-overview" data-networks>{shortLines(p.locations)}</p>
+      {p.locations.length>1&&<details class="row-lines">
+        <summary>按机房查看线路</summary>
+        {p.locations.map(dc=><p data-code={dc}><a href={'/datacenters/#'+dc}>{lines[dc].name}</a> · {lines[dc].brief}</p>)}
+      </details>}
+    </div>
     <div><b data-cost>{money(p.prices[p.first])} / {cycles[p.first]}</b><p data-avg>月均 {money(p.prices[p.first]/p.first)}</p></div>
     <div class="actions"><label><input type="checkbox" value={p.id} aria-label={'对比 '+p.title}/> 对比</label><a href={path(p)}>看点评</a><Buy plan={p} label="官网购买"/></div>
   </article>)}
   </div>
-  <div id="empty" data-no-markdown hidden class="note">没有符合条件的套餐。可以提高单次预算、换个付款周期或<a href="/plans/">重置所有条件</a>。</div>
+  <div id="empty" data-no-markdown hidden class="note">没有符合全部条件的套餐。请核对机房是否支持所选线路、付款周期与预算，或<a href="/plans/">重置所有条件</a>。</div>
   <div id="tray" data-no-markdown hidden><div class="wrap split"><b id="selected"></b><div class="actions"><button class="btn light" id="clear">清空</button><button id="show" class="btn">并排对比</button></div></div></div>
-  <dialog aria-label="套餐比较"><div class="split"><h2>套餐对比</h2><button class="btn light" id="close">关闭</button></div><div class="scroll"><table id="compare"></table></div><p class="fine">支持左右滑动。金额为各周期总价，破折号表示未收录该周期或无可用报价。</p></dialog>
+  <dialog aria-label="套餐比较"><div class="split"><h2>套餐对比</h2><button class="btn light" id="close">关闭</button></div><p class="fine" id="compare-scope"></p><div class="scroll" tabindex="0" role="region" aria-label="套餐配置与线路比较"><table id="compare"></table></div><p class="fine">支持左右滑动。金额为各周期总价，破折号表示未收录该周期或无可用报价。</p></dialog>
 </div>
-</Base>
+<style>
+ .line-note{font-size:14px;color:var(--muted);margin:-10px 0 12px}
+ .line-overview{color:#24528d;font-weight:550;line-height:1.7}
+ .row-lines{margin:8px 0 0;border:0;padding:0;background:none}
+ .row-lines summary{font-size:14px;color:var(--blue)}
+ .row-lines p{font-size:13px}
+ .row-lines[open] summary{margin-bottom:7px}
+ dialog[open]{display:flex;flex-direction:column;max-height:90dvh}
+ dialog h2,dialog .fine{margin:6px 0}
+ dialog .scroll{margin-top:6px;overscroll-behavior:contain}
+ #compare{margin:0}
+ #compare :global(td:not(:first-child)){white-space:pre-line}
+ #compare :global(tr:first-child td){position:sticky;top:0;background:#eaf2ff;z-index:2;font-weight:650}
+ #compare :global(tr:first-child td:first-child){z-index:3}
+ #compare :global(td:first-child){min-width:5em;white-space:nowrap;z-index:1}
+ @media(max-width:540px){
+  dialog[open]{padding:12px}
+  #compare :global(td){font-size:13px}
+  #compare :global(td:not(:first-child)){min-width:144px}
+  #compare[data-columns="2"]{table-layout:fixed}
+  #compare[data-columns="2"] :global(td){min-width:0;overflow-wrap:anywhere}
+  #compare[data-columns="2"] :global(td:first-child){width:4.8em}
+  #compare[data-columns="2"] :global(.btn){padding-inline:4px;font-size:13px}
+ }
+ #compare :global(td:not(:first-child)){max-width:320px}
+ .filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .filters .btn{grid-column:span 2}
+ @media(max-width:1040px){
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .filters .btn{grid-column:auto}
+ }
+ @media(max-width:720px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters .btn{grid-column:span 2}
+ }
+</style>
 <script>
- import {plans,cycles,money,locations,path,ram,traffic,affiliate} from '../../data/plans';
+ import {availableAt,groupedLines,shortLines} from '../../data/lines';
+ import {plans,cycles,money,path,ram,traffic,affiliate} from '../../data/plans';
  const $ = (selector:string)=>document.querySelector(selector) as HTMLElement;
  const form = $('#filters') as HTMLFormElement;
  const params = new URLSearchParams(location.search);
@@ -55,16 +100,25 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
  function filter(){
    const query = new URLSearchParams();
    new FormData(form).forEach((v,k)=>{if(v)query.set(k,String(v))});
-   const {group,dc,cycle,budget,ram:min,transfer,sort}=Object.fromEntries(query);
+   const {group,dc,line,cycle,budget,ram:min,transfer,sort}=Object.fromEntries(query);
    const visible: {row:HTMLElement,rank:number}[]=[];
    rows.forEach(row=>{
      const p=plans.find(plan=>plan.id===Number(row.dataset.id))!;
-     const m=Number(cycle)||p.first, price=p.prices[m];
-     const show = p.periods.includes(m) && (!dc || (p.locations.includes(dc)&&!p.unavailable[m]?.includes(dc)))
+     const m=Number(cycle)||p.periods.find(period=>availableAt(p,period,dc,line).length)||p.first;
+     const price=p.prices[m], codes=availableAt(p,m,dc,line);
+     const show = p.periods.includes(m) && codes.length>0
        && (!group||group===p.group) && (!budget||price<=Math.round(+budget*100))
        && (!min||Math.round(p.ram/1024)>=+min) && (!transfer||p.traffic>=+transfer);
      row.hidden=!show;
      if(!show)return;
+     row.querySelector('[data-matched]')!.textContent=codes.length+(line||dc?' 个匹配机房':' 个机房');
+     row.querySelector('[data-networks]')!.textContent=dc||line?
+      groupedLines(codes).map(g=>g.places.join('、')+' · '+g.network).join(' / '):shortLines(codes);
+     const details=row.querySelector<HTMLDetailsElement>('.row-lines');
+     if(details){
+       details.hidden=codes.length<2;
+       details.querySelectorAll<HTMLElement>('[data-code]').forEach(el=>el.hidden=!codes.includes(el.dataset.code));
+     }
      row.querySelector('[data-cost]')!.textContent=money(price)+' / '+cycles[m];
      row.querySelector('[data-avg]')!.textContent='月均 '+money(price/m);
      visible.push({row,rank:sort==='avg'?price/m:sort==='ram'?-p.ram:price});
@@ -84,6 +138,15 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
  $('#show').onclick=()=>{
    const table=$('#compare') as HTMLTableElement;
    table.replaceChildren();
+   table.dataset.columns=String(chosen().length);
+   const dc=form.querySelector<HTMLSelectElement>('[name=dc]')!.value;
+   const line=form.querySelector<HTMLSelectElement>('[name=line]')!.value;
+   const period=Number(form.querySelector<HTMLSelectElement>('[name=cycle]')!.value);
+   const scope=Array.from(form.querySelectorAll<HTMLSelectElement>('[name=dc],[name=line],[name=cycle]'))
+     .filter(select=>select.value).map(select=>select.selectedOptions[0].textContent).join(' · ');
+   $('#compare-scope').textContent=scope?'机房线路按当前条件显示 · '+scope:'机房线路按 BWH 订购目录分组。';
+   const selection=(p:typeof plans[number])=>Array.from(new Set(p.periods
+     .filter(m=>!period||m===period).flatMap(m=>availableAt(p,m,dc,line))));
    const add=(name:string,fn:(p:typeof plans[number])=>string)=>{
      const row=table.insertRow();
      row.insertCell().textContent=name;
@@ -95,10 +158,11 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
      });
    };
    add('套餐',p=>p.title);
-   Object.entries(cycles).forEach(([m,c])=>add(c,p=>p.periods.includes(+m)?money(p.prices[m]):'—'));
+   Object.entries(cycles).forEach(([m,c])=>add(c,p=>p.periods.includes(+m)&&availableAt(p,+m,dc,line).length?money(p.prices[m]):'—'));
    add('配置',p=>p.cpu+' 核 / '+ram(p)+' / '+p.disk+' GB SSD');
    add('月流量',p=>traffic(p.traffic));add('端口',p=>p.port/1000+' Gbps');
-   add('机房',p=>p.locations.map(id=>locations[id][0]).join('、'));add('建议',p=>p.note);
+   add('机房线路',p=>groupedLines(selection(p)).map(g=>g.places.join('、')+'\n'+g.network).join('\n\n')||'不符合当前条件');
+   add('建议',p=>p.note);
    const buy=table.insertRow();
    buy.insertCell().textContent='推广链接';
    chosen().forEach(p=>{
@@ -112,6 +176,8 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
      buy.insertCell().append(link);
    });
    dialog.showModal();
+   dialog.querySelector('.scroll')!.scrollTo(0,0);
  };
  filter();updateTray();
 </script>
+</Base>

@@ -1,4 +1,6 @@
 ---
+import {observed} from '../data/observed';
+const pathFor=code=>observed.hangzhou[0].rows.find(r=>r[0]===code);
 import {hangzhou} from '../data/benchmarks';
 import {locations} from '../data/plans';
 const rows=hangzhou.filter(([code])=>['JPTY_1','JPOS_1','USCA_6','USCA_9','EUNL_9','EUNL_2'].includes(code));
@@ -19,6 +21,7 @@ const maximum=Math.max(...rows.map(([,ms])=>ms));
     <a href={'/datacenters/#'+code}>{locations[code][0]}</a>
     <div class="track" aria-hidden="true"><div style={'width:'+ms/maximum*100+'%'}></div></div>
     <b>{(ms*3).toFixed(1)} ms</b>
+    <div class="path">去程 {pathFor(code)[1]}　回程 {pathFor(code)[2]}</div>
    </div>)}
  </div>
  <p class="comparison" aria-live="polite">3 次串行往返中，洛杉矶 DC9 比东京 DC1 多等约 {(gap*3).toFixed(1)} ms。</p>
@@ -49,6 +52,8 @@ const maximum=Math.max(...rows.map(([,ms])=>ms));
  .choices input{accent-color:var(--blue);cursor:pointer;width:100%}
  .track{background:#edf3ff;border-radius:6px;overflow:hidden}
  .track div{background:linear-gradient(90deg,#3372ff,#214fd3);height:12px;border-radius:5px}
+ .path{grid-column:1/-1;font-size:13px;color:#486181}
+ .barrow{row-gap:2px}
  .barrow b,output{text-align:right}
  .estimator .comparison{font-size:15px;font-weight:600}
  .estimator .fine{margin-bottom:0;font-size:13px}

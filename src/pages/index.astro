@@ -6,8 +6,10 @@ import Match from '../components/Match.astro';
 import Network from '../components/Network.astro';
 import Reading from '../components/Reading.astro';
 import Buy from '../components/Buy.astro';
+import {lines} from '../data/lines';
 import {articles} from '../data/articles';
 import {plans,getPlan,updated,path,money,cycles,ram,traffic,locations} from '../data/plans';
+const examples={88:['USCA_6','USCA_9','JPTY_1'],89:['USCA_9'],165:['USCA_5'],45:['USCA_2']};
 const picks=[
  [88,'平台店铺 · 线路优先','已有店铺和 ERP，只需部署轻量同步接口。可在洛杉矶 DC6、DC9 和东京 DC1 等机房中选线。'],
  [89,'商品素材 · 月付测试','图片、视频或订单文件经常跨境传输，可先付一个月，在上新时段测上传和重传。'],
@@ -36,11 +38,12 @@ const picks=[
           {p.prices[12] && <div class="annual">{m===12?"按年付款":"年付 "+money(p.prices[12])} · 月均 {money(p.prices[12]/12)}</div>}
           <p class="spec">{p.cpu} 核　{ram(p)} 内存　{traffic(p.traffic)} / 月</p>
           <p>{brief}</p>
+          <p class="pick-network">{examples[id].map(code=><span><a href={'/datacenters/#'+code}>{lines[code].name}</a> · {lines[code].brief}</span>)}</p>
           <div class="split"><Buy plan={p} label="官网购买" subtle={id!==88}/><a href={path(p)}>看点评 →</a></div>
         </article>
       })}</div>
       <p class="fine">价格为美元，按所示周期一次支付。官网购买为推广链接，本站可能获得佣金。请在购物车确认机房、周期与库存。</p>
-      <div class="shortcuts"><a href="#budget">按预算推荐 ↓</a>{[['只看月付','cycle=1'],['香港','group=HK_8'],['东京','dc=JPTY_8'],['新加坡','group=SG_8'],['荷兰','dc=EUNL_1'],['迪拜','dc=AEDXB_1'],['大流量','transfer=10000']].map(([name,q])=><a href={'/plans/?'+q}>{name} ↗</a>)}</div>
+      <div class="shortcuts"><a href="#budget">按预算推荐 ↓</a>{[['只看月付','cycle=1'],['CN2 GIA','line=cn2-gia'],['CMIN2','line=cmin2'],['联通 Premium','line=premium'],['SoftBank','line=softbank'],['香港','group=HK_8'],['东京','dc=JPTY_8'],['新加坡','group=SG_8'],['荷兰','dc=EUNL_1'],['迪拜','dc=AEDXB_1'],['大流量','transfer=10000']].map(([name,q])=><a href={'/plans/?'+q}>{name} ↗</a>)}</div>
     </section>
     <Export/>
     <Match/>
@@ -50,9 +53,14 @@ const picks=[
       <details><summary>海外客户访问和国内运营，先照顾哪一边？</summary><p>商品页、询盘和结账直接影响客户体验，先从主要买家所在地区找机房。国内同事频繁操作后台时，再对比当地晚高峰的联通、移动或电信线路。<a href="/articles/bwh-export/">查看外贸选型案例</a>。</p></details>
       <details><summary>快照能自动保住每一笔新订单吗？</summary><p>自动备份按服务商周期生成，手动快照适合保留发布前的状态。两次备份之间的新订单要单独保护。建议将数据库备份放到独立位置，并定期演练恢复。</p></details>
       <details><summary>只想花一个月的钱试线路，选哪款？</summary><p>打开<a href="/plans/?cycle=1">月付列表</a>。40G 基础款和 40G 电商款都没有月付，80G 反而能单月购买。注意续费前后的总成本。</p></details>
-      <details><summary>点击购买后能直接选好机房吗？</summary><p>按钮按产品编号进入 BWH。请在购物车重新选择机房和付款周期，特别注意东京 DC1 和东京 DC8 属于不同系列。若产品缺货或跳回首页，请重新核对套餐名称。</p></details>
+      <details><summary>点击购买后能直接选好机房吗？</summary><p>按钮按产品编号进入 BWH。请在购物车重新选择机房和付款周期，东京 DC1 列有 SoftBank、China Direct，东京 DC8 列有 CN2 GIA，选购时核对编号。若产品缺货或跳回首页，请重新核对套餐名称。</p></details>
       <details><summary>30 天内一定能退款吗？</summary><p>退款有条件，包括新订单不超过 30 天、月流量使用低于 10%、账户及 IP 状态符合要求等。退款会终止账户下所有服务并删除数据和快照，先做好异地备份。详见<a href="https://bwh88.net/terms-of-service">官方条款</a>。</p></details>
       <details><summary>购买后谁来维护系统？</summary><p>BWH 提供自管 VPS。KiwiVM 可以重装、开关机和管理快照，应用部署、更新和恢复由你负责。本站为独立推广网站，订单和售后由搬瓦工处理。</p></details>
     </section>
   </div>
 </Base>
+<style>
+ .pick .pick-network{margin-top:0;font-size:13px;color:#23466f;line-height:1.65}
+ .pick-network span{display:block;margin-bottom:6px}
+ .pick-network a{font-weight:650}
+</style>

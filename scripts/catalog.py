@@ -12,6 +12,31 @@ def fetch(path):
 catalog = json.loads(fetch("order/catalog.json"))
 if catalog["schema_version"] != 1:
     raise ValueError("Review catalog schema")
+# Preserve per-datacenter peering declarations. Never infer a carrier from a tier.
+def networks_for(dc):
+    parts = dc['desc'].removeprefix('Datacenter feature highlight: ').split(', ')
+    omit = {'AMD', 'AMD+NVMe', 'AMD-F+NVMe', 'SLA AMD+NVMe', 'Manhattan location',
+            'Hurricane Electric FMT2 datacenter'}
+    rename = {
+        'Local/Canadian peering': '加拿大本地互联', 'local peering': '本地互联',
+        'CN2 GIA peering': 'China Telecom CN2 GIA', 'Facebook peering': 'Facebook',
+        'China Mobile peering': 'China Mobile', 'Softbank peering': 'SoftBank',
+        'Softbank': 'SoftBank', 'AS10099 China Unicom Premium peering': 'China Unicom Premium',
+        'AS1299/Arelion': 'Arelion AS1299', 'DECIX': 'DE-CIX', 'ANY2IX': 'Any2 IX',
+    }
+    peers = []
+    for value in parts:
+        if value in omit:
+            continue
+        if value == 'Includes direct local peering with DU and Etisalat networks':
+            peers.extend(['du', 'Etisalat'])
+        else:
+            peers.append(rename.get(value, value))
+    if not peers or not dc['name']:
+        raise ValueError("No network data for " + dc['id'])
+    return {'facility':dc['name'], 'peers':peers}
+
+networks = {d['id']:networks_for(d) for city in catalog['locations'] for d in city['datacenters']}
 plans = {}
 for item in catalog["offers"]:
     price, spec = item["price"], item["specifications"]
@@ -43,22 +68,27 @@ for block in dubai.split("<h2>DUBAI ")[1:]:
     count += 1
 if count != 6 or len(plans)<40:
     raise ValueError("Incomplete response")
-data = {"date":datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(), "plans":[plans[k] for k in sorted(plans)]}
+used = {dc for plan in plans.values() for dc in plan['locations']}
+if used - networks.keys():
+    raise ValueError("Missing datacenter details: " + str(used - networks.keys()))
+data = {"date":datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(), "plans":[plans[k] for k in sorted(plans)],
+        "networks":{key:networks[key] for key in sorted(used)}}
 out = Path("src/data/catalog.json")
 # Keep lastmod tied to actual offer changes, independently of the last check.
 if out.exists():
     old = json.loads(out.read_text())
     old_by_id = {p["id"]: p for p in old["plans"]}
+    changed_dc = {k for k in used if old.get("networks", {}).get(k) != networks[k]}
     stamps = {}
     for p in data["plans"]:
         pid = p["id"]
-        if p == old_by_id.get(pid):
+        if p == old_by_id.get(pid) and not changed_dc.intersection(p["locations"]):
             last = old.get("lastChange", {}).get(str(pid), old["date"])
             if last != data["date"]:
                 stamps[str(pid)] = last
     if stamps:
         data["lastChange"] = stamps
-    if data["plans"] == old["plans"]:
+    if data["plans"] == old["plans"] and not changed_dc:
         last = old.get("catalogChanged", old["date"])
         if last != data["date"]:
             data["catalogChanged"] = last

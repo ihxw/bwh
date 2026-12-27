@@ -1,0 +1,25 @@
+---
+import {lineChoices} from '../data/lines';
+const key=[
+ ['电信','CN2 GIA、CN2 GT 都涉及 CN2（AS4809）。只看到一个 AS4809 节点，无法确定线路等级。CTGNet 常见 AS23764，ChinaNet 也称 163 骨干网（AS4134）。'],
+ ['联通','Premium 是目录中的国际互联名称，常见 AS10099。回程里的 AS10099 → AS9929 表示探测到联通国际网再接入联通 A 网。AS4837 是联通 169 骨干网。'],
+ ['移动','CMI 常见 AS58453，CMIN2 对应 AS58807。目录只列 China Mobile 的机房，这里写作移动互联。'],
+ ['其他','SoftBank 是日本运营商网络。China Direct 是目录里的互联说明，未细分电信、联通和移动。CTG GIA 沿用 TCPQuality 的识别标签，与 CN2 GIA 分开显示。']
+];
+---
+<section id="line-key">
+ <h2>线路名称与 AS 编号</h2>
+ <p>去程从办公室到 VPS，回程从 VPS 返回国内，两段可能走不同网络。AS 编号用来识别路径经过的网络。机房互联按 BWH 目录列出，实际回程请在上表按地区和运营商查询。</p>
+ <div class="legend">{key.map(([title,explanation])=>
+   <div><h3>{title}</h3><p>{explanation}</p></div>
+ )}</div>
+ <div class="shortcuts">{Object.entries(lineChoices).map(([id,title])=><a href={'/plans/?line='+id}>{title} 套餐 →</a>)}</div>
+</section>
+<style>
+ .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .legend>div{background:white;border:1px solid var(--line);padding:15px 18px;border-radius:12px}
+ .legend h3{font-size:16px;margin:0;color:var(--blue)}
+ .legend p{font-size:14px;margin:4px 0 0}
+ .shortcuts{margin-top:15px}
+ @media(max-width:680px){.legend{grid-template-columns:1fr}}
+</style>

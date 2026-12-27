@@ -4,7 +4,7 @@ import {highlights} from '../data/highlights';
 const {ids=[],label}=Astro.props;
 const reports=ids.map(id=>samples[id]);
 const preview=ids.map(id=>highlights[id]).find(Boolean);
-const groups=[['network','网络质量与速度'],['hardware','处理器与磁盘']];
+const groups=[['routes','实测线路'],['network','网络质量与速度'],['hardware','处理器与磁盘']];
 const summary=label||(reports.length>2?'延迟、速率与逐项测试条件':reports.map(r=>r.label||r.name.split(' · ')[0]).join(' / '));
 ---
 {preview&&<div class="snapshot">
@@ -37,12 +37,12 @@ const summary=label||(reports.length>2?'延迟、速率与逐项测试条件':re
         <p class="source">{[r.source,r.when,r.method].filter(Boolean).join(' · ')}</p>
         <p>{r.machine}</p>
         {groups.map(([kind,title])=>{
-          const tables=r.tables.filter(t=>t.kind===kind);
+          const tables=r.tables.filter(t=>(t.route?'routes':t.kind)===kind);
           return tables.length>0&&<div class="measurement">
            <h4>{title}</h4>
-           {tables.map(t=><div class:list={['tablebox',{tall:t.rows.length>16}]} tabindex="0" role="region" aria-label={t.caption}>
+           {tables.map(t=><div class:list={['tablebox',{tall:t.rows.length>16,routing:t.route,hardware:t.kind==='hardware'}]} tabindex="0" role="region" aria-label={t.caption}>
           <table>
-            <caption>{t.caption}</caption>
+            <caption>{t.caption}{t.rows.length>16&&<span class="scroll-tip" data-no-markdown>上下滚动查看全部 {t.rows.length} 行 ↓</span>}</caption>
             <thead><tr>{t.headings.map(col=><th scope="col">{col}</th>)}</tr></thead>
             <tbody>{t.rows.map(row=><tr><th scope="row">{row[0]}</th>{row.slice(1).map(cell=><td>{cell}</td>)}</tr>)}</tbody>
           </table>
@@ -93,7 +93,7 @@ const summary=label||(reports.length>2?'延迟、速率与逐项测试条件':re
  .snapshot+.benchmarks{margin-top:0;border-radius:0 0 14px 14px;border-top:0}
  .snapshot+.benchmarks summary{border-top-left-radius:0;border-top-right-radius:0}
  .measurement h4{font-size:15px;margin:14px 0 4px;padding:4px 10px;color:#1446b4;background:var(--ice);border-radius:6px}
- .measurement+.measurement h4{background:#f0f5f6;color:#236450}
+ .measurement:last-child:has(.hardware) h4{background:#f0f5f6;color:#236450}
  .benchmarks{border:1px solid #adc6fc;background:#fff;border-radius:14px;padding:0;margin:20px 0;box-shadow:0 3px 8px #284ce40a;scroll-margin-top:16px;overflow-wrap:anywhere}
  summary{list-style:none;display:flex;align-items:center;padding:17px 18px;gap:14px;border-radius:13px;background:linear-gradient(102deg,#143bb4,#245ae2);color:white}
  summary::-webkit-details-marker{display:none}
@@ -120,6 +120,12 @@ const summary=label||(reports.length>2?'延迟、速率与逐项测试条件':re
  .reports .source{font-size:13px;font-weight:600;color:var(--blue)}
  .reports .scope{font-size:14px;color:var(--muted)}
  .tablebox{overflow-x:auto;max-width:100%;margin:14px 0}
+ .routing td{white-space:normal;overflow-wrap:anywhere}
+ .routing th[scope=row]{white-space:normal;max-width:9em}
+ .routing td,.routing thead th:not(:first-child){text-align:left}
+ .routing tr td:first-of-type{color:#244c89}
+ .routing td{line-height:1.65}
+ .scroll-tip{display:block;font-size:12px;color:var(--blue);font-weight:500}
  .tall{max-height:420px;scrollbar-gutter:stable;border-bottom:1px solid var(--line)}
  .tall thead th{position:sticky;top:0;z-index:1}
  .tablebox table{margin:0;font-size:14px;line-height:1.6}

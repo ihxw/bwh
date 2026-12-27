@@ -4,22 +4,22 @@ import {articleSamples,samples} from '../../data/benchmarks';
 import Base from '../../layouts/Base.astro';
 import Reading from '../../components/Reading.astro';
 ---
-<Base title="BWH 搬瓦工实测与攻略｜NodeSeek 机房评测、套餐与优惠" description="按城市、运营商、测试脚本和机房查找搬瓦工评测，核对第三方样机的延迟、丢包、上传下载、CPU 与磁盘数据。">
+<Base title="BWH 搬瓦工实测与攻略｜NodeSeek 机房评测、套餐与优惠" description="按城市、运营商、测试脚本和机房查找搬瓦工评测，核对第三方样机的去回程线路、延迟、丢包、上传下载、CPU 与磁盘数据。">
 <div class="wrap section">
   <small>独立选购指南</small>
   <h1>搬瓦工实测与攻略</h1>
   <p>共 {articles.length} 篇。{Object.keys(articleSamples).length} 篇文章可展开查看测试明细，涵盖 {Object.keys(samples).length} 份第三方记录。每份结果仅代表当时的网络和机器。</p>
   <div class="shortcuts">
-   <a href="/datacenters/">按机房查线路</a><a href="/datacenters/#network-samples">按地区查三网速度</a><a href="/plans/">对照套餐价格</a><a href="/rss.xml">订阅新文章</a><a href="/benchmarks.json">实测数据 JSON</a>
+   <a href="/datacenters/">按机房查线路</a><a href="/datacenters/#network-samples">按地区查回程线路与速度</a><a href="/plans/">对照套餐价格</a><a href="/rss.xml">订阅新文章</a><a href="/benchmarks.json">实测数据 JSON</a>
   </div>
   <div class="finder panel" id="finder" hidden data-no-markdown>
    <label for="keyword">搜索文章和实测记录</label>
    <div class="query">
-    <input id="keyword" type="search" placeholder="机房、运营商、脚本或帖号" aria-controls="archive"/>
+    <input id="keyword" type="search" placeholder="机房、线路、AS 编号、脚本或帖号" aria-controls="archive"/>
     <button class="btn light" id="clear-search">清空</button>
    </div>
    <div class="choices">
-    {['广东电信','移动','杭州','日本','香港','新加坡','DC5','上传','丢包','重传','晚高峰','YABS','备份'].map(term=><button type="button" data-term={term} aria-pressed="false">{term}</button>)}
+    {['广东电信','移动','杭州','日本','香港','新加坡','DC5','CN2 GIA','AS9929','CMIN2','SoftBank','上传','丢包','重传','晚高峰','YABS','备份'].map(term=><button type="button" data-term={term} aria-pressed="false">{term}</button>)}
     <label><input id="measurements" type="checkbox"/> 只看有测试明细的文章</label>
    </div>
    <p class="count" role="status"></p>

@@ -1080,5 +1080,215 @@
       ],
       "unavailable": {}
     }
-  ]
+  ],
+  "networks": {
+    "AEDXB_1": {
+      "facility": "Equinix DX1",
+      "peers": [
+        "du",
+        "Etisalat"
+      ]
+    },
+    "CABC_1": {
+      "facility": "Cologix VAN3",
+      "peers": [
+        "加拿大本地互联"
+      ]
+    },
+    "CABC_6": {
+      "facility": "Cologix VAN3",
+      "peers": [
+        "加拿大本地互联",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "EUNL_1": {
+      "facility": "Iron Mountain",
+      "peers": [
+        "Arelion AS1299",
+        "Eranium",
+        "NL-IX",
+        "Cloudflare",
+        "Google",
+        "本地互联",
+        "China Telecom CTGNet",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "EUNL_2": {
+      "facility": "Iron Mountain",
+      "peers": [
+        "Arelion AS1299",
+        "Eranium",
+        "NL-IX",
+        "Cloudflare",
+        "Google",
+        "本地互联"
+      ]
+    },
+    "EUNL_9": {
+      "facility": "Iron Mountain",
+      "peers": [
+        "Arelion AS1299",
+        "China Unicom Premium"
+      ]
+    },
+    "HK_8": {
+      "facility": "Equinix HK2",
+      "peers": [
+        "Equinix IX",
+        "Google",
+        "Cloudflare",
+        "RETN",
+        "NTT",
+        "China Mobile",
+        "China Telecom CN2 GIA"
+      ]
+    },
+    "JPOS_1": {
+      "facility": "Equinix OS1",
+      "peers": [
+        "Equinix IX",
+        "Google",
+        "Cloudflare",
+        "NTT",
+        "SoftBank"
+      ]
+    },
+    "JPOS_6": {
+      "facility": "Equinix OS1",
+      "peers": [
+        "Equinix IX",
+        "Google",
+        "Cloudflare",
+        "NTT",
+        "China Telecom CN2 GIA"
+      ]
+    },
+    "JPTY_1": {
+      "facility": "Equinix TY8",
+      "peers": [
+        "Equinix IX",
+        "Google",
+        "Cloudflare",
+        "NTT",
+        "SoftBank",
+        "China Direct"
+      ]
+    },
+    "JPTY_8": {
+      "facility": "Equinix TY8",
+      "peers": [
+        "Equinix IX",
+        "Google",
+        "Cloudflare",
+        "NTT",
+        "China Telecom CN2 GIA"
+      ]
+    },
+    "SG_8": {
+      "facility": "Equinix SG1",
+      "peers": [
+        "Equinix IX",
+        "Cloudflare",
+        "Google",
+        "NTT",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2"
+      ]
+    },
+    "USCA_2": {
+      "facility": "Coresite LA2",
+      "peers": [
+        "Any2 IX",
+        "Cloudflare",
+        "Google",
+        "ChinaNet",
+        "China Unicom",
+        "China Mobile"
+      ]
+    },
+    "USCA_5": {
+      "facility": "Coresite LA2",
+      "peers": [
+        "Any2 IX",
+        "Cloudflare",
+        "Akamai",
+        "Apple",
+        "Facebook",
+        "Google",
+        "Tencent/ACE",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "USCA_6": {
+      "facility": "Digital Realty LAX10",
+      "peers": [
+        "HiVelocity",
+        "Cloudflare",
+        "Google",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "USCA_9": {
+      "facility": "Coresite LA2",
+      "peers": [
+        "Any2 IX",
+        "Cloudflare",
+        "Akamai",
+        "Apple",
+        "Facebook",
+        "Google",
+        "Tencent/ACE",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "USCA_FMT": {
+      "facility": "Hurricane fmt2",
+      "peers": [
+        "本地互联"
+      ]
+    },
+    "USCA_SJC5": {
+      "facility": "Equinix SV10",
+      "peers": [
+        "Equinix IX",
+        "Cloudflare",
+        "Google",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    },
+    "USNY_6": {
+      "facility": "Coresite NY1",
+      "peers": [
+        "DE-CIX",
+        "Cloudflare",
+        "Google",
+        "Facebook"
+      ]
+    },
+    "USNY_8": {
+      "facility": "Coresite NY1",
+      "peers": [
+        "DE-CIX",
+        "Cloudflare",
+        "Google",
+        "Facebook",
+        "China Telecom CN2 GIA",
+        "China Mobile CMIN2",
+        "China Unicom Premium"
+      ]
+    }
+  }
 }

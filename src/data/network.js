@@ -1,4 +1,4 @@
-import {areas,carriers,probes} from './probes';
+import {areas,carriers,probes,pathLabel} from './probes';
 
 // 公共测速记录的计量单位写在表题或列名里。缺测用文字标识，绝不按 0 计算。
 export const netTable = (caption, headings, rows) => ({kind:'network',caption,headings,rows});
@@ -52,17 +52,21 @@ const migration = (city,code,rows,limit)=>({
 const probeReports=Object.fromEntries(probes.map(p=>{
  const slot=Number(p.time.slice(11,13))>=20?'晚间':'白天';
  return [p.id,{
-  name:p.name+' · '+slot+'三网单连接与 31 地区回程',label:p.name+' '+slot+' TQ',
+  name:p.name+(p.limited?' · '+p.limited+' 限量款':'')+' · '+slot+'三网单连接与 31 地区回程',label:p.name+(p.limited?' 限量款':'')+' '+slot+' TQ',
   source:'NodeSeek #'+p.post+' · TCPQuality '+p.report,when:p.time+' 北京时间',method:'TCPQuality IPv4',
   machine:'测试机房 '+p.dc+'。京沪粤三网单连接测速和全国回程探测分开运行。31 个地区共 93 个探测点，报告标为零丢包的有 '+p.zero+' 个。',
-  tables:[...tcp(p.speed),netTable('IPv4 回程探测延迟（ms）· 与上方单连接测速分开测量',['地区',...carriers],
+  tables:[{...netTable('TCPQuality · IPv4 回程线路识别',['地区',...carriers],
+    p.routes.map((values,i)=>[areas[i],...values.map(pathLabel)])),route:true},
+    ...tcp(p.speed),netTable('IPv4 回程探测延迟（ms）· 对应同一轮线路识别',['地区',...carriers],
     p.latency.map((values,i)=>[areas[i],...values])),
+   netTable('IPv4 回程探测丢包率 · 与单连接重传分列',['地区',...carriers],
+    p.loss.map((values,i)=>[areas[i],...values.map(n=>n+'%')])),
    ...(p.id==='tqTokyo'?[netTable('同帖 IPv6 · 单连接回程与去程（Mbps）',['节点','回程','去程','回程重传率'],[
     ['深圳移动',123.5,9.6,'0.15%'],['重庆移动','110.6',8.7,'0.09%']
    ])]:[])
   ],
-  caveat:(p.id==='tqHk'?'此版脚本的单连接重传以次数计，不能与百分比直接比较。':'')+
-   '速率只对应所列测速点。其他地区仅有延迟样本，不能推算当地的上传或下载速度。'
+  caveat:p.limited?'样机为 '+p.limited+' 限量款。结果仅供了解当时的机房线路，不能据此预测在售电商款的表现。':(p.id==='tqHk'?'此版脚本的单连接重传以次数计，不能与百分比直接比较。':'')+
+   '速率只对应所列测速点。其他地区仅有回程探测样本，不能推算当地的上传或下载速度。'
  }];
 }));
 export const networkReports = {
@@ -91,7 +95,7 @@ export const networkReports = {
  ],'这里测的是大阪 DC6。'),
  sg1:migration('新加坡','SG_1',[
   [78.30,'0%',null,77.71,79.12,130,334,44,881],[120.01,'0%',0.83,118.70,121.36,207,612,0,26349],[82.70,'0%',0.20,82.03,84.07,334,517,0,57136]
- ],'SG_1 是历史机房，选购 SG_8 请另看上海移动直连样本。'),
+ ],'SG_1 是当时标为 CN2 GIA 的早期机房，选购 SG_8 请另看上海移动直连样本。'),
  osakaJs:{
   name:'扬州移动到大阪 Ultra · 白天与晚间',label:'大阪晚高峰',source:'NodeSeek #1063733',
   when:'2026-11-16 北京时间',method:'Ping、单连接及多连接下载',

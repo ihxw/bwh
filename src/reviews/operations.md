@@ -25,4 +25,4 @@ BWH 提供全天候基础设施监控，客户区可以提交并跟进工单。�
 >
 > Our storefront became unreachable at [date and time in UTC]. We observed [symptoms] from [locations and networks]. KiwiVM shows [status]. We have checked [steps and results]. Could you check the host and network for this VPS and let us know whether there is an ongoing incident? We can provide redacted logs if needed.
 
-把方括号内容换成实际情况即可。截图遮住客户资料、密码和密钥。已有客户从官方客户区提交工单。若业务需要书面可用率保障，可先了解 [DC5 的 SLA 和补偿条件](/articles/bwh-dc5-sla/)。
+把方括号内容换成实际情况即可。截图遮住客户资料、密码和密钥。已有客户从官方客户区提交工单。若业务需要书面可用率保障，可了解洛杉矶 [DC5 的 SLA 和补偿条件](/articles/bwh-dc5-sla/)。该机房列有电信 CN2 GIA、联通 Premium 和移动 CMIN2 互联。

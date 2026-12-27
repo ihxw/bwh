@@ -1,27 +1,31 @@
 ---
+import LineDetails from '../../components/LineDetails.astro';
+import LineKey from '../../components/LineKey.astro';
+import {lines} from '../../data/lines';
 import RegionalSpeeds from '../../components/RegionalSpeeds.astro';
 import Base from '../../layouts/Base.astro';
 import {regions,offersAt,centers} from '../../data/datacenters';
 import {path,money,cycles,updated,plans} from '../../data/plans';
 import {guide} from '../../data/articles';
 ---
-<Base title="搬瓦工机房线路对照表｜BWH 三网实测、机房编号、套餐与价格" description={'查 31 个地区电信、联通、移动延迟和京沪粤双向速度，比较搬瓦工 '+centers.length+' 个机房的线路、最低首付和年付，区分洛杉矶 DC2、DC5、DC6、DC9，东京 DC1 和 DC8，查找对应套餐与三网实测。'}>
+<Base title="搬瓦工机房线路对照表｜BWH 三网实测、机房编号、套餐与价格" description={'查 31 个地区电信、联通、移动回程线路、延迟与丢包，对比 CN2 GIA、CMIN2、联通 Premium、SoftBank 等互联，查看搬瓦工 '+centers.length+' 个机房的线路、最低首付和年付，区分洛杉矶 DC2、DC5、DC6、DC9，东京 DC1 和 DC8，查找对应套餐与三网实测。'}>
 <div class="wrap section directory">
   <small>BandwagonHost · <time datetime={updated}>{updated}</time> 北京时间</small>
   <h1>搬瓦工机房线路对照表</h1>
   <p>从 {plans.length} 款 BWH VPS 查找 {centers.length} 个机房。首付是本次目录里该机房单次应付最少的一笔，年付是最便宜的全年报价，二者可能来自不同配置。</p>
-  <div class="shortcuts"><a href="#network-samples">查三网速度与延迟 ↓</a>{regions.map(r=><a href={'#'+r.id}>{r.name} ↓</a>)}<a href="#how">怎么看线路和价格？</a></div>
+  <div class="shortcuts"><a href="#network-samples">查三网回程与速度 ↓</a>{regions.map(r=><a href={'#'+r.id}>{r.name} ↓</a>)}<a href="#line-key">线路与 AS 编号 ↓</a></div>
   <RegionalSpeeds/>
+  <LineKey/>
   {regions.map(region=>
     <section id={region.id}>
       <h2>{region.name}</h2><p>{region.intro}</p>
       <table>
-        <caption>{region.name}机房 · 美元报价，点击价格可查看配置</caption>
-        <thead><tr><th scope="col">机房与编号</th><th scope="col">互联与特点</th><th scope="col">最低首付</th><th scope="col">最低年付</th><th scope="col">可选套餐</th></tr></thead>
-        <tbody>{region.codes.map(offersAt).map(({code,name,network,first,year,count})=>
+        <caption>{region.name}机房 · 官方互联项目，未分列的线路以实测为准</caption>
+        <thead><tr><th scope="col">机房与编号</th><th scope="col">国内运营商与其他互联</th><th scope="col">最低首付</th><th scope="col">最低年付</th><th scope="col">可选套餐</th></tr></thead>
+        <tbody>{region.codes.map(offersAt).map(({code,name,first,year,count})=>
           <tr id={code}>
-            <th scope="row">{name} <small>{code}</small></th>
-            <td class="line">{network}</td>
+            <th scope="row">{name} <small>{code}</small><small class="facility">{lines[code].facility}</small></th>
+            <td class="line"><LineDetails {code}/></td>
             <td>{first?<a href={path(first.plan)}>{money(first.cents)} / {cycles[first.months]}<span>{first.plan.title}</span></a>:'暂无报价'}</td>
             <td>{year?<a href={path(year.plan)}>{money(year.cents)} / 年付<span>{year.plan.title}</span></a>:'未列年付'}</td>
             <td><a href={'/plans/?dc='+code} aria-label={'筛选'+name+'的 '+count+' 款套餐'}>{count} 款 →</a></td>
@@ -45,9 +49,9 @@ import {guide} from '../../data/articles';
  .directory>p,section>p{max-width:870px}
  caption{text-align:left;margin-bottom:8px;font-size:13px;color:var(--muted)}
  th,td{padding:13px 15px;vertical-align:middle}
- thead th:first-child{width:19%}
+ thead th:first-child{width:18%}
  th[scope=row]{background:#fff;font-size:15px}
- .line{width:29%;color:var(--muted)}
+ .line{width:40%;color:var(--muted)}
  td a{display:block;font-weight:650}
  tr small,td span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
  tr:target>*{background:#fff4cc}
@@ -62,7 +66,8 @@ import {guide} from '../../data/articles';
   tr{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;align-content:start}
   th,td{border:0;padding:9px 12px;font-size:14px}
   tr:target{background:#fff4cc}
-  th[scope=row]{grid-column:1/-1;background:#e6efff;display:flex;justify-content:space-between;gap:4px;align-items:center}
+  th[scope=row]{grid-column:1/-1;background:#e6efff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;align-items:center}
+  .facility{flex-basis:100%}
   .line{grid-column:1/-1;width:100%}
   td:last-child{grid-column:1/-1;border-top:1px solid var(--line)}
   td:last-child a:before{content:"筛选本机房的 "}

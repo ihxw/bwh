@@ -1,4 +1,6 @@
 ---
+import LineDetails from '../../components/LineDetails.astro';
+import {lines} from '../../data/lines';
 import Benchmarks from '../../components/Benchmarks.astro';
 import {articleSamples,planSamples} from '../../data/benchmarks';
 import {planSummary} from '../../data/discovery';
@@ -10,6 +12,7 @@ export function getStaticPaths(){
  return plans.map(p=>({params:{id:String(p.id)},props:{p}}))
 }
 const {p}=Astro.props;
+const planNetworks=p.locations.length===1?lines[p.locations[0]].name+' · '+lines[p.locations[0]].brief:p.locations.length+' 个可选机房的互联与线路实测';
 const family=plans.filter(o=>o.group===p.group).sort((a,b)=>a.disk-b.disk||a.traffic-b.traffic);
 const idx=family.indexOf(family.find(o=>o.id===p.id));
 const related=[family[idx-1],family[idx+1],plans.find(o=>o.group===({basic:'pro',pro:'sla',sla:'pro',HK_8:'JPTY_8',JPTY_8:'JPOS_6',JPOS_6:'SG_8',SG_8:'JPOS_6',dubai:'pro'})[p.group]&&o.disk===p.disk&&(p.traffic<15000||p.traffic===o.traffic))].filter(Boolean);
@@ -23,7 +26,7 @@ const sample={
   95:'NodeSeek #615014 的香港 40G 样本中，电信晚间单连接约 300 至 400 Mbps，作者同时记录了部分联通和移动去程丢包。'
 }[p.id];
 ---
-<Base plan={p} title={'搬瓦工 '+p.title+' 点评、价格与可选机房｜BWH VPS 指南'} description={planSummary(p)+p.note}>
+<Base plan={p} title={'搬瓦工 '+p.title+' 价格、机房线路与点评｜BWH VPS 指南'} description={planSummary(p)+planNetworks+'。'+p.note}>
 <div class="wrap section">
  <div class="detail">
  <div>
@@ -31,6 +34,7 @@ const sample={
  <h1>搬瓦工 {p.title}</h1>
  <p>{planSummary(p)}</p>
  <p>{p.note}</p><p>{p.intro}</p>
+ <p class="network-start"><a href="#plan-networks">{p.locations.length===1?lines[p.locations[0]].brief:'查看 '+p.locations.length+' 个机房的线路配置'} ↓</a></p>
  <div class="specs">{[['vCPU',p.cpu+' 核'],['内存',p.ram+' MB'],['SSD',p.disk+' GB'],['月流量',traffic(p.traffic)],['端口',p.port/1000+' Gbps']].map(([key,value])=><div><small>{key}</small><b>{value}</b></div>)}</div>
  </div>
  <aside class="panel"><h2>付款周期</h2><table><thead><tr><th>周期</th><th>应付总额</th><th>折合每月</th></tr></thead>
@@ -42,8 +46,16 @@ const sample={
  </div>
  <Benchmarks ids={planSamples[p.id]}/>
  <div class="detail lower">
- <div><h2>机房和线路</h2>
- {p.locations.map(dc=><div class="dc"><b><a href={'/datacenters/#'+dc}>{locations[dc][0]} <small>{dc}</small></a></b><p>{locations[dc][1]} {Object.keys(p.unavailable).filter(m=>p.unavailable[m].includes(dc)).map(m=>cycles[m]+'缺货').join(' ')}</p></div>)}
+ <div id="plan-networks"><h2>机房和线路</h2>
+ <p class="fine">机房互联按官方目录列出。展开可查看同机房的第三方线路样本，机型、地区和时段可能不同。<a href="/datacenters/#network-samples">查三网回程实测</a> · <a href="/datacenters/#line-key">线路名称说明</a></p>
+ {p.locations.map(dc=>{
+   const unavailable=Object.keys(p.unavailable).filter(m=>p.unavailable[m].includes(dc));
+   return <div class="dc">
+    <b><a href={'/datacenters/#'+dc}>{locations[dc][0]} <small>{dc}</small></a></b> <span class="facility">{lines[dc].facility}</span>
+    <LineDetails code={dc}/>
+    {unavailable.length>0&&<p>{unavailable.map(m=>cycles[m]+'缺货').join(' ')}</p>}
+   </div>
+ })}
  </div>
  <aside><h2>实测参考</h2><p>{sample||'暂无可核实的同款逐项实测。以下为相关机房或系列的选购分析，不能据此推算这台机器的速度。'}</p><a href={reading.url}>{reading.title} →</a>
  {articleSamples[reading.key]&&!planSamples[p.id]&&<p><a href={reading.url+'#results'}>查看相关机房的网络质量与速度 ↓</a></p>}
@@ -60,3 +72,9 @@ const sample={
  })}</div>
 </div>
 </Base>
+<style>
+ #plan-networks{scroll-margin-top:15px}
+ .facility{display:inline-block;color:var(--muted);font-size:13px;margin-left:5px}
+ .network-start{margin:10px 0}
+ .network-start a{font-size:15px;font-weight:600}
+</style>
