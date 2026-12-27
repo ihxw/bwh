@@ -1,0 +1,79 @@
+---
+import {samples} from '../data/benchmarks';
+const {ids=[]}=Astro.props;
+const reports=ids.map(id=>samples[id]);
+---
+{reports.length>0&&
+  <details class="benchmarks" id="results">
+    <summary>
+      <span class="terminal" aria-hidden="true" data-no-markdown>&gt;_</span>
+      <span>
+        <strong class="closed" data-no-markdown>点击查看测试脚本详细结果</strong>
+        <strong class="opened" data-no-markdown>点击收起测试脚本详细结果</strong>
+        <span class="summary-note">{reports.length} 份公开记录 · {reports.map(r=>r.name.split(' · ')[0]).join(' / ')}</span>
+      </span>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+    </summary>
+    <div class="reports">
+      <h2>测试脚本详细结果</h2>
+      <p class="scope">下表按公开记录整理，保留可核实的字段和单位。每组仅代表当时的样机和网络，本站未复测。</p>
+      {reports.map((r,i)=><div class="report" id={'sample-'+ids[i]}>
+        <h3>{r.name}</h3>
+        <p class="source">{[r.source,r.when,r.method].filter(Boolean).join(' · ')}</p>
+        <p>{r.machine}</p>
+        {[...r.tables,...(r.extra?[r.extra]:[])].map(t=><div class="tablebox" tabindex="0" role="region" aria-label={t.caption}>
+          <table>
+            <caption>{t.caption}</caption>
+            <thead><tr>{t.headings.map(col=><th scope="col">{col}</th>)}</tr></thead>
+            <tbody>{t.rows.map(row=><tr><th scope="row">{row[0]}</th>{row.slice(1).map(cell=><td>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>)}
+        {r.caveat&&<p class="scope">{r.caveat}</p>}
+      </div>)}
+      <a data-no-markdown href="#results">回到折叠栏 ↑</a>
+    </div>
+  </details>
+}
+<style>
+ .benchmarks{border:1px solid #adc6fc;background:#fff;border-radius:14px;padding:0;margin:20px 0;box-shadow:0 3px 8px #284ce40a;scroll-margin-top:16px;overflow-wrap:anywhere}
+ summary{list-style:none;display:flex;align-items:center;padding:17px 18px;gap:14px;border-radius:13px;background:linear-gradient(102deg,#143bb4,#245ae2);color:white}
+ summary::-webkit-details-marker{display:none}
+ summary:hover{background:#123aa9}
+ summary:focus-visible,.tablebox:focus-visible{outline:3px solid #167759;outline-offset:3px}
+ summary strong{font-size:18px;color:white;line-height:1.55}
+ .terminal{display:grid;place-items:center;border-radius:9px;font:700 19px/1 monospace;background:#fff;color:#234dc8;width:38px;height:38px;flex-shrink:0}
+ .summary-note{display:block;color:#e5efff;font-size:13px;font-weight:500;margin-top:2px;line-height:1.5}
+ summary svg{margin-left:auto;flex-shrink:0}
+ .opened,[open] .closed{display:none}
+ [open] .opened{display:inline}
+ [open] summary{border-radius:13px 13px 0 0}
+ [open] svg{transform:rotate(180deg)}
+ .reports{padding:20px 22px}
+ .reports h2{margin:0;font-size:22px}
+ .report{border-top:1px solid var(--line);margin:18px 0;padding-top:8px;scroll-margin-top:10px}
+ .reports p{margin:7px 0;font-size:15px;line-height:1.75}
+ .reports .source{font-size:13px;font-weight:600;color:var(--blue)}
+ .reports .scope{font-size:14px;color:var(--muted)}
+ .tablebox{overflow-x:auto;max-width:100%;margin:14px 0}
+ .tablebox table{margin:0;font-size:14px;line-height:1.6}
+ caption{text-align:left;font-weight:700;padding-bottom:6px;color:#334c70}
+ td,th{text-align:right;padding:9px 10px;white-space:nowrap}
+ th:first-child{text-align:left}
+ th[scope=row]{background:white;font-weight:500;position:sticky;left:0}
+ tbody tr:hover>*{background:#f3f7ff}
+ @media(max-width:600px){
+  .reports{padding:14px}
+  .report h3{font-size:18px}
+  summary{padding:14px 12px;gap:10px}
+  summary strong{font-size:16px}
+  .terminal{font-size:15px;width:29px;height:29px}
+  .summary-note{font-size:12px}
+  .tablebox table{font-size:13px}
+  td,th{padding:8px 5px}
+  th[scope=row]{white-space:normal;min-width:4.5em}
+  thead th{white-space:normal;word-break:normal;overflow-wrap:normal}
+  tr:has(>:nth-child(3):last-child) td:nth-child(2){white-space:normal;word-break:normal;overflow-wrap:normal}
+  thead th:first-child{word-break:normal}
+  .tablebox:has(th:nth-child(5))::after{content:'可左右滑动查看完整数据';display:block;font-size:12px;color:var(--muted);margin-top:4px}
+ }
+</style>

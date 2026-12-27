@@ -1,8 +1,9 @@
 ---
+import ArticleHeader from '../../components/ArticleHeader.astro';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import {articles} from '../../data/articles';
-import {getPlan,path,money,traffic,ram,updated} from '../../data/plans';
+import {getPlan,path,money,traffic,ram} from '../../data/plans';
 export function getStaticPaths(){
  return articles.filter(a=>a.pid).map(a=>({params:{slug:a.slug},props:{a}}));
 }
@@ -14,11 +15,9 @@ const sections=import.meta.glob('../../reviews/*.md',{eager:true});
 const {Content}=sections['../../reviews/'+a.key+'.md'];
 const next=articles[(articles.indexOf(articles.find(v=>v.key===a.key))+1)%articles.length];
 ---
-<Base title={a.title+'｜BWH 搬瓦工 VPS 指南'} description={a.desc}>
+<Base article={a} title={a.title+'｜BWH VPS 指南'} description={a.desc}>
  <article class="page">
-  <a href="/articles/">全部攻略</a>　/　<small>{a.tag}</small>
-  <h1>{a.title}</h1>
-  <p class="updated">整理于 2026-12-27（北京时间） · 价格快照 {updated} {a.key==='operations'?'· 自管 VPS 操作建议':'· 测试数据来自第三方公开记录'}</p>
+  <ArticleHeader article={a}/>
   <Content/>
   {a.key==='export'&&<>
    <h2>同样做一年，线路和配置各要多花多少？</h2>

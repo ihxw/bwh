@@ -1,12 +1,13 @@
 ---
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import {guide} from '../../data/articles';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
+const a=guide('coupon');
 ---
-<Base title="2026 BWH 搬瓦工优惠码怎么核实？先看结账总额" description="2026 年 BWH 搬瓦工 VPS 优惠码核验指南：识别过期码、检查结账折扣，并比较付款周期。">
+<Base article={a} title={a.title+'｜BWH VPS 指南'} description={a.desc}>
   <article class="page">
-    <span class="eyebrow">优惠与预算</span>
-    <h1>2026 BWH 搬瓦工优惠码怎么核实？先看结账总额</h1>
-    <p class="updated">整理日期：2026-12-26 · 价格与活动以购买时官网显示为准</p>
+    <ArticleHeader article={a}/>
     <p>搜索 BWH 搬瓦工优惠时，常能看到旧折扣码、过期活动和没有标明日期的购买教程。它们看起来像最新消息，实际未必还能在订单中生效。与其先按文章里的折后价做预算，不如把优惠是否有效交给结账页面确认。</p>
 
     <h2>目前的优惠信息该怎么理解</h2>

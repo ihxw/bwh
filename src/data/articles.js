@@ -1,15 +1,35 @@
+import {getPlan,money,updated} from './plans';
+const cost=(pid,m)=>money(getPlan(pid).prices[m]);
+const meta={
+ export:['2026-12-27T09:15:38+08:00','store','欧美询盘站可以从 Basic 40G 年付 '+cost(45,12)+' 起步。国内团队每天维护北美商城，可先用月付 '+cost(89,1)+' 的 80G 电商款比较洛杉矶 DC6 和 DC9。'],
+ operations:['2026-12-27T09:15:38+08:00','backup','升级前用 KiwiVM 手动保留快照，再单独备份订单数据库。主机或网络问题可提交工单，插件回退和新订单对账需要店铺自己处理。'],
+ routes:['2026-12-27T09:12:01+08:00','routes','深圳电信样本从本地测到 DC9 约 156 ms、DC6 约 162 ms。换到广东联通，服务器回深圳的末跳是 DC6 低约 4 ms。选机房先对齐运营商和测试方向。'],
+ asia:['2026-12-27T09:12:01+08:00','routes','同为 40G 和每月 500 GB 流量，大阪 Ultra 月付 '+cost(134,1)+'，香港 '+cost(95,1)+'，东京 '+cost(108,1)+'。有频繁跨区查询时，把到数据库的往返时间也算进去。'],
+ sla:['2026-12-27T09:12:01+08:00','server','DC5 的 40G SLA 方案年付 '+cost(165,12)+'，常规电商 40G 年付 '+cost(88,12)+'。需要持续使用 CPU 或书面可用率承诺的团队，更有理由支付差价。'],
+ singapore:['2026-12-27T09:12:01+08:00','routes','在上海移动这组样本里，晚间从新加坡下载的速度比白天慢。单连接降了约 3%，四连接降了约 20%。批量传图的团队还要看上行和重传。'],
+ basic:['2026-12-27T09:12:01+08:00','server','长期开一个轻量展示站，Basic 40G 年付 '+cost(45,12)+'。只需一个月的展会页，80G 能按月付 '+cost(46,1)+'，首笔支出更低。'],
+ limited:['2026-12-27T09:12:01+08:00','server','MEGABOX PRO 的 40G 只说明磁盘容量。对比常规款还要核对机房、流量和续费资格，历史活动样机的跑分不能套用到在售 Basic。'],
+ dubai:['2026-12-27T09:12:01+08:00','routes','在迪拜短期建站，独立 40G 列出的月价是 '+cost(115,1)+'。需要更多流量时，可对照同样支持 AEDXB_1 的 E-Commerce 套餐，并在下单前确认机房。'],
+ roundup:['2026-12-27T08:53:46+08:00','routes','香港 80 多个探针的平均延迟为 46.2 ms。洛杉矶 DC9 样机到上海的三网 TCP 大包延迟为 129 至 136 ms。两组测试协议不同，建议按自己的运营商寻找对应样本。'],
+ coupon:['2026-12-27T08:45:30+08:00','store','查看购物车里的折扣行、首期总额和续费金额。优惠码验证成功后，仍要确认折扣只适用于首期，还是每次续费都有效。'],
+ selection:['2026-12-27T08:45:30+08:00','server','先确定买家所在地、后台操作频率和内存占用，再比较同一周期的订单总额。自管 VPS 还要为系统维护、备份和故障恢复留出预算。']
+};
 export const articles = [
- ['export','bwh-export','外贸独立站','海外客户下单，国内团队运营，服务器放哪里？','用欧美询盘站和跨境商城两个场景，比较线路和全年账单。',88],
- ['operations','bwh-store-operations','店铺运维','大促前怎么备份？出故障后怎样提工单？','用一次支付插件升级，说明 KiwiVM 的自动备份、快照和客服分工。',89],
- ['routes','bwh-dc6-dc9','线路对比','广东电信和联通怎么选 DC6、DC9 和东京？','两组 NodeSeek 路由记录，比较五个机房的末跳延迟。',88],
+ ['export','bwh-export','外贸独立站','外贸独立站怎么选搬瓦工机房？欧美询盘站与跨境商城对比','用欧美询盘站和跨境商城两个场景，比较线路和全年账单。',88],
+ ['operations','bwh-store-operations','店铺运维','搬瓦工 KiwiVM 自动备份、快照与客服工单怎么用？','用一次支付插件升级，说明 KiwiVM 的自动备份、快照和客服分工。',89],
+ ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','按运营商查看往返时间和 NextTrace 末跳，比较两台洛杉矶样机的 NQ 跑分和磁盘读写。',88],
  ['asia','bwh-asia','亚太评测','香港、东京、大阪 Ultra，哪些访问值得多花钱？','香港晚高峰的不同体验，和西安移动到大阪的 500 次探测。',95],
- ['sla','bwh-dc5-sla','性能与保障','DC5 的 SLA 值多少？和普通电商款算一笔账','对照 NodeQuality 跑分、CPU 持续使用规则和服务补偿。',165],
- ['singapore','bwh-singapore','新加坡评测','新加坡 SG8 单连接很快，晚上也一样吗？','把江苏移动、上海移动和一台 6 核机器的结果分开看。',173],
+ ['sla','bwh-dc5-sla','性能与保障','搬瓦工 DC5 SLA 评测，和普通电商款一年差多少？','对照 NodeQuality 跑分、CPU 持续使用规则和服务补偿。',165],
+ ['singapore','bwh-singapore','新加坡评测','搬瓦工新加坡 SG8 评测，晚高峰下载和白天差多少？','把江苏移动、上海移动和一台 6 核机器的结果分开看。',173],
  ['basic','bwh-basic','建站预算','Basic 从 40G 到 480G，建站该在哪一档停下？','按项目时长、内存和月流量判断升级时机。',45],
  ['limited','bwh-limited','限量款观察','MEGABOX PRO 和常规 40G，硬盘一样就能替代吗？','读懂一份 NodeSeek 的 NQ 与 TQ 晚高峰记录。',45],
  ['dubai','bwh-dubai','中东选购','在迪拜建站，独立套餐和 E-Commerce 怎么选？','比较相同容量的端口、流量、本地互联和起付周期。',115],
- ['roundup','bwh-2026-review-roundup','第三方实测','香港与洛杉矶 VPS 实测汇总','从香港探针、DC9 跑分到 MINIBOX 短期监控。'],
- ['coupon','bwh-2026-coupon-guide','优惠与预算','搬瓦工优惠码怎么核实？','分清首期优惠和续费折扣，看懂实际应付总额。'],
- ['selection','bwh-2026-vps-selection','购买入门','首次购买 BWH，从用途到运维成本','判断业务是否适合自管 VPS，了解开通后的维护工作。']
-].map(([key,slug,tag,title,desc,pid])=>({key,slug,tag,title,desc,pid,url:'/articles/'+slug+'/'}));
+ ['roundup','bwh-2026-review-roundup','第三方实测','2026 搬瓦工香港与洛杉矶 VPS 实测汇总','从香港探针、DC9 跑分到 MINIBOX 短期监控。'],
+ ['coupon','bwh-2026-coupon-guide','优惠与预算','2026 搬瓦工优惠码怎么核实？先看结账总额','分清首期优惠和续费折扣，看懂实际应付总额。'],
+ ['selection','bwh-2026-vps-selection','购买入门','首次购买 BWH VPS，如何选线路和估算运维成本？','判断业务是否适合自管 VPS，了解开通后的维护工作。']
+].map(([key,slug,tag,title,desc,pid])=>{
+  const [published,topic,answer]=meta[key];
+  const modified=pid && updated>'2026-12-27'?updated:'2026-12-27';
+  return {key,slug,tag,title,desc,pid,url:'/articles/'+slug+'/',published,modified,topic,answer};
+});
 export const guide = key => articles.find(a=>a.key===key);

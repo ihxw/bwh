@@ -1,5 +1,6 @@
 ---
+import {articleSamples} from '../data/benchmarks';
 import {articles} from '../data/articles';
 const {list=articles}=Astro.props;
 ---
-<div class="reading">{list.map(a=><a href={a.url}><small>{a.tag}</small><h3>{a.title}</h3><p>{a.desc}</p><span>阅读全文 →</span></a>)}</div>
+<div class="reading">{list.map(a=><a href={a.url}><small>{a.tag}</small><h3>{a.title}</h3><p>{a.desc}</p><span>{articleSamples[a.key]?'查看 '+articleSamples[a.key].length+' 份测试记录':'阅读全文'} →</span></a>)}</div>

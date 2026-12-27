@@ -1,4 +1,6 @@
 ---
+import Benchmarks from '../../components/Benchmarks.astro';
+import {planSamples} from '../../data/benchmarks';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import {plans,cycles,money,locations,path,ram,updated,traffic} from '../../data/plans';
@@ -12,6 +14,8 @@ const idx=family.indexOf(family.find(o=>o.id===p.id));
 const related=[family[idx-1],family[idx+1],plans.find(o=>o.group===({basic:'pro',pro:'sla',sla:'pro',HK_8:'JPTY_8',JPTY_8:'JPOS_6',JPOS_6:'SG_8',SG_8:'JPOS_6',dubai:'pro'})[p.group]&&o.disk===p.disk&&(p.traffic<15000||p.traffic===o.traffic))].filter(Boolean);
 const reading=guide(p.article);
 const sample={
+  134:'NodeSeek #1070191 的大阪 40G 样机在西安移动逐跳测试中收到 498 次终点回复，平均 RTT 为 111.9 ms。',
+  173:'上海移动连接新加坡约 40G 的样机，晚间 iPerf3 单连接下载 191.29 Mbps，四连接下载 376.62 Mbps。',
   165:'NodeSeek #707928 的 DC5 季付样机为 3 核、约 2 GB。2026 年 4 月 30 日 NQ 报告的 Sysbench 单线程为 3625.93，多线程为 10669.17。一次跑分无法验证月度可用率。',
   175:'NodeSeek #763580 的 SG8 样机为 6 核、约 8 GB，盘内可见约 157G。6 月 6 日 Sysbench 单线程 4356.30，多线程 25333.02，适合参考短时计算能力。',
   95:'NodeSeek #615014 的香港 40G 样本中，电信晚间单连接约 300 至 400 Mbps，作者同时记录了部分联通和移动去程丢包。'
@@ -34,6 +38,7 @@ const sample={
  <p class="fine">{updated} 美元快照{p.group==='dubai'?'，独立页仅列月价，库存待确认':''}。推广链接按产品编号跳转，本站可能获得佣金。请在官网选择周期和机房。</p>
  </aside>
  </div>
+ <Benchmarks ids={planSamples[p.id]}/>
  <div class="detail lower">
  <div><h2>机房和线路</h2>
  {p.locations.map(dc=><div class="dc"><b>{locations[dc][0]} <small>{dc}</small></b><p>{locations[dc][1]} {Object.keys(p.unavailable).filter(m=>p.unavailable[m].includes(dc)).map(m=>cycles[m]+'缺货').join(' ')}</p></div>)}

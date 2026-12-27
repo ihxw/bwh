@@ -1,13 +1,14 @@
 ---
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import {guide} from '../../data/articles';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import {affiliate} from '../../data/plans';
+const a=guide('selection');
 ---
-<Base title="BWH VPS 怎么选：从用途、线路到运维成本" description="从资源、访问地区、机房线路和自主管理能力出发，整理 2026 年 BWH 搬瓦工 VPS 选购思路。">
+<Base article={a} title={a.title+'｜BWH VPS 指南'} description={a.desc}>
   <article class="page">
-    <span class="eyebrow">套餐选择</span>
-    <h1>BWH VPS 怎么选：从用途、线路到运维成本</h1>
-    <p class="updated">整理日期：2026-12-26 · 套餐供货和配置以官网实时页面为准</p>
+    <ArticleHeader article={a}/>
     <p>挑 VPS 时，套餐名字和宣传参数很容易让人先入为主。更稳妥的顺序是先写下要运行的服务、访客主要来自哪里、能接受多少月费，再去筛产品。这样能少买闲置资源，也不容易为了“热门机房”付出不必要的成本。</p>
 
     <p>想先看不同机房在公开测试里的样本和限制，可读<a class="small-link" href="/articles/bwh-2026-review-roundup/">BWH 香港与洛杉矶 VPS 实测整理</a>。需要查看当前选择时，也可以<a class="small-link" href={affiliate()} target="_blank" rel="sponsored nofollow noopener">打开 BWH 套餐页</a>。</p>

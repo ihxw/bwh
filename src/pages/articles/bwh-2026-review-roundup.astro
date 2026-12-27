@@ -1,12 +1,13 @@
 ---
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import {guide} from '../../data/articles';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
+const a=guide('roundup');
 ---
-<Base title="2026 BWH VPS 第三方实测汇总：香港与洛杉矶表现" description="整理 2026 年公开的搬瓦工香港和洛杉矶 VPS 实测记录，说明线路表现、测试限制和购买前的判断方法。">
+<Base article={a} title={a.title+'｜BWH VPS 指南'} description={a.desc}>
   <article class="page">
-    <span class="eyebrow">第三方实测整理</span>
-    <h1>2026 BWH VPS 第三方实测汇总：香港与洛杉矶表现</h1>
-    <p class="updated">整理日期：2026-12-26 · 本文归纳公开测评，不是本站自测</p>
+    <ArticleHeader article={a}/>
     <p>只看“CN2 GIA”“三网优化”这样的产品标签，很难知道自己所在城市和运营商实际会遇到什么表现。下面把 2026 年几份公开测试里能对照的方法和结果放在一起看：香港方案样本覆盖较广，洛杉矶 DC9 有独立机器测试，另一份小套餐监测则展示了运营商之间的差异。</p>
     <p>这些结果来自不同产品、不同日期和不同测试网络，不能当成同一场横向对比，也不能保证每位用户都会得到相同数字。它们更适合帮助你列出下单前要验证的问题。</p>
 
