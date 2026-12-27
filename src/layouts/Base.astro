@@ -63,7 +63,6 @@ const absolute=(url)=>new URL(url,Astro.site);
   <main id="main"><slot /></main>
   <footer><div class="wrap">
     <div class="split"><b>{siteName}</b><div class="links"><a href="/#faq">常见问题</a><a href="/rss.xml">RSS 订阅</a>{info&&<a href={new URL('index.md',info.url)}>Markdown</a>}</div></div>
-    <p>本站独立运营，与搬瓦工官方无隶属关系。通过推广链接购买，本站可能获得佣金。价格、库存、机房及服务条件以官方结账页和条款为准。</p>
   </div></footer>
 </body>
 </html>
