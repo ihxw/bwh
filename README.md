@@ -36,3 +36,5 @@ cp -a dist/. /var/www/bwh-aff-site/
 - `src/pages/articles/bwh-2026-coupon-guide.astro`：优惠码核验与付款周期
 - `src/pages/articles/bwh-2026-vps-selection.astro`：用途、线路与运维成本
 - `src/pages/articles/index.astro`：文章目录
+
+- `src/pages/articles/bwh-2026-review-roundup.astro`：第三方实测数据整理与选购解读
