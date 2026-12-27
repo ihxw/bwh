@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Buy from '../../components/Buy.astro';
+import {plans,cycles,money,locations,path,ram,updated,traffic} from '../../data/plans';
+import {guide} from '../../data/articles';
+export function getStaticPaths(){
+ return plans.map(p=>({params:{id:String(p.id)},props:{p}}))
+}
+const {p}=Astro.props;
+const family=plans.filter(o=>o.group===p.group).sort((a,b)=>a.disk-b.disk||a.traffic-b.traffic);
+const idx=family.indexOf(family.find(o=>o.id===p.id));
+const related=[family[idx-1],family[idx+1],plans.find(o=>o.group===({basic:'pro',pro:'sla',sla:'pro',HK_8:'JPTY_8',JPTY_8:'JPOS_6',JPOS_6:'SG_8',SG_8:'JPOS_6',dubai:'pro'})[p.group]&&o.disk===p.disk&&(p.traffic<15000||p.traffic===o.traffic))].filter(Boolean);
+const reading=guide(p.article);
+const sample={
+  165:'NodeSeek #707928 的 DC5 季付样机为 3 核、约 2 GB。2026 年 4 月 30 日 NQ 报告的 Sysbench 单线程为 3625.93，多线程为 10669.17。一次跑分无法验证月度可用率。',
+  175:'NodeSeek #763580 的 SG8 样机为 6 核、约 8 GB，盘内可见约 157G。6 月 6 日 Sysbench 单线程 4356.30，多线程 25333.02，适合参考短时计算能力。',
+  95:'NodeSeek #615014 的香港 40G 样本中，电信晚间单连接约 300 至 400 Mbps，作者同时记录了部分联通和移动去程丢包。'
+}[p.id];
+---
+<Base title={'搬瓦工 '+p.title+' 点评、价格与可选机房｜BWH VPS 指南'} description={p.note}>
+<div class="wrap section">
+ <a href="/plans/">← 全部套餐</a>
+ <div class="detail">
+ <div>
+ <small>{p.use}　/　产品编号 {p.id}</small>
+ <h1>{p.title}</h1>
+ <p>{p.note}</p><p>{p.intro}</p>
+ <div class="specs">{[['vCPU',p.cpu+' 核'],['内存',p.ram+' MB'],['SSD',p.disk+' GB'],['月流量',traffic(p.traffic)],['端口',p.port/1000+' Gbps']].map(([key,value])=><div><small>{key}</small><b>{value}</b></div>)}</div>
+ </div>
+ <aside class="panel"><h2>付款周期</h2><table><thead><tr><th>周期</th><th>应付总额</th><th>折合每月</th></tr></thead>
+ <tbody>{p.periods.map(m=><tr><td>{cycles[m]}</td><td><b>{money(p.prices[m])}</b></td><td>{money(p.prices[m]/m)}</td></tr>)}</tbody></table>
+ {p.periods.includes(12)&&p.first<12&&<p>按当前价格用满一年，年付比连续{cycles[p.first]}省 <b>{money(12/p.first*p.prices[p.first]-p.prices[12])}</b>。</p>}
+ <Buy plan={p} label="去 BWH 选购此款"/>
+ <p class="fine">{updated} 美元快照{p.group==='dubai'?'，独立页仅列月价，库存待确认':''}。推广链接按产品编号跳转，本站可能获得佣金。请在官网选择周期和机房。</p>
+ </aside>
+ </div>
+ <div class="detail lower">
+ <div><h2>机房和线路</h2>
+ {p.locations.map(dc=><div class="dc"><b>{locations[dc][0]} <small>{dc}</small></b><p>{locations[dc][1]} {Object.keys(p.unavailable).filter(m=>p.unavailable[m].includes(dc)).map(m=>cycles[m]+'缺货').join(' ')}</p></div>)}
+ </div>
+ <aside><h2>实测参考</h2><p>{sample||'暂无可核实的同款逐项实测。以下为相关机房或系列的选购分析，不能据此推算这台机器的速度。'}</p><a href={reading.url}>{reading.title} →</a>
+ <h2>流量够用吗？</h2><p>按每月 30 天、每次访问由源站传出 2 MB 估算，留出 20% 余量后，平均每天约可支持 {Math.floor(p.traffic*1000*.8/2/30).toLocaleString('en-US')} 次访问。这个数字只估算流量，实际还要计入备份、其他传输和服务器处理能力。</p>
+ </aside>
+ </div>
+ <h2>相邻配置与同容量方案</h2>
+ <div class="reading">{related.map(o=>{
+  const m=[12,6,3,1].find(m=>o.periods.includes(m)&&p.periods.includes(m));
+  const diff=m?o.prices[m]-p.prices[m]:0;
+  return <a href={path(o)}><small>{m?cycles[m]+(diff===0?'同价':(diff>0?'多付 ':'少付 ')+money(Math.abs(diff))):'查看可选周期'}</small><h3>{o.title}</h3><p>{o.note}</p><span>查看详情 →</span></a>
+ })}</div>
+</div>
+</Base>

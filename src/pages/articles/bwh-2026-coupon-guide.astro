@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
+import Buy from '../../components/Buy.astro';
 ---
 <Base title="2026 BWH 搬瓦工优惠码怎么核实？先看结账总额" description="2026 年 BWH 搬瓦工 VPS 优惠码核验指南：识别过期码、检查结账折扣，并比较付款周期。">
   <article class="page">
@@ -32,6 +32,6 @@ const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
       <li>你能自行维护 VPS 系统、应用和备份。</li>
     </ul>
     <p>本站含推广链接，使用链接购买可能为本站带来佣金，不会因此增加你的结账金额。套餐或活动信息若有变化，请以购买时显示为准。</p>
-    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看官方实时套餐 ↗</a><a class="button secondary" href="/articles/">更多选购文章</a></div>
+    <div class="actions"><Buy label="查看官方实时套餐"/><a class="btn light" href="/plans/">比较各档价格</a></div>
   </article>
 </Base>

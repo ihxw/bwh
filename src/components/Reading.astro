@@ -1,0 +1,5 @@
+---
+import {articles} from '../data/articles';
+const {list=articles}=Astro.props;
+---
+<div class="reading">{list.map(a=><a href={a.url}><small>{a.tag}</small><h3>{a.title}</h3><p>{a.desc}</p><span>阅读全文 →</span></a>)}</div>

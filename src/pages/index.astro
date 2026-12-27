@@ -1,67 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
-const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
+import Match from '../components/Match.astro';
+import Network from '../components/Network.astro';
+import Reading from '../components/Reading.astro';
+import Buy from '../components/Buy.astro';
+import {articles} from '../data/articles';
+import {plans,getPlan,updated,path,money,cycles,ram,traffic,locations} from '../data/plans';
+const picks=[
+ [45,'省钱建站','适合个人博客和海外站点，支持半年付和年付。'],
+ [88,'国内访问','优先比较洛杉矶 DC6、DC9，还可选东京和大阪。'],
+ [134,'日本低延迟','关西业务可按月试用，关注移动晚高峰表现。'],
+ [165,'企业应用','洛杉矶 DC5，提供 99.99% 月度 SLA。']
+];
 ---
-<Base title="BWH 搬瓦工 VPS 选购指南｜套餐、机房与购买前检查" description="BWH（搬瓦工）VPS 选购指南：整理套餐、机房线路与购买核对事项，说明自主管理要求。">
-  <section class="hero">
+<Base title="BWH 搬瓦工 VPS 选购指南｜套餐价格对比与 NodeSeek 机房评测" description="按预算、用途、机房比较搬瓦工 Basic、CN2 GIA-E、SLA、Ultra 和迪拜套餐，查看社区实测与购买建议。">
+  <div class="lead"><div class="wrap hero">
     <div>
-      <span class="eyebrow">BWH VPS 独立选购指南</span>
-      <h1>BWH VPS 怎么选？<br />先看用途和线路</h1>
-      <p>整理套餐核对方法、机房选择思路和购买前的注意事项。价格、库存与可用地区会变化，最终请以服务商当前页面为准。</p>
-      <div class="actions">
-        <a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看 BWH 官方套餐 ↗</a>
-        <a class="button secondary" href="#guide">阅读选购指南</a>
-      </div>
-      <p class="disclosure">本站含推广链接。通过链接购买可能为本站带来佣金，你支付的价格不因此增加。</p>
-    </div>
-    <aside class="hero-card">
-      <h2>购买前先确认这 4 件事</h2>
-      <ul class="checklist">
-        <li><span class="check">✓</span><span>用途需要多少 CPU、内存和磁盘</span></li>
-        <li><span class="check">✓</span><span>月流量与网络线路是否适合你的地区</span></li>
-        <li><span class="check">✓</span><span>你能否自行维护 Linux 系统与应用</span></li>
-        <li><span class="check">✓</span><span>结账页的价格、续费周期和退款条件</span></li>
-      </ul>
-    </aside>
-  </section>
-
-  <section class="section">
-    <div class="section-heading"><div><h2>2026 选购专题</h2><p>优惠是否有效看结账单，套餐选择先看自己的用途。</p></div><a class="small-link" href="/articles/">查看全部文章 →</a></div>
-    <div class="cards">
-      <article class="card"><span class="number">优惠与预算</span><h3><a href="/articles/bwh-2026-coupon-guide/">BWH 搬瓦工优惠码怎么核实</a></h3><p>看清优惠有效期，并检查折扣有没有进入最终订单金额。</p></article>
-      <article class="card"><span class="number">套餐选择</span><h3><a href="/articles/bwh-2026-vps-selection/">从用途、线路到运维成本</a></h3><p>按资源和访客地区筛选方案，购买前把续费和自主管理也算进去。</p></article>
-      <article class="card"><span class="number">第三方实测</span><h3><a href="/articles/bwh-2026-review-roundup/">香港与洛杉矶实测表现</a></h3><p>看测试方法、运营商差异和样本限制，再判断适不适合自己的线路。</p></article>
-    </div>
-  </section>
-
-  <section class="section" id="guide">
-    <div class="section-heading"><div><h2>怎么选一台合适的 VPS</h2><p>先从实际用途出发，再比较参数和成本。</p></div></div>
-    <div class="cards">
-      <article class="card"><span class="number">01 / 用途</span><h3>明确要运行什么</h3><p>个人网站、开发测试、代理或其他服务，对内存、带宽和系统配置的要求不同。先列出应用及其最低资源需求。</p></article>
-      <article class="card"><span class="number">02 / 线路</span><h3>按访问者位置选机房</h3><p>地理距离只是参考。网络线路、运营商互联和高峰期表现都会影响体验；下单前查看近期实测并确认迁移规则。</p></article>
-      <article class="card"><span class="number">03 / 成本</span><h3>比较完整账单</h3><p>核对计费周期、续费价格、流量额度和退款条件。促销库存及套餐金额可能变化，以官方下单页展示为准。</p></article>
-    </div>
-    <div class="note"><strong>管理方式提醒：</strong>VPS 是自主管理型服务。你通常需要自行安装系统软件、维护安全更新、配置备份并排查应用问题。购买前先阅读<a class="small-link" href="https://bwh88.net/terms-of-service" target="_blank" rel="noopener">官方服务条款</a>。</div>
-  </section>
-
-  <section class="section">
-    <div class="section-heading"><div><h2>查看套餐时重点核对</h2><p>不要只看首期价格，也要看资源和服务条件是否匹配。</p></div></div>
-    <div class="facts">
-      <div class="fact"><h3>计算资源</h3><p>确认 CPU 核数、内存和存储空间；留出系统与应用升级所需余量。</p></div>
-      <div class="fact"><h3>流量和端口</h3><p>查看月流量额度、链路速度以及流量耗尽后的处理方式。</p></div>
-      <div class="fact"><h3>可用地区</h3><p>核对具体机房是否有货，以及购买后能否迁移、迁移是否收费。</p></div>
-      <div class="fact"><h3>服务条款</h3><p>了解退款期限、支持范围和允许用途；以官网当时有效的条款为准。</p></div>
-    </div>
-    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往官方页面查看实时信息 ↗</a></div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="section-heading"><div><h2>常见问题</h2></div></div>
-    <div class="faq">
-      <details><summary>这是 BWH 搬瓦工官方网站吗？</summary><p>不是。这是独立运营的 BWH VPS 指南与推广网站，不代表搬瓦工官方。站内按钮会打开服务商页面。</p></details>
-      <details><summary>套餐价格和库存会一直一样吗？</summary><p>不会。套餐价格、库存、地区和促销可能调整，请在购买前重新核对官方页面及结账信息。</p></details>
-      <details><summary>买了 VPS 后有人帮忙管理吗？</summary><p>服务支持范围以官方条款为准。VPS 通常需要用户自行管理操作系统和部署的软件；如果不熟悉 Linux 运维，建议先评估学习成本或选择托管服务。</p></details>
-      <details><summary>点击推广链接会增加购买价格吗？</summary><p>本站可能从符合条件的购买中获得推广佣金。本站不加收费用，具体订单金额由官方结账页面显示。</p></details>
-    </div>
-  </section>
+      <small><i></i> 独立选购指南　/　{updated} 价格快照（北京时间）</small>
+      <h1>搬瓦工 <em>VPS</em> 怎么选？</h1>
+      <p>从 {plans.length} 款套餐、{Object.keys(locations).length} 个机房里，按预算和访客地区挑选。<br/>结合 NodeSeek 社区实测，看看哪条线路更适合你。</p>
+      <div class="actions"><a class="btn" href="/plans/">对比全部套餐　→</a><a class="btn light" href="#budget">按预算推荐</a></div>
+    </div><Network/>
+  </div></div>
+  <div class="wrap">
+    <section id="guide">
+      <div class="split"><h2>按用途选套餐</h2><a href="/plans/">全部 {plans.length} 款 →</a></div>
+      <div class="picks">{picks.map(([id,label,brief])=>{
+        const p=getPlan(id), m=id===45?12:p.first;
+        return <article class:list={['pick',{chosen:id===88}]}>
+          <small>{label}</small><h3><a href={path(p)}>{p.title}</a></h3>
+          <div class="price">{money(p.prices[m])}<span> / {cycles[m]}</span></div>
+          <p class="spec">{p.cpu} 核　{ram(p)} 内存　{traffic(p.traffic)} / 月</p>
+          <p>{brief}</p>
+          <div class="split"><Buy plan={p} label="官网购买" subtle={id!==88}/><a href={path(p)}>看点评 →</a></div>
+        </article>
+      })}</div>
+      <p class="fine">价格为美元，按所示周期一次支付。官网购买为推广链接，本站可能获得佣金。请在购物车确认机房、周期与库存。</p>
+      <div class="shortcuts"><b>更多需求</b>{[['只看月付','cycle=1'],['香港','group=HK_8'],['东京','dc=JPTY_8'],['新加坡','group=SG_8'],['荷兰','dc=EUNL_1'],['迪拜','dc=AEDXB_1'],['大流量','transfer=10000']].map(([name,q])=><a href={'/plans/?'+q}>{name} ↗</a>)}</div>
+    </section>
+    <Match/>
+    <section><div class="split"><h2>机房实测与选购攻略</h2><a href="/articles/">全部文章 →</a></div><Reading list={articles.slice(0,6)}/></section>
+    <section id="faq"><h2>购买前常见问题</h2>
+      <details><summary>只想花一个月的钱试线路，选哪款？</summary><p>打开<a href="/plans/?cycle=1">月付列表</a>。40G 基础款和 40G 电商款都没有月付，80G 反而能单月购买。注意续费前后的总成本。</p></details>
+      <details><summary>点击购买后能直接选好机房吗？</summary><p>按钮按产品编号进入 BWH。请在购物车重新选择机房和付款周期，特别注意东京 DC1 和东京 DC8 属于不同系列。若产品缺货或跳回首页，请重新核对套餐名称。</p></details>
+      <details><summary>30 天内一定能退款吗？</summary><p>退款有条件，包括新订单不超过 30 天、月流量使用低于 10%、账户及 IP 状态符合要求等。退款会终止账户下所有服务并删除数据和快照，先做好异地备份。详见<a href="https://bwh88.net/terms-of-service">官方条款</a>。</p></details>
+      <details><summary>购买后谁来维护系统？</summary><p>BWH 提供自管 VPS。KiwiVM 可以重装、开关机和管理快照，应用部署、更新和恢复由你负责。本站为独立推广网站，订单和售后由搬瓦工处理。</p></details>
+    </section>
+  </div>
 </Base>

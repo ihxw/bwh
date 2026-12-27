@@ -1,0 +1,6 @@
+---
+import {affiliate} from '../data/plans';
+const {plan,label='去官网选购',subtle=false}=Astro.props;
+---
+{plan && !plan.available ? <span class="btn light">暂无库存</span> :
+<a class:list={['btn', {light:subtle}]} href={affiliate(plan?.id)} rel="sponsored nofollow noopener" target="_blank" aria-label={label+' '+(plan?.title||'BWH')+'（推广，新窗口）'}>{label} <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>}

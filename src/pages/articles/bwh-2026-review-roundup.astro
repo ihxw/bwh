@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
+import Buy from '../../components/Buy.astro';
 ---
 <Base title="2026 BWH VPS 第三方实测汇总：香港与洛杉矶表现" description="整理 2026 年公开的搬瓦工香港和洛杉矶 VPS 实测记录，说明线路表现、测试限制和购买前的判断方法。">
   <article class="page">
@@ -10,7 +10,7 @@ const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
     <p>只看“CN2 GIA”“三网优化”这样的产品标签，很难知道自己所在城市和运营商实际会遇到什么表现。下面把 2026 年几份公开测试里能对照的方法和结果放在一起看：香港方案样本覆盖较广，洛杉矶 DC9 有独立机器测试，另一份小套餐监测则展示了运营商之间的差异。</p>
     <p>这些结果来自不同产品、不同日期和不同测试网络，不能当成同一场横向对比，也不能保证每位用户都会得到相同数字。它们更适合帮助你列出下单前要验证的问题。</p>
 
-    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看 BWH 当前机房和套餐 ↗</a></div>
+    <div class="actions"><Buy label="查看 BWH 当前机房和套餐"/></div>
 
     <h2>香港 HKHK_8：全国探针平均约 46 ms，但移动节点有例外</h2>
     <p>VPS.app 在 2026 年 5 月对香港 HKHK_8 做了路由、磁盘和网络测试。它报告使用 80 多个来自三家运营商的探测点，整体平均延迟为 46.2 ms；联通、电信、移动分组平均约为 38.7、46.6 和 57.0 ms。东部和南部样本较低，西北方向样本更高。</p>
@@ -34,6 +34,6 @@ const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
     </ul>
     <div class="note"><strong>适合谁：</strong>愿意自己管理 Linux、重视特定亚洲线路或需要自选机房的用户，可以把 BWH 放进候选名单。只追求最低单价、需要托管运维，或长期运行持续高负载任务的人，应先比较其他类型的服务。</div>
     <p>本站含推广链接。你可以先查看当前可选机房和结账条件，再按自己的网络环境决定是否购买；通过本站链接下单可能为本站带来佣金，不会增加你的订单金额。</p>
-    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看 BWH 官方套餐 ↗</a><a class="button secondary" href="/articles/">更多 BWH 选购文章</a></div>
+    <div class="actions"><Buy label="查看 BWH 官方套餐"/><a class="btn light" href="/articles/">更多 BWH 选购文章</a></div>
   </article>
 </Base>

@@ -1,0 +1,1084 @@
+{
+  "date": "2026-12-27",
+  "plans": [
+    {
+      "id": 45,
+      "group": "basic",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 3,
+      "traffic": 2000,
+      "port": 1000,
+      "prices": {
+        "6": 5299,
+        "12": 9999
+      },
+      "locations": [
+        "EUNL_2",
+        "USCA_2",
+        "USCA_FMT",
+        "CABC_1",
+        "USNY_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 46,
+      "group": "basic",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 3000,
+      "port": 1000,
+      "prices": {
+        "1": 1999,
+        "3": 5999,
+        "6": 10799,
+        "12": 19999
+      },
+      "locations": [
+        "EUNL_2",
+        "USCA_2",
+        "USCA_FMT",
+        "CABC_1",
+        "USNY_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 47,
+      "group": "basic",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 5,
+      "traffic": 4000,
+      "port": 1000,
+      "prices": {
+        "1": 3999,
+        "3": 11299,
+        "6": 21399,
+        "12": 39999
+      },
+      "locations": [
+        "EUNL_2",
+        "USCA_2",
+        "USCA_FMT",
+        "CABC_1",
+        "USNY_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 48,
+      "group": "basic",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 6,
+      "traffic": 5000,
+      "port": 1000,
+      "prices": {
+        "1": 7999,
+        "3": 22799,
+        "6": 43299,
+        "12": 79999
+      },
+      "locations": [
+        "EUNL_2",
+        "USCA_2",
+        "USCA_FMT",
+        "CABC_1",
+        "USNY_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 49,
+      "group": "basic",
+      "disk": 480,
+      "ram": 24576,
+      "cpu": 7,
+      "traffic": 6000,
+      "port": 1000,
+      "prices": {
+        "1": 11999,
+        "3": 34199,
+        "6": 64949,
+        "12": 119999
+      },
+      "locations": [
+        "EUNL_2",
+        "USCA_2",
+        "USCA_FMT",
+        "CABC_1",
+        "USNY_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 88,
+      "group": "pro",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 3,
+      "traffic": 2000,
+      "port": 2500,
+      "prices": {
+        "3": 8999,
+        "6": 16999,
+        "12": 29999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 89,
+      "group": "pro",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 3000,
+      "port": 2500,
+      "prices": {
+        "1": 5699,
+        "3": 14999,
+        "6": 28999,
+        "12": 54999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 90,
+      "group": "pro",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 5000,
+      "port": 5000,
+      "prices": {
+        "1": 8699,
+        "3": 23999,
+        "6": 45999,
+        "12": 87999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 91,
+      "group": "pro",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 8000,
+      "port": 5000,
+      "prices": {
+        "1": 15999,
+        "3": 45999,
+        "6": 86999,
+        "12": 159999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 92,
+      "group": "pro",
+      "disk": 640,
+      "ram": 32678,
+      "cpu": 10,
+      "traffic": 10000,
+      "port": 10000,
+      "prices": {
+        "1": 28999,
+        "3": 79999,
+        "6": 149999,
+        "12": 275999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 93,
+      "group": "pro",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 12000,
+      "port": 10000,
+      "prices": {
+        "1": 54999,
+        "3": 155999,
+        "6": 297999,
+        "12": 549999
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 95,
+      "group": "HK_8",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 2,
+      "traffic": 500,
+      "port": 1000,
+      "prices": {
+        "1": 8999,
+        "3": 24999,
+        "6": 47999,
+        "12": 89999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 96,
+      "group": "HK_8",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 1000,
+      "port": 1000,
+      "prices": {
+        "1": 15599,
+        "3": 43999,
+        "6": 82999,
+        "12": 155999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 97,
+      "group": "HK_8",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 2000,
+      "port": 1000,
+      "prices": {
+        "1": 29999,
+        "3": 85999,
+        "6": 159999,
+        "12": 299999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 98,
+      "group": "HK_8",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 4000,
+      "port": 1000,
+      "prices": {
+        "1": 58999,
+        "3": 166999,
+        "6": 316999,
+        "12": 589999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 108,
+      "group": "JPTY_8",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 2,
+      "traffic": 500,
+      "port": 1200,
+      "prices": {
+        "1": 8999,
+        "3": 24999,
+        "6": 47999,
+        "12": 89999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 109,
+      "group": "JPTY_8",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 1000,
+      "port": 1200,
+      "prices": {
+        "1": 15599,
+        "3": 43999,
+        "6": 82999,
+        "12": 155999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 110,
+      "group": "JPTY_8",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 2000,
+      "port": 1200,
+      "prices": {
+        "1": 29999,
+        "3": 85999,
+        "6": 159999,
+        "12": 299999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 111,
+      "group": "JPTY_8",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 4000,
+      "port": 1200,
+      "prices": {
+        "1": 58999,
+        "3": 166999,
+        "6": 316999,
+        "12": 589999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 115,
+      "group": "dubai",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 3,
+      "traffic": 1000,
+      "port": 1000,
+      "prices": {
+        "1": 3299
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 116,
+      "group": "dubai",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 2000,
+      "port": 1000,
+      "prices": {
+        "1": 5699
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 117,
+      "group": "dubai",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 3000,
+      "port": 1000,
+      "prices": {
+        "1": 8699
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 118,
+      "group": "dubai",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 4000,
+      "port": 1000,
+      "prices": {
+        "1": 15999
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 119,
+      "group": "dubai",
+      "disk": 640,
+      "ram": 32768,
+      "cpu": 10,
+      "traffic": 5000,
+      "port": 1000,
+      "prices": {
+        "1": 28999
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 120,
+      "group": "dubai",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 6000,
+      "port": 1000,
+      "prices": {
+        "1": 54999
+      },
+      "locations": [
+        "AEDXB_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 122,
+      "group": "HK_8",
+      "disk": 640,
+      "ram": 32768,
+      "cpu": 10,
+      "traffic": 6000,
+      "port": 1000,
+      "prices": {
+        "1": 98999,
+        "3": 281999,
+        "6": 528999,
+        "12": 998999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 123,
+      "group": "JPTY_8",
+      "disk": 640,
+      "ram": 32768,
+      "cpu": 10,
+      "traffic": 6000,
+      "port": 1200,
+      "prices": {
+        "1": 98999,
+        "3": 281999,
+        "6": 528999,
+        "12": 998999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 124,
+      "group": "HK_8",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 8000,
+      "port": 1000,
+      "prices": {
+        "1": 188999,
+        "3": 538999,
+        "6": 998999,
+        "12": 1898999
+      },
+      "locations": [
+        "HK_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 125,
+      "group": "JPTY_8",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 8000,
+      "port": 1200,
+      "prices": {
+        "1": 188999,
+        "3": 538999,
+        "6": 998999,
+        "12": 1898999
+      },
+      "locations": [
+        "JPTY_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 134,
+      "group": "JPOS_6",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 2,
+      "traffic": 500,
+      "port": 1500,
+      "prices": {
+        "1": 4999,
+        "3": 13999,
+        "6": 26999,
+        "12": 49999
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 135,
+      "group": "JPOS_6",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 1000,
+      "port": 1500,
+      "prices": {
+        "1": 8699,
+        "3": 24599,
+        "6": 45999,
+        "12": 86999
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 136,
+      "group": "JPOS_6",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 2000,
+      "port": 1500,
+      "prices": {
+        "1": 16599,
+        "3": 47999,
+        "6": 88899,
+        "12": 166599
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 137,
+      "group": "JPOS_6",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 4000,
+      "port": 1500,
+      "prices": {
+        "1": 32999,
+        "3": 92999,
+        "6": 173999,
+        "12": 319900
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 138,
+      "group": "JPOS_6",
+      "disk": 640,
+      "ram": 32768,
+      "cpu": 10,
+      "traffic": 6000,
+      "port": 1500,
+      "prices": {
+        "1": 54999,
+        "3": 156999,
+        "6": 293999,
+        "12": 554999
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 139,
+      "group": "JPOS_6",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 8000,
+      "port": 1500,
+      "prices": {
+        "1": 105999,
+        "3": 299999,
+        "6": 555999,
+        "12": 1055999
+      },
+      "locations": [
+        "JPOS_6"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 160,
+      "group": "pro",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 15000,
+      "port": 10000,
+      "prices": {
+        "1": 67900,
+        "3": 193500,
+        "6": 367000,
+        "12": 679000
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 161,
+      "group": "pro",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 20000,
+      "port": 10000,
+      "prices": {
+        "1": 89900,
+        "3": 256200,
+        "6": 486000,
+        "12": 899900
+      },
+      "locations": [
+        "USCA_6",
+        "JPOS_1",
+        "USCA_9",
+        "USCA_SJC5",
+        "CABC_6",
+        "USCA_2",
+        "USCA_FMT",
+        "USNY_6",
+        "CABC_1",
+        "EUNL_2",
+        "EUNL_9",
+        "AEDXB_1",
+        "USNY_8",
+        "EUNL_1",
+        "JPTY_1"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 165,
+      "group": "sla",
+      "disk": 40,
+      "ram": 2092,
+      "cpu": 3,
+      "traffic": 2000,
+      "port": 2500,
+      "prices": {
+        "3": 11699,
+        "6": 21999,
+        "12": 39999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 166,
+      "group": "sla",
+      "disk": 80,
+      "ram": 4140,
+      "cpu": 4,
+      "traffic": 3000,
+      "port": 2500,
+      "prices": {
+        "1": 6999,
+        "3": 19999,
+        "6": 37999,
+        "12": 69999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 167,
+      "group": "sla",
+      "disk": 160,
+      "ram": 8256,
+      "cpu": 6,
+      "traffic": 5000,
+      "port": 5000,
+      "prices": {
+        "1": 10999,
+        "3": 29999,
+        "6": 56999,
+        "12": 109999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 168,
+      "group": "sla",
+      "disk": 320,
+      "ram": 16512,
+      "cpu": 8,
+      "traffic": 8000,
+      "port": 5000,
+      "prices": {
+        "1": 19999,
+        "3": 56999,
+        "6": 107999,
+        "12": 199999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 169,
+      "group": "sla",
+      "disk": 640,
+      "ram": 32934,
+      "cpu": 10,
+      "traffic": 10000,
+      "port": 10000,
+      "prices": {
+        "1": 36999,
+        "3": 105599,
+        "6": 199999,
+        "12": 369999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 170,
+      "group": "sla",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 12000,
+      "port": 10000,
+      "prices": {
+        "1": 69999,
+        "3": 198999,
+        "6": 377999,
+        "12": 699999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 171,
+      "group": "sla",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 15000,
+      "port": 10000,
+      "prices": {
+        "1": 87999,
+        "3": 250999,
+        "6": 476899,
+        "12": 879999
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 172,
+      "group": "sla",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 20000,
+      "port": 10000,
+      "prices": {
+        "1": 115999,
+        "3": 329999,
+        "6": 626999,
+        "12": 1159899
+      },
+      "locations": [
+        "USCA_5"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 173,
+      "group": "SG_8",
+      "disk": 40,
+      "ram": 2048,
+      "cpu": 2,
+      "traffic": 500,
+      "port": 1500,
+      "prices": {
+        "1": 4999,
+        "3": 13999,
+        "6": 26999,
+        "12": 49999
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 174,
+      "group": "SG_8",
+      "disk": 80,
+      "ram": 4096,
+      "cpu": 4,
+      "traffic": 1000,
+      "port": 1500,
+      "prices": {
+        "1": 8699,
+        "3": 24599,
+        "6": 45999,
+        "12": 86999
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 175,
+      "group": "SG_8",
+      "disk": 160,
+      "ram": 8192,
+      "cpu": 6,
+      "traffic": 2000,
+      "port": 2500,
+      "prices": {
+        "1": 16599,
+        "3": 47999,
+        "6": 88899,
+        "12": 166599
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 176,
+      "group": "SG_8",
+      "disk": 320,
+      "ram": 16384,
+      "cpu": 8,
+      "traffic": 4000,
+      "port": 2500,
+      "prices": {
+        "1": 32999,
+        "3": 92999,
+        "6": 173999,
+        "12": 319900
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 177,
+      "group": "SG_8",
+      "disk": 640,
+      "ram": 32768,
+      "cpu": 10,
+      "traffic": 6000,
+      "port": 5000,
+      "prices": {
+        "1": 54999,
+        "3": 156999,
+        "6": 293999,
+        "12": 554999
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    },
+    {
+      "id": 178,
+      "group": "SG_8",
+      "disk": 1280,
+      "ram": 65536,
+      "cpu": 12,
+      "traffic": 8000,
+      "port": 5000,
+      "prices": {
+        "1": 105999,
+        "3": 299999,
+        "6": 555999,
+        "12": 1055999
+      },
+      "locations": [
+        "SG_8"
+      ],
+      "unavailable": {}
+    }
+  ]
+}

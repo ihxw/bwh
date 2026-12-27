@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
+import Buy from '../../components/Buy.astro';
+import {affiliate} from '../../data/plans';
 ---
 <Base title="BWH VPS 怎么选：从用途、线路到运维成本" description="从资源、访问地区、机房线路和自主管理能力出发，整理 2026 年 BWH 搬瓦工 VPS 选购思路。">
   <article class="page">
@@ -9,7 +10,7 @@ const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
     <p class="updated">整理日期：2026-12-26 · 套餐供货和配置以官网实时页面为准</p>
     <p>挑 VPS 时，套餐名字和宣传参数很容易让人先入为主。更稳妥的顺序是先写下要运行的服务、访客主要来自哪里、能接受多少月费，再去筛产品。这样能少买闲置资源，也不容易为了“热门机房”付出不必要的成本。</p>
 
-    <p>想先看不同机房在公开测试里的样本和限制，可读<a class="small-link" href="/articles/bwh-2026-review-roundup/">BWH 香港与洛杉矶 VPS 实测整理</a>。需要查看当前选择时，也可以<a class="small-link" href="https://bwh88.net/aff.php?aff=76333" target="_blank" rel="sponsored nofollow noopener">打开 BWH 套餐页</a>。</p>
+    <p>想先看不同机房在公开测试里的样本和限制，可读<a class="small-link" href="/articles/bwh-2026-review-roundup/">BWH 香港与洛杉矶 VPS 实测整理</a>。需要查看当前选择时，也可以<a class="small-link" href={affiliate()} target="_blank" rel="sponsored nofollow noopener">打开 BWH 套餐页</a>。</p>
 
     <h2>第一步：把应用需求变成资源清单</h2>
     <p>记录应用的内存占用、磁盘需求、月流量和是否需要长期高负载。个人博客、测试环境和多个常驻服务的资源曲线不同，不要只按 CPU 核数判断。还要预留操作系统、日志和备份所需空间。</p>
@@ -32,6 +33,6 @@ const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
     </ul>
     <p>下单前，检查 CPU、内存、存储、流量、机房、价格周期、续费和退款条件。库存和套餐会调整，页面上的即时信息比旧评测更可靠。</p>
     <p>本站含推广链接，使用链接购买可能为本站带来佣金，不会增加你的订单价格。</p>
-    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看官方 VPS 方案 ↗</a><a class="button secondary" href="/articles/">更多选购文章</a></div>
+    <div class="actions"><Buy label="查看官方 VPS 方案"/><a class="btn light" href="/plans/">比较各档价格</a></div>
   </article>
 </Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Buy from '../../components/Buy.astro';
+import {articles} from '../../data/articles';
+import {getPlan,path,money,traffic,ram,updated} from '../../data/plans';
+export function getStaticPaths(){
+ return articles.filter(a=>a.pid).map(a=>({params:{slug:a.slug},props:{a}}));
+}
+const {a}=Astro.props;
+const p=getPlan(a.pid);
+const cost=(id,m)=>money(getPlan(id).prices[m]);
+const extra=(x,y,m)=>money(getPlan(x).prices[m]-getPlan(y).prices[m]);
+const sections=import.meta.glob('../../reviews/*.md',{eager:true});
+const {Content}=sections['../../reviews/'+a.key+'.md'];
+const next=articles[(articles.indexOf(articles.find(v=>v.key===a.key))+1)%articles.length];
+---
+<Base title={a.title+'｜BWH 搬瓦工 VPS 指南'} description={a.desc}>
+ <article class="page">
+  <a href="/articles/">全部攻略</a>　/　<small>{a.tag}</small>
+  <h1>{a.title}</h1>
+  <p class="updated">整理于 2026-12-27（北京时间） · 价格快照 {updated} · 测试数据来自第三方公开记录</p>
+  <Content/>
+  {a.key==='basic'&&<>
+    <h2>五档的年付成本</h2>
+    <table><thead><tr><th>配置</th><th>内存</th><th>月流量</th><th>年付</th></tr></thead><tbody>
+    {[45,46,47,48,49].map(id=>{const v=getPlan(id);return <tr><td><a href={path(v)}>{v.disk}G</a></td><td>{ram(v)}</td><td>{traffic(v.traffic)}</td><td>{cost(id,12)}</td></tr>})}
+    </tbody></table>
+    <p>如果项目只做两个月，80G 连付两个月是 {money(2*getPlan(46).prices[1])}，40G 半年付是 {cost(45,6)}。项目做满一年时，换成 40G 年付可以少花 {extra(46,45,12)}。先定项目期限，再看月均价。</p>
+  </>}
+  {a.key==='sla'&&<p>同为 40G、3 核、2 TB 月流量，DC5 年付 {cost(165,12)}，普通电商款年付 {cost(88,12)}，一年差 {extra(165,88,12)}。如果 CPU 大部分时间空闲，也没有合同要求，<a href="/plans/88/">普通款</a>允许你选择更多地区。</p>}
+  {a.key==='asia'&&<p>以 40G 月价比较，香港 {cost(95,1)}、<a href="/plans/108/">东京</a> {cost(108,1)}、<a href="/plans/134/">大阪</a> {cost(134,1)}。若三个城市都能满足访问要求，大阪每月比香港少付 {extra(95,134,1)}。</p>}
+  {a.key==='dubai'&&<p>同为 80G、4 核、4 GB 内存，<a href="/plans/116/">迪拜独立款</a>月付 {cost(116,1)}，<a href="/plans/89/">E-Commerce 80G</a> 月付 {cost(89,1)}。前者 2 TB、1 Gbps，后者 3 TB、2.5 Gbps。两款都能选迪拜时，流量较大的项目优先核对后者的可选机房。</p>}
+  <div class="note"><b>关联套餐 · <a href={path(p)}>{p.title}</a></b><p>{p.note}</p><Buy plan={p} label="查看 BWH 官方报价"/>　<a href="/plans/">比较其他套餐</a></div>
+  <p class="updated">通过上方推广链接下单，本站可能获得佣金。请在官网核对机房、周期和订单总额。</p>
+  <a href={next.url}>继续读 · {next.title} →</a>
+ </article>
+</Base>
