@@ -1,0 +1,79 @@
+---
+import {samples} from '../data/benchmarks';
+const sg=samples.sgSh.tables.find(t=>t.caption.startsWith('iPerf3')).rows;
+const single=(col)=>['下载','上传'].map(name=>Number(sg.find(row=>row[0]==='单连接'+name)[col]));
+const choices=[
+ ['上海移动与新加坡 · 晚间',...single(2)],
+ ['上海移动与新加坡 · 白天',...single(1)]
+];
+---
+<div id="transfer-time" class="transfer">
+ <h2>估算传一批商品图要多久</h2>
+ <p>按文件大小（MB）乘以 8，再除以实测速度（Mbps）。例如上传 100 MB，速度 20.56 Mbps，理论耗时约 39 秒。实际时间还受重传、握手和平台处理影响。</p>
+ <div class="editor" hidden data-no-markdown>
+  <label>单连接样本
+   <select id="sample-preset">
+    {choices.map(([name,down,up],i)=><option value={i} data-down={down} data-up={up}>{name}</option>)}
+    <option value="custom">使用自己的测速值</option>
+   </select>
+  </label>
+  <div class="inputs">
+   <label>总大小（MB）<input id="file-size" value="100" type="number" inputmode="decimal" min="0.01" step="any" required/></label>
+   <label>上传（Mbps）<input id="file-up" value={choices[0][2]} type="number" inputmode="decimal" min="0.01" step="any" required/></label>
+   <label>下载（Mbps）<input id="file-down" value={choices[0][1]} type="number" inputmode="decimal" min="0.01" step="any" required/></label>
+  </div>
+  <output for="file-up file-down file-size sample-preset"></output>
+  <p>输入数字即可估算，无需上传文件。也可以从<a href="/datacenters/#network-samples">三网对照表</a>选取办公地区的读数。</p>
+ </div>
+</div>
+<script>
+ const card=document.querySelector<HTMLElement>('#transfer-time')!;
+ const preset=card.querySelector<HTMLSelectElement>('select')!;
+ const [size,up,down]=Array.from(card.querySelectorAll('input'));
+ const result=card.querySelector('output')!;
+ const duration=(v:number)=>{
+   const s=size.valueAsNumber*8/v;
+   if(s<0.1)return '不到 0.1 秒';
+   if(s<59.95)return '约 '+s.toFixed(1)+' 秒';
+   if(s<3597)return '约 '+(s/60).toFixed(1)+' 分钟';
+   return '约 '+(s/3600).toFixed(1)+' 小时';
+ };
+ function updateTime(){
+   if(![size,up,down].every(input=>input.validity.valid && Number.isFinite(input.valueAsNumber*800))){
+     result.value='请填写文件大小和双向速度，各项至少为 0.01。';
+     return;
+   }
+   result.value='上传'+duration(up.valueAsNumber)+'，下载'+duration(down.valueAsNumber)+'。';
+ }
+ preset.addEventListener('change',()=>{
+  if(preset.value==='custom'){up.focus();return}
+  const option=preset.selectedOptions[0];
+  up.value=option.dataset.up!;
+  down.value=option.dataset.down!;
+  updateTime();
+ });
+ [up,down,size].forEach(input=>input.addEventListener('input',()=>{
+   if(input!==size)preset.value='custom';
+   updateTime();
+ }));
+ updateTime();
+ card.querySelector<HTMLElement>('.editor')!.hidden=false;
+</script>
+<style>
+ .transfer{background:white;border:1px solid #cbddfa;border-radius:14px;padding:20px 22px;margin:20px 0;scroll-margin-top:15px}
+ .transfer h2{margin:0;font-size:22px}
+ .transfer p{font-size:15px;margin:8px 0 14px;line-height:1.8}
+ .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+ label{display:block;font-weight:550;font-size:14px}
+ input,select{display:block;width:100%;border-radius:7px;border:1px solid #c4d3e7;background:white;padding:8px 10px;margin-top:3px;font-size:16px}
+ output{display:block;margin:14px 0 0;padding:12px 16px;border-radius:10px;font-weight:bold;color:#143dac;background:var(--ice)}
+ .editor p{margin-bottom:0;font-size:13px}
+ @media(max-width:520px){
+  .transfer{padding:14px}
+  .transfer h2{font-size:19px}
+  .inputs{grid-template-columns:1fr 1fr;gap:9px}
+  .inputs label:first-child{grid-column:1/-1}
+  output{font-size:14px;padding:10px}
+  select{font-size:15px}
+ }
+</style>

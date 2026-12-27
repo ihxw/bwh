@@ -10,6 +10,6 @@ export function GET({site}){
  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'+
   '<title>'+xml(siteName)+' · 实测与攻略</title><link>'+xml(new URL('/articles/',site).href)+'</link>'+
   '<atom:link href="'+new URL('/rss.xml',site).href+'" rel="self" type="application/rss+xml"/>'+
-  '<language>zh-CN</language><description>搬瓦工机房实测、套餐点评和外贸独立站运维指南</description>\n'+
+  '<language>zh-CN</language><description>搬瓦工线路实测、平台店铺和独立站运维指南</description>\n'+
   items.join('\n')+'\n</channel></rss>',{headers:{'Content-Type':'application/rss+xml; charset=utf-8'}});
 }

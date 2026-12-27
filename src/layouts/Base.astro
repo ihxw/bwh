@@ -6,7 +6,7 @@ import {describe,siteName} from '../data/discovery';
 const {title,description,article,noindex=false}=Astro.props;
 const pathname=Astro.url.pathname.replace(/\/?$/,'/');
 const info=noindex?null:describe(Astro.site,Astro.props,pathname);
-const nav=[['/','首页'],['/#markets','外贸选线'],['/plans/','套餐对比'],['/datacenters/','机房线路'],['/articles/','实测与攻略']];
+const nav=[['/','首页'],['/#markets','出海选线'],['/plans/','套餐对比'],['/datacenters/','机房线路'],['/articles/','实测与攻略']];
 const absolute=(url)=>new URL(url,Astro.site);
 ---
 <!doctype html>
@@ -26,7 +26,7 @@ const absolute=(url)=>new URL(url,Astro.site);
     <link rel="alternate" type="text/markdown" title="Markdown 版本" href={new URL('index.md',info.url)} />
     <link rel="describedby" type="text/plain" href={absolute('/llms.txt')} />
     {pathname==='/plans/'&&<link rel="alternate" type="application/json" title="BWH 套餐配置和报价" href={absolute('/plans.json')} />}
-    {(pathname==='/articles/'||articleSamples[article?.key])&&<link rel="describedby" type="application/json" title="BWH 实测数据" href={absolute('/benchmarks.json')} />}
+    {(pathname==='/articles/'||pathname==='/datacenters/'||articleSamples[article?.key])&&<link rel="describedby" type="application/json" title="BWH 实测数据" href={absolute('/benchmarks.json')} />}
     <meta property="og:type" content={article?'article':'website'} />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={title} />
@@ -62,7 +62,7 @@ const absolute=(url)=>new URL(url,Astro.site);
   }
   <main id="main"><slot /></main>
   <footer><div class="wrap">
-    <div class="split"><b>{siteName}</b><div class="links"><a href="/#faq">常见问题</a><a href="/about/">关于本站</a><a href="/disclosure/">推广披露</a><a href="/rss.xml">RSS 订阅</a>{info&&<a href={new URL('index.md',info.url)}>Markdown</a>}</div></div>
+    <div class="split"><b>{siteName}</b><div class="links"><a href="/#faq">常见问题</a><a href="/rss.xml">RSS 订阅</a>{info&&<a href={new URL('index.md',info.url)}>Markdown</a>}</div></div>
     <p>本站独立运营，与搬瓦工官方无隶属关系。通过推广链接购买，本站可能获得佣金。价格、库存、机房及服务条件以官方结账页和条款为准。</p>
   </div></footer>
 </body>

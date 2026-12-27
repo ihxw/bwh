@@ -1,6 +1,7 @@
 import {getPlan,money,planChanged} from './plans';
 const cost=(pid,m)=>money(getPlan(pid).prices[m]);
 const meta={
+ platform:['2026-12-27T10:03:14+08:00','routes','不建独立站，也可以用搬瓦工 VPS 跑平台订单同步、海外仓接口或文件传输。先按办公网和业务地区实测线路，再决定内存与付款周期。'],
  hangzhou:['2026-12-27T09:43:48+08:00','routes','在杭州阿里云的白天样本中，东京 DC1 的平均往返时间为 36.6 ms，洛杉矶 DC9 为 139.1 ms。频繁查库存先看往返次数，批量拉订单再比较 HTTP 下载。'],
  export:['2026-12-27T09:15:38+08:00','store','欧美询盘站可以从 Basic 40G 年付 '+cost(45,12)+' 起步。国内团队每天维护北美商城，可先用月付 '+cost(89,1)+' 的 80G 电商款比较洛杉矶 DC6 和 DC9。'],
  operations:['2026-12-27T09:15:38+08:00','backup','升级前用 KiwiVM 手动保留快照，再单独备份订单数据库。主机或网络问题可提交工单，插件回退和新订单对账需要店铺自己处理。'],
@@ -17,26 +18,27 @@ const meta={
 };
 // Products whose price or specifications are discussed in the page body.
 const products={
- export:[45,88,89,165],hangzhou:[88,89],routes:[88,89],asia:[95,108,134],sla:[88,165],
+ platform:[88,89,173],export:[45,88,89,165],hangzhou:[88,89],routes:[88,89],asia:[95,108,134],sla:[88,165],
  singapore:[173,175],basic:[45,46,47,48,49],dubai:[88,89,115,116],operations:[89],limited:[45]
 };
 export const articles = [
+ ['platform','bwh-platform-network','平台店铺选线','跨境电商只需要优质线路，怎么选搬瓦工 VPS？','不建独立站，如何为平台上新、订单同步和海外仓选线路？结合上传、下载、延迟和重传判断。',89],
  ['export','bwh-export','外贸独立站','外贸独立站怎么选搬瓦工机房？欧美询盘站与跨境商城对比','用欧美询盘站和跨境商城两个场景，比较线路和全年账单。',88],
  ['hangzhou','bwh-hangzhou-network','跨境数据同步','搬瓦工 15 个机房实测对比，杭州同步海外订单要等多久？','从杭州阿里云到东京、洛杉矶、荷兰等地，查看 Ping、iPerf3 与 HTTP 下载结果，估算库存接口等待时间。',89],
  ['operations','bwh-store-operations','店铺运维','搬瓦工 KiwiVM 自动备份、快照与客服工单怎么用？','用一次支付插件升级，说明 KiwiVM 的自动备份、快照和客服分工。',89],
- ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','按运营商查看往返时间和 NextTrace 末跳，比较两台洛杉矶样机的 NQ 跑分和磁盘读写。',88],
- ['asia','bwh-asia','亚太评测','香港、东京、大阪 Ultra，哪些访问值得多花钱？','对照河南三网、香港晚高峰、西安移动到大阪的 500 次探测，查看日本东京样机的 YABS 跑分。',95],
- ['sla','bwh-dc5-sla','性能与保障','搬瓦工 DC5 SLA 评测，和普通电商款一年差多少？','对照 NodeQuality 跑分、CPU 持续使用规则和服务补偿。',165],
- ['singapore','bwh-singapore','新加坡评测','搬瓦工新加坡 SG8 评测，晚高峰下载和白天差多少？','把江苏移动、上海移动和一台 6 核机器的结果分开看。',173],
+ ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','对照 DC6、DC9 和东京 DC1 的三网延迟、上传、下载与重传，另有两台洛杉矶样机的硬件测试。',88],
+ ['asia','bwh-asia','亚太评测','香港、东京、大阪 Ultra，哪些访问值得多花钱？','对比浙江三网下载、香港和大阪的双向速度、东京丢包率与 YABS 跑分。',95],
+ ['sla','bwh-dc5-sla','性能与保障','搬瓦工 DC5 SLA 评测，和普通电商款一年差多少？','查看 DC5 对国内三网的双向测速和 NQ 硬件成绩，核对持续使用规则与 SLA 补偿。',165],
+ ['singapore','bwh-singapore','新加坡评测','搬瓦工新加坡 SG8 评测，晚高峰下载和白天差多少？','比较上海移动昼夜上传下载、京沪粤三网重传和 6 核机器的跑分。',173],
  ['basic','bwh-basic','建站预算','Basic 从 40G 到 480G，建站该在哪一档停下？','按项目时长、内存和月流量判断升级时机。',45],
- ['limited','bwh-limited','限量款观察','MEGABOX PRO 和常规 40G，硬盘一样就能替代吗？','读懂一份 NodeSeek 的 NQ 与 TQ 晚高峰记录。',45],
- ['dubai','bwh-dubai','中东选购','在迪拜建站，独立套餐和 E-Commerce 怎么选？','比较相同容量的端口、流量、本地互联和起付周期。',115],
+ ['limited','bwh-limited','限量款观察','MEGABOX PRO 和常规 40G，硬盘一样就能替代吗？','从京沪粤的双向测速、回程重传和三网延迟，读懂限量机器的晚高峰表现。',45],
+ ['dubai','bwh-dubai','中东选购','在迪拜建站，独立套餐和 E-Commerce 怎么选？','查看电商款迪拜样机的京沪粤测速，再比较独立款的流量、本地互联和起付周期。',115],
  ['roundup','bwh-2026-review-roundup','第三方实测','2026 搬瓦工香港与洛杉矶 VPS 实测汇总','从香港探针、DC9 跑分到 MINIBOX 短期监控。'],
  ['coupon','bwh-2026-coupon-guide','优惠与预算','2026 搬瓦工优惠码怎么核实？先看结账总额','分清首期优惠和续费折扣，看懂实际应付总额。'],
  ['selection','bwh-2026-vps-selection','购买入门','首次购买 BWH VPS，如何选线路和估算运维成本？','判断业务是否适合自管 VPS，了解开通后的维护工作。']
 ].map(([key,slug,tag,title,desc,pid])=>{
   const [published,topic,answer]=meta[key];
-  const revision=['hangzhou','asia','export','dubai'].includes(key)?'2026-12-27T09:45:27+08:00':'2026-12-27T09:36:19+08:00';
+  const revision=['coupon','operations'].includes(key)?'2026-12-27T09:36:19+08:00':'2026-12-27T10:23:03+08:00';
   const modified=[revision,...(products[key]||[pid].filter(Boolean)).map(planChanged)].sort().at(-1);
   return {key,slug,tag,title,desc,pid,url:'/articles/'+slug+'/',published,modified,topic,answer};
 });

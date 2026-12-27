@@ -1,8 +1,19 @@
 ---
 import {samples} from '../data/benchmarks';
+import {highlights} from '../data/highlights';
 const {ids=[],label}=Astro.props;
 const reports=ids.map(id=>samples[id]);
+const preview=ids.map(id=>highlights[id]).find(Boolean);
+const groups=[['network','网络质量与速度'],['hardware','处理器与磁盘']];
+const summary=label||(reports.length>2?'延迟、速率与逐项测试条件':reports.map(r=>r.label||r.name.split(' · ')[0]).join(' / '));
 ---
+{preview&&<div class="snapshot">
+  <h2>网络质量与速度</h2>
+  <p>第三方样本 · {preview.scope}</p>
+  <div class="metrics">
+    {preview.stats.map(([title,value])=><div><span>{title}</span><strong>{value}</strong></div>)}
+  </div>
+</div>}
 {reports.length>0&&
   <details class="benchmarks" id="results">
     <summary>
@@ -10,13 +21,14 @@ const reports=ids.map(id=>samples[id]);
       <span>
         <strong class="closed" data-no-markdown>点击查看测试脚本详细结果</strong>
         <strong class="opened" data-no-markdown>点击收起测试脚本详细结果</strong>
-        <span class="summary-note">{reports.length} 份公开记录 · {label||reports.map(r=>r.label||r.name.split(' · ')[0]).join(' / ')}</span>
+        <span class="summary-note">{reports.length} 份公开记录 · {summary}</span>
       </span>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
     </summary>
     <div class="reports">
       <h2>测试脚本详细结果</h2>
-      <p class="scope">下表按公开记录整理，保留可核实的字段和单位。每组仅代表当时的样机和网络，本站未复测。</p>
+      <p class="scope">下表按公开记录整理，保留可核实的字段和单位。每组仅代表当时的样机和网络，本站未复测。延迟用 ms，传输速率 8 Mbps 约合 1 MB/s。丢包率和 TCP 重传分别统计。</p>
+      <p data-no-markdown><a href="/datacenters/#network-samples">按办公地区和运营商对照机房实测 →</a></p>
       {reports.length>1&&<div class="jump" data-no-markdown>
         {reports.map((r,i)=><a href={'#sample-'+ids[i]}>{i+1}. {r.label||r.name.split(' · ')[0]}</a>)}
       </div>}
@@ -24,13 +36,19 @@ const reports=ids.map(id=>samples[id]);
         <h3>{r.name}</h3>
         <p class="source">{[r.source,r.when,r.method].filter(Boolean).join(' · ')}</p>
         <p>{r.machine}</p>
-        {[...r.tables,...(r.extra?[r.extra]:[])].map(t=><div class="tablebox" tabindex="0" role="region" aria-label={t.caption}>
+        {groups.map(([kind,title])=>{
+          const tables=r.tables.filter(t=>t.kind===kind);
+          return tables.length>0&&<div class="measurement">
+           <h4>{title}</h4>
+           {tables.map(t=><div class:list={['tablebox',{tall:t.rows.length>16}]} tabindex="0" role="region" aria-label={t.caption}>
           <table>
             <caption>{t.caption}</caption>
             <thead><tr>{t.headings.map(col=><th scope="col">{col}</th>)}</tr></thead>
             <tbody>{t.rows.map(row=><tr><th scope="row">{row[0]}</th>{row.slice(1).map(cell=><td>{cell}</td>)}</tr>)}</tbody>
           </table>
-        </div>)}
+           </div>)}
+          </div>
+        })}
         {r.caveat&&<p class="scope">{r.caveat}</p>}
       </div>)}
       <div class="report-end" data-no-markdown>
@@ -42,6 +60,15 @@ const reports=ids.map(id=>samples[id]);
 }
 <script>
  const results=document.querySelector<HTMLDetailsElement>('details.benchmarks');
+ function revealSample(){
+   if(!results||!location.hash.startsWith('#sample-'))return;
+   const target=document.getElementById(location.hash.slice(1));
+   if(!target||!results.contains(target))return;
+   results.open=true;
+   target.scrollIntoView({block:'start'});
+ }
+ revealSample();
+ window.addEventListener('hashchange',revealSample);
  const close=results?.querySelector<HTMLButtonElement>('.report-end button');
  if(results && close){
    close.hidden=false;
@@ -54,6 +81,19 @@ const reports=ids.map(id=>samples[id]);
  }
 </script>
 <style>
+ .snapshot{clear:both;padding:16px 20px;margin:20px 0 0;border:1px solid #cadbf6;border-radius:14px 14px 0 0;background:white}
+ .snapshot h2{margin:0;font-size:20px}
+ .snapshot p{font-size:14px;line-height:1.6;margin:4px 0 12px}
+ .metrics{display:flex;align-items:stretch;text-align:center}
+ .metrics>div{flex:1;min-width:0}
+ .metrics>div+div{border-left:1px solid var(--line)}
+ .metrics span,.metrics strong{display:block}
+ .metrics span{color:#506481;font-size:14px}
+ .metrics strong{font-size:clamp(16px,2.5vw,22px);color:#123eac;line-height:1.55}
+ .snapshot+.benchmarks{margin-top:0;border-radius:0 0 14px 14px;border-top:0}
+ .snapshot+.benchmarks summary{border-top-left-radius:0;border-top-right-radius:0}
+ .measurement h4{font-size:15px;margin:14px 0 4px;padding:4px 10px;color:#1446b4;background:var(--ice);border-radius:6px}
+ .measurement+.measurement h4{background:#f0f5f6;color:#236450}
  .benchmarks{border:1px solid #adc6fc;background:#fff;border-radius:14px;padding:0;margin:20px 0;box-shadow:0 3px 8px #284ce40a;scroll-margin-top:16px;overflow-wrap:anywhere}
  summary{list-style:none;display:flex;align-items:center;padding:17px 18px;gap:14px;border-radius:13px;background:linear-gradient(102deg,#143bb4,#245ae2);color:white}
  summary::-webkit-details-marker{display:none}
@@ -80,6 +120,8 @@ const reports=ids.map(id=>samples[id]);
  .reports .source{font-size:13px;font-weight:600;color:var(--blue)}
  .reports .scope{font-size:14px;color:var(--muted)}
  .tablebox{overflow-x:auto;max-width:100%;margin:14px 0}
+ .tall{max-height:420px;scrollbar-gutter:stable;border-bottom:1px solid var(--line)}
+ .tall thead th{position:sticky;top:0;z-index:1}
  .tablebox table{margin:0;font-size:14px;line-height:1.6}
  caption{text-align:left;font-weight:700;padding-bottom:6px;color:#334c70}
  td,th{text-align:right;padding:9px 10px;white-space:nowrap}
@@ -87,6 +129,10 @@ const reports=ids.map(id=>samples[id]);
  th[scope=row]{background:white;font-weight:500;position:sticky;left:0}
  tbody tr:hover>*{background:#f3f7ff}
  @media(max-width:600px){
+  .snapshot{padding:14px 10px}
+  .snapshot p,.metrics span{font-size:13px}
+  .snapshot h2{font-size:18px}
+  .metrics strong{font-size:clamp(12px,3.55vw,17px);letter-spacing:-.025em}
   .reports{padding:14px}
   .report h3{font-size:18px}
   summary{padding:14px 12px;gap:10px}
@@ -103,6 +149,8 @@ const reports=ids.map(id=>samples[id]);
   table:has(th:nth-child(5)) th{min-width:3em}
  }
  @media(max-width:360px){
+  .metrics span{font-size:12px}
+  .snapshot{padding:12px 6px}
   .reports{padding:12px 10px}
   .tablebox table{font-size:12px}
   td,th{padding:8px 4px}

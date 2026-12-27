@@ -9,7 +9,7 @@ const {article:a}=Astro.props;
 <h1>{a.title}</h1>
 <p class="updated"><a href="/about/" rel="author">BWH VPS 指南</a>　更新于 <time datetime={a.modified}>{a.modified.slice(0,10)}</time>（北京时间）{a.pid && a.modified.slice(0,10)!==updated && <> · 报价日期 <time datetime={updated}>{updated}</time></>}</p>
 <p class="takeaway">{a.answer}</p>
-<Benchmarks ids={articleSamples[a.key]} label={a.key==='asia'?'香港、东京、大阪 · 三网、CPU 与磁盘':undefined}/>
+<Benchmarks ids={articleSamples[a.key]} label={a.key==='asia'?'香港、东京、大阪 · 三网速度、晚高峰与跑分':a.key==='routes'?'双向速度、晚高峰、路由与硬件':undefined}/>
 <style>
  img{float:right;object-fit:cover;margin:6px 0 10px 20px;border-radius:13px;border:1px solid var(--line)}
  @media(max-width:700px){img{display:none}}

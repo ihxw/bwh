@@ -1,15 +1,17 @@
 ---
+import RegionalSpeeds from '../../components/RegionalSpeeds.astro';
 import Base from '../../layouts/Base.astro';
 import {regions,offersAt,centers} from '../../data/datacenters';
 import {path,money,cycles,updated,plans} from '../../data/plans';
 import {guide} from '../../data/articles';
 ---
-<Base title="搬瓦工机房线路对照表｜BWH 机房编号、套餐与价格" description={'按地区比较搬瓦工 '+centers.length+' 个机房的线路、最低首付和年付，区分洛杉矶 DC2、DC5、DC6、DC9，东京 DC1 和 DC8，查找对应套餐与三网实测。'}>
+<Base title="搬瓦工机房线路对照表｜BWH 三网实测、机房编号、套餐与价格" description={'查 31 个地区电信、联通、移动延迟和京沪粤双向速度，比较搬瓦工 '+centers.length+' 个机房的线路、最低首付和年付，区分洛杉矶 DC2、DC5、DC6、DC9，东京 DC1 和 DC8，查找对应套餐与三网实测。'}>
 <div class="wrap section directory">
   <small>BandwagonHost · <time datetime={updated}>{updated}</time> 北京时间</small>
   <h1>搬瓦工机房线路对照表</h1>
   <p>从 {plans.length} 款 BWH VPS 查找 {centers.length} 个机房。首付是本次目录里该机房单次应付最少的一笔，年付是最便宜的全年报价，二者可能来自不同配置。</p>
-  <div class="shortcuts">{regions.map(r=><a href={'#'+r.id}>{r.name} ↓</a>)}<a href="#how">怎么看线路和价格？</a></div>
+  <div class="shortcuts"><a href="#network-samples">查三网速度与延迟 ↓</a>{regions.map(r=><a href={'#'+r.id}>{r.name} ↓</a>)}<a href="#how">怎么看线路和价格？</a></div>
+  <RegionalSpeeds/>
   {regions.map(region=>
     <section id={region.id}>
       <h2>{region.name}</h2><p>{region.intro}</p>
@@ -33,7 +35,7 @@ import {guide} from '../../data/articles';
     <div class="reading">
       <a href="/articles/bwh-dc6-dc9/"><h3>同城机房先看编号</h3><p>CN2 GIA、CMIN2 和联通 Premium 描述的是互联。实际往返延迟还取决于出发城市、运营商和时段。</p><span>对照深圳电信与联通实测 →</span></a>
       <a href="/plans/88/"><h3>首付低和年成本低有区别</h3><p>以洛杉矶 DC9 为例，80G 可以月付，首期更便宜。用满一年时，40G 年付的总价更低。</p><span>查看常规电商 40G →</span></a>
-      <a href="/articles/bwh-export/"><h3>按两地业务验收</h3><p>让采购商测试询盘页和文件下载，让国内销售测试上架和改价。首次响应、订单回调和上传耗时要分别记录。</p><span>查看外贸选线案例 →</span></a>
+      <a href="/articles/bwh-platform-network/"><h3>只选线路也能按任务验收</h3><p>平台卖家可用相同的商品文件测上传，再从海外仓拉回对账单。库存同步、回执延迟、上传与下载要分别记录。</p><span>查看平台店铺选线案例 →</span></a>
     </div>
   </section>
   <p class="fine">本表按新购目录汇总，迁移权限和实际库存以服务商确认为准。周期价格不包含优惠码、税费或其他服务。</p>

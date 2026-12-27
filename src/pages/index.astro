@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Export from '../components/Export.astro';
+import Markets from '../components/Markets.astro';
 import Match from '../components/Match.astro';
 import Network from '../components/Network.astro';
 import Reading from '../components/Reading.astro';
@@ -8,24 +9,25 @@ import Buy from '../components/Buy.astro';
 import {articles} from '../data/articles';
 import {plans,getPlan,updated,path,money,cycles,ram,traffic,locations} from '../data/plans';
 const picks=[
- [45,'外贸展示站','面向欧美采购商，展示产品目录、接收询盘。优先选靠近买家的机房。'],
- [88,'国内运营 · 北美获客','国内团队经常上架、改价，优先比较洛杉矶 DC6、DC9 的三网优化线路。'],
- [89,'跨境商城','4 GB 内存给商品搜索和数据库留出空间。可月付，适合先跑一轮广告。'],
- [165,'订单与库存系统','洛杉矶 DC5 提供 99.99% 月度 SLA，适合有持续计算任务的业务。']
+ [88,'平台店铺 · 线路优先','已有店铺和 ERP，只需部署轻量同步接口。可在洛杉矶 DC6、DC9 和东京 DC1 等机房中选线。'],
+ [89,'商品素材 · 月付测试','图片、视频或订单文件经常跨境传输，可先付一个月，在上新时段测上传和重传。'],
+ [165,'订单与库存系统','洛杉矶 DC5 提供 99.99% 月度 SLA，适合持续运行库存、对账和物流任务。'],
+ [45,'外贸独立站','面向欧美采购商展示产品目录、接收询盘。访问以本地买家为主时，可以先选普通线路。']
 ];
 ---
-<Base title="搬瓦工 BWH VPS 外贸建站指南｜跨境电商独立站、CN2 GIA 线路与价格对比" description="中国外贸团队如何兼顾海外买家访问与国内运营？比较搬瓦工各系列价格、三网线路、KiwiVM 自动备份、快照和工单服务。">
+<Base title="搬瓦工 BWH VPS 选购指南｜跨境电商线路、平台运营与外贸独立站" description="不自建商城也能按跨境业务选搬瓦工 VPS。比较国内三网到海外机房的延迟、丢包和上传下载，按平台订单同步、素材传输、海外仓和独立站需求选择套餐。">
   <div class="lead"><div class="wrap hero">
     <div>
       <small><i></i> BWH 独立选购指南　/　<time datetime={updated}>{updated}</time> 北京时间</small>
-      <h1>外贸独立站出海<br/>怎么选<em>搬瓦工 VPS</em>？</h1>
-      <p>海外买家打开商品页，国内团队上架、查单、回询盘。<br/>从 <a href="/datacenters/">{Object.keys(locations).length} 个机房</a>里选线路，按实际业务算一年的服务器费用。</p>
-      <div class="actions"><a class="btn" href="#guide">按业务选套餐　↓</a><a class="btn light" href="#markets">按目标市场选机房</a></div>
+      <h1>跨境电商出海<br/>怎么选<em>搬瓦工 VPS</em>？</h1>
+      <p>平台店铺同步订单、海外仓回传库存、团队跨境传图，<br/>也可以只为线路选 VPS。查<a href="/datacenters/#network-samples">三网速度与延迟</a>，比较 <a href="/datacenters/">{Object.keys(locations).length} 个机房</a>的价格。</p>
+      <div class="actions"><a class="btn" href="#markets">先选线路　↓</a><a class="btn light" href="#guide">按业务选套餐</a></div>
     </div><Network/>
   </div></div>
   <div class="wrap">
+    <Markets/>
     <section id="guide">
-      <div class="split"><h2>按外贸业务选套餐</h2><a href="/plans/">全部 {plans.length} 款 →</a></div>
+      <div class="split"><h2>按业务选套餐</h2><a href="/plans/">全部 {plans.length} 款 →</a></div>
       <div class="picks">{picks.map(([id,label,brief])=>{
         const p=getPlan(id), m=id===45?12:p.first;
         return <article class:list={['pick',{chosen:id===88}]}>
@@ -44,6 +46,7 @@ const picks=[
     <Match/>
     <section><div class="split"><h2>出海攻略与机房实测</h2><a href="/articles/">全部文章 →</a></div><Reading list={articles.slice(0,6)}/></section>
     <section id="faq"><h2>购买前常见问题</h2>
+      <details><summary>开平台店铺，不建独立站，也需要 VPS 吗？</summary><p>如果有自管的订单同步程序、海外仓接口或素材传输服务，可以把 VPS 当作业务节点，优先比较线路和流量。只在浏览器里操作平台后台，单独购买 VPS 不会改变办公室的网络或平台访问速度。<a href="/articles/bwh-platform-network/">按平台业务选线路</a>。</p></details>
       <details><summary>海外客户访问和国内运营，先照顾哪一边？</summary><p>商品页、询盘和结账直接影响客户体验，先从主要买家所在地区找机房。国内同事频繁操作后台时，再对比当地晚高峰的联通、移动或电信线路。<a href="/articles/bwh-export/">查看外贸选型案例</a>。</p></details>
       <details><summary>快照能自动保住每一笔新订单吗？</summary><p>自动备份按服务商周期生成，手动快照适合保留发布前的状态。两次备份之间的新订单要单独保护。建议将数据库备份放到独立位置，并定期演练恢复。</p></details>
       <details><summary>只想花一个月的钱试线路，选哪款？</summary><p>打开<a href="/plans/?cycle=1">月付列表</a>。40G 基础款和 40G 电商款都没有月付，80G 反而能单月购买。注意续费前后的总成本。</p></details>

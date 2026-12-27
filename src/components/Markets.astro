@@ -1,0 +1,82 @@
+---
+import {getPlan,cycles,money,path,locations} from '../data/plans';
+import {guide} from '../data/articles';
+const markets=[
+ ['北美','洛杉矶 DC6 / DC9','USCA_9',88,'平台订单与美西仓库同步','国内 ERP 和美国仓频繁交换小订单，优先看三网往返延迟。传输对账文件，再看单连接速度。','深圳电信发起探测，DC9 约 156 ms、DC6 约 162 ms。','routes','telecom'],
+ ['香港','香港 DC8','HK_8',95,'华南团队频繁查询库存','小批量补货、查价和状态查询对往返时间敏感。素材上传量大时，先核对每月 500 GB 流量是否够用。','浙江联通样本平均 Ping 32.82 ms，香港到本地单连接下载 737 Mbps。','asia','hkBench'],
+ ['日本','东京 DC1 / 大阪 DC1','JPTY_1',88,'日本仓发货与商品资料回传','需要对接日本仓储系统时，比较东京和大阪到仓库 API 的耗时。东京 DC8 和大阪 DC6 另有 Ultra 线路。','杭州云主机平峰测得东京 DC1 平均 36.6 ms、HTTP 下载 657 Mbps。','hangzhou','hangzhou'],
+ ['东南亚','新加坡 DC8','SG_8',173,'东南亚店铺批量上新','运营团队从国内往海外传图片和视频，重点比较上传与重传。订单同步还要看高峰期的响应时间。','上海移动到新加坡晚间单连接上传 20.56 Mbps，下载 191.29 Mbps。','singapore','sgSh'],
+ ['欧洲','阿姆斯特丹 DC1 / DC9','EUNL_9',88,'欧洲供应商与国内办公室协作','国内联通可重点比较 DC9。三家运营商混用时，也要把 DC1 列入候选。欧洲买家浏览产品目录可另看 DC2。','荷兰 DC9 回郑州，联通约 156 ms、移动约 251 ms。','hangzhou','zhengzhou'],
+ ['中东','迪拜 AEDXB_1','AEDXB_1',115,'阿联酋本地接口与海外仓','优先确认仓库使用 DU 还是 Etisalat。需要兼顾国内运营，可比较独立月付和电商款的流量与跨区延迟。','迪拜电商样机到深圳移动发送 26.82 Mbps、接收 333.94 Mbps。独立款未测。','dubai','dubai']
+];
+---
+<section id="markets">
+ <div class="split"><h2>先按业务地区选线路</h2><a href="/datacenters/#network-samples">查三网实测 →</a></div>
+ <p>平台店铺无需自建商城。先选业务地区，再按<a href="/datacenters/#network-samples">办公网运营商查看延迟与速度</a>。<a href="/articles/bwh-platform-network/">只需要线路，怎么选？</a></p>
+ <div class="marketbox">
+  <div class="switch" aria-label="业务地区" hidden>
+    {markets.map(([market],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'market-'+i}>{market}</button>)}
+  </div>
+  {markets.map(([market,city,dc,id,job,description,example,key,sample],i)=>{
+    const p=getPlan(id);
+    return <article id={'market-'+i}>
+      <div class="market-copy">
+        <small>{market} · {job}</small><h3>{city}</h3>
+        <p>{description}</p>
+        <p class="observation"><b>第三方样本</b>　{example} <a href={guide(key).url+'#sample-'+sample}>查看网络实测 →</a></p>
+      </div>
+      <div class="quote">
+        <a class="product" href={path(p)}>{p.title}</a>
+        <p><strong>{money(p.prices[p.first])}</strong> / {cycles[p.first]}{p.group==='dubai'?' · 库存待确认':''}</p>
+        <a class="btn" href={'/plans/?dc='+dc}>比较{locations[dc][0]} 套餐 →</a>
+        <a href={path(p)}>查看配置与其他周期</a>
+      </div>
+    </article>
+  })}
+ </div>
+ <p class="fine">网络记录对应特定样机、运营商和时段。套餐价格为美元，选购前核对机房与周期。</p>
+</section>
+<script>
+ const root=document.querySelector('#markets')!;
+ const bar=root.querySelector<HTMLElement>('.switch')!;
+ const buttons=bar.querySelectorAll('button');
+ const panels=root.querySelectorAll('article');
+ function select(index:number){
+   panels.forEach((panel,i)=>panel.hidden=i!==index);
+   buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+ }
+ buttons.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)));
+ bar.hidden=false;
+ select(0);
+</script>
+<style>
+ .marketbox{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+ .switch{display:grid;grid-template-columns:repeat(6,1fr);background:#ecf2ff}
+ button{border:none;background:none;font-size:15px;font-weight:650;padding:13px 0}
+ button:focus-visible{outline-offset:-4px}
+ button[aria-pressed=true]{background:var(--blue);color:white}
+ article{display:grid;grid-template-columns:1fr minmax(240px,28%);align-items:center;padding:24px 28px;gap:32px}
+ article+article{border-top:1px solid var(--line)}
+ .market-copy{max-width:700px}
+ h3{font-size:24px;margin:7px 0}
+ article p{font-size:15px;line-height:1.8}
+ .observation{background:#f1f6ff;border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:0}
+ .observation b{color:#214cb1}
+ .observation a{white-space:nowrap}
+ .quote{border-left:1px solid var(--line);padding-left:28px;font-size:14px}
+ .product{color:var(--ink);font-size:18px;font-weight:700}
+ .quote p{margin:0 0 8px}
+ strong{color:var(--ink);font-size:24px;letter-spacing:-.04em}
+ .quote .btn{width:100%;margin:0 0 10px}
+ @media(max-width:800px){
+  article{display:block;padding:18px}
+  .quote{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;margin-top:15px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .quote p,.quote .btn{margin:0}
+  .quote .btn{grid-column:1/-1}
+  .quote a:last-child{grid-column:1/-1}
+  .product{font-size:15px}
+  strong{font-size:18px}
+  button{font-size:14px}
+ }
+ @media(max-width:480px){.switch{grid-template-columns:repeat(3,1fr)}button{padding:10px 0}.quote p{font-size:13px}.quote p:has(strong){max-width:138px}}
+</style>

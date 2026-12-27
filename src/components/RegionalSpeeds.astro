@@ -1,0 +1,132 @@
+---
+import {areas,carriers,probes} from '../data/probes';
+import {guide} from '../data/articles';
+const defaults=probes.map(p=>p.speed.find(([target])=>target==='广东电信'));
+---
+<section id="network-samples" aria-labelledby="probe-title">
+ <div class="split">
+  <h2 id="probe-title">查办公网络到海外机房的表现</h2>
+  <a href="/articles/bwh-platform-network/">平台店铺选线指南 →</a>
+ </div>
+ <p>选办公室所在地区和运营商，查看 VPS 回到国内的探测延迟。京沪粤另有单连接双向测速。点机房名称查看脚本明细。</p>
+ <div class="probe-panel">
+  <div class="selectors" hidden data-no-markdown>
+   <label>所在地区<select id="probe-area" aria-controls="network-table">
+    {areas.map(place=><option value={place}>{place}</option>)}
+   </select></label>
+   <div role="group" aria-label="运营商" class="providers">
+    {carriers.map((carrier,i)=><button type="button" aria-controls="network-table" aria-pressed={String(i===0)}>{carrier}</button>)}
+   </div>
+   <span role="status"></span>
+  </div>
+  <table id="network-table">
+   <caption>广东电信 · TCPQuality IPv4 公开样本（北京时间）</caption>
+   <thead>
+    <tr><th scope="col">机房<span>测试时间</span></th><th scope="col">回程<span>延迟 ms</span></th>
+     <th scope="col" data-speed>下载<span>Mbps</span></th><th scope="col" data-speed>上传<span>Mbps</span></th>
+     <th scope="col" data-speed>回程<span>重传</span></th><th scope="col">套餐</th>
+    </tr>
+   </thead>
+   <tbody>{probes.map((p,i)=>
+    <tr>
+     <th scope="row"><a href={guide(p.article).url+'#sample-'+p.id}>{p.name}</a>
+      <time datetime={p.time.replace(' ','T')+':00+08:00'}>{p.time.slice(5)}</time></th>
+     <td data-delay>{p.latency[0][0]}</td>
+     <td data-speed>{defaults[i][1].toFixed(1)}</td><td data-speed>{defaults[i][2].toFixed(1)}</td>
+     <td data-speed>{defaults[i][3]}</td>
+     <td><a href={'/plans/?dc='+p.dc} aria-label={'查看'+p.name+'的套餐'}>选购<span aria-hidden="true"> →</span></a></td>
+    </tr>
+   )}</tbody>
+  </table>
+  <div class="explain">
+   <p>下载指从 VPS 传回国内测速点，上传方向相反。回程探测和文件测速各自独立。香港样本的重传按次数记录，其他样本按比例记录。</p>
+   <p>均为 2026 年第三方单次测试，日期、机型和时段不同。请在实际工作时段复测，尤其关注高峰期的上传和重试。</p>
+  </div>
+ </div>
+ <noscript><p>当前为广东电信样本。点击机房名称，展开对应报告即可查看其余地区。</p></noscript>
+</section>
+<script>
+ import {areas,carriers,probes} from '../data/probes';
+ const chart=document.querySelector<HTMLElement>('#network-samples')!;
+ const controls=chart.querySelector<HTMLElement>('.selectors')!;
+ const select=controls.querySelector<HTMLSelectElement>('select')!;
+ const buttons=Array.from(controls.querySelectorAll('button'));
+ const msg=controls.querySelector<HTMLElement>('[role=status]')!;
+ const table=chart.querySelector<HTMLTableElement>('table')!;
+ const rows=table.tBodies[0].rows;
+ let isp=0;
+ const update=()=>{
+  const area=select.value;
+  const target=area+carriers[isp];
+  const index=areas.indexOf(area);
+  const hasSpeed=probes.some(p=>p.speed.some(([point])=>point===target));
+  table.querySelectorAll<HTMLElement>('[data-speed]').forEach(el=>el.hidden=!hasSpeed);
+  table.caption!.textContent=target+' · TCPQuality IPv4 公开样本（北京时间）';
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===isp)));
+  msg.textContent=target+(hasSpeed?' · 可查延迟和双向速度':' · 仅有延迟记录，京沪粤可查双向速度');
+  probes.forEach((p,i)=>{
+   rows[i].querySelector('[data-delay]')!.textContent=String(p.latency[index][isp]);
+   const result=p.speed.find(([point])=>point===target);
+   rows[i].querySelectorAll('[data-speed]').forEach((el,j)=>{
+    const metric=result?.[j+1];
+    el.textContent=typeof metric==='number'?metric.toFixed(1):metric||'未测';
+   });
+  });
+ };
+ select.addEventListener('change',update);
+ buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{isp=i;update()}));
+ controls.hidden=false;
+ update();
+</script>
+<style>
+ .probe-panel{margin:16px 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ .selectors{display:flex;align-items:center;gap:16px;padding:18px 20px 12px;flex-wrap:wrap}
+ label{font-size:14px;font-weight:600}
+ select{background:white;border:1px solid #c3d3ea;border-radius:8px;padding:7px 14px;margin-left:10px}
+ .providers{display:flex;border-radius:8px;background:#edf3ff}
+ button{color:#2048ac;padding:7px 18px;border:0;background:transparent;font-weight:600;border-radius:8px;font-size:15px}
+ button[aria-pressed=true]{color:white;background:var(--blue)}
+ button:focus-visible{outline:2px solid #135647}
+ [role=status]{font-size:14px;color:#214e98}
+ table{margin:0;text-align:right;font-size:15px}
+ caption{font-weight:550;text-align:left;padding:6px 20px 10px;font-size:13px;color:var(--muted)}
+ th,td{text-align:right;padding:9px 16px}
+ th:first-child{text-align:left}
+ th span,time{font-size:13px;font-weight:500;display:block;color:#516482}
+ th[scope=row]{background:white}
+ tbody tr:hover>*{background:#f2f6ff}
+ td:nth-child(3),td:nth-child(4){font-weight:650}
+ .explain{padding:8px 20px}
+ .explain p{font-size:13px;margin:5px 0}
+ @media(max-width:800px){
+  .split{align-items:start;flex-direction:column;gap:5px}
+  .selectors{gap:10px;padding:14px 10px 7px}
+  label{display:grid;gap:3px}
+  select{margin:0;font-size:15px;padding:7px 9px}
+  .providers{align-self:end;margin-left:auto}
+  button{font-size:14px;padding:8px 12px}
+  th,td{padding:8px 5px;font-size:14px}
+  .explain{padding:6px 10px}
+  caption{padding:5px 10px 9px}
+ }
+ @media(max-width:520px){
+  .selectors{gap:6px 8px}
+  [role=status]{font-size:13px}
+  th,td{font-size:13px;padding:8px 3px}
+  th:first-child{padding-left:7px}
+  td:last-child,th:last-child{padding-right:7px;white-space:nowrap}
+  td:last-child a{display:inline-block;padding:9px 0}
+  th[scope=col]:not(:first-child,:last-child){max-width:3.8em;line-height:1.35;text-align:center}
+  th[scope=col] span,time{font-size:11px;white-space:nowrap}
+  td{text-align:center}
+  td:nth-child(5){max-width:4em}
+  td span{display:none}
+  th[scope=row]{line-height:1.55}
+  time{max-width:3.4em;white-space:normal}
+  caption{font-size:12px}
+ }
+ @media(max-width:380px){
+  td,th{font-size:12px;padding-inline:2px}
+  button{padding:8px 9px}
+ }
+</style>

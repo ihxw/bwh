@@ -1,6 +1,6 @@
 ---
 import Benchmarks from '../../components/Benchmarks.astro';
-import {planSamples} from '../../data/benchmarks';
+import {articleSamples,planSamples} from '../../data/benchmarks';
 import {planSummary} from '../../data/discovery';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
@@ -46,11 +46,12 @@ const sample={
  {p.locations.map(dc=><div class="dc"><b><a href={'/datacenters/#'+dc}>{locations[dc][0]} <small>{dc}</small></a></b><p>{locations[dc][1]} {Object.keys(p.unavailable).filter(m=>p.unavailable[m].includes(dc)).map(m=>cycles[m]+'缺货').join(' ')}</p></div>)}
  </div>
  <aside><h2>实测参考</h2><p>{sample||'暂无可核实的同款逐项实测。以下为相关机房或系列的选购分析，不能据此推算这台机器的速度。'}</p><a href={reading.url}>{reading.title} →</a>
- <h2>流量够用吗？</h2><p>按每月 30 天、每次访问由源站传出 2 MB 估算，留出 20% 余量后，平均每天约可支持 {Math.floor(p.traffic*1000*.8/2/30).toLocaleString('en-US')} 次访问。这个数字只估算流量，实际还要计入备份、其他传输和服务器处理能力。</p>
+ {articleSamples[reading.key]&&!planSamples[p.id]&&<p><a href={reading.url+'#results'}>查看相关机房的网络质量与速度 ↓</a></p>}
+ <h2>流量够用吗？</h2><p>按每月 30 天、预留 20% 估算，平均每天可传约 {Math.floor(p.traffic*1000*.8/100/30).toLocaleString('en-US')} 份 100 MB 的素材包。若全部用于独立站，每次从源站传出 2 MB，约可支持每天 {Math.floor(p.traffic*1000*.8/2/30).toLocaleString('en-US')} 次访问。两种情形分开计算，还要为备份和其他传输留出空间。</p>
  </aside>
  </div>
- <div class="note"><b>外贸独立站上线前</b><p>让目标市场的同事试一次询盘或下单，同时从国内办公室上传商品图。升级程序前，在 KiwiVM 查看自动备份时间并手动留快照，订单数据库另做异地备份。</p>
- <a href="/articles/bwh-export/">按市场选线路 →</a>　<a href="/articles/bwh-store-operations/">备份和英文工单指南 →</a></div>
+ <div class="note"><b>跨境业务上线前</b><p>用一份不含客户信息的商品文件测上传和下载，再用测试订单核对库存同步、物流回执或站内结账。升级前在 KiwiVM 核对自动备份时间并手动留快照。</p>
+ <a href="/articles/bwh-platform-network/">平台店铺选线路 →</a>　<a href="/articles/bwh-export/">独立站选机房 →</a>　<a href="/articles/bwh-store-operations/">备份和英文工单指南 →</a></div>
  <h2>相邻配置与同容量方案</h2>
  <div class="reading">{related.map(o=>{
   const m=[12,6,3,1].find(m=>o.periods.includes(m)&&p.periods.includes(m));

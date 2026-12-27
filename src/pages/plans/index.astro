@@ -8,7 +8,7 @@ import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} fr
   <small>美元计价　/　<time datetime={updated}>{updated}</time> 价格快照</small>
   <h1>搬瓦工套餐对比</h1>
   <p>收录 {plans.length} 款方案，默认显示最短周期应付总额。勾选 2 至 3 款即可并排比较。</p>
-  <p>基础建站可从 <a href="/plans/45/">Basic 40G 年付 {money(getPlan(45).prices[12])}</a> 起步，跨境电商可比较 <a href="/plans/88/">CN2 GIA-E 40G 季付 {money(getPlan(88).prices[3])}</a>。<a href="/datacenters/">按机房查看线路和最低年付 →</a></p>
+  <p>平台运营和跨境传输可从 <a href="/plans/88/">CN2 GIA-E 40G 季付 {money(getPlan(88).prices[3])}</a> 看起。轻量建站可对照 <a href="/plans/45/">Basic 40G 年付 {money(getPlan(45).prices[12])}</a>。<a href="/datacenters/">按机房查看线路和最低年付 →</a></p>
   <form id="filters" class="filters">
    <label>用途 / 系列<select name="group"><option value="">全部系列</option>{Object.entries(groups).map(([id,[name,use]])=><option value={id}>{use} · {name}</option>)}</select></label>
    <label>机房<select name="dc"><option value="">全部机房</option>{Object.entries(locations).map(([dc,[city]])=><option value={dc}>{city} · {dc}</option>)}</select></label>

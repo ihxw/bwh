@@ -3,7 +3,7 @@ import {plans,path,cycles,traffic,money,catalogChanged,planChanged} from './plan
 import {centers} from './datacenters';
 
 export const siteName='BWH VPS 指南';
-const edition='2026-12-27';
+const edition='2026-12-27T10:23:03+08:00';
 const latest=(one,two)=>one>two?one:two;
 const planEdition=latest(catalogChanged,edition);
 const productEdition=p=>latest(planChanged(p.id),edition);
@@ -14,7 +14,7 @@ const sections={
   '/datacenters/':['机房线路',planEdition,'CollectionPage','routes'],
   '/articles/':['实测与攻略',articleEdition,'CollectionPage','routes'],
   '/about/':['关于本站',planEdition,'AboutPage','server'],
-  '/disclosure/':['推广披露',edition,'WebPage','server']
+  '/disclosure/':['推广披露','2026-12-27','WebPage','server']
 };
 export const allPages=[
   ...Object.entries(sections).map(([url,[,modified]])=>({url,modified})),

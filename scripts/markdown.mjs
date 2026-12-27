@@ -36,7 +36,7 @@ export function asMarkdown(html,canonical){
   md.addRule('captions',{filter:'caption',replacement:s=>'\n\n**'+s.trim()+'**\n\n'});
   md.addRule('linebreak',{filter:'br',replacement:()=> ' '});
   md.addRule('inlineMeta',{
-    filter:n=>['SPAN','SMALL'].includes(n.nodeName),
+    filter:n=>['SPAN','SMALL','TIME'].includes(n.nodeName),
     replacement:s=>s.trim()?' '+s.trim()+' ':''
   });
   md.addRule('links',{

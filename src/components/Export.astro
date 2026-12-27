@@ -1,57 +1,14 @@
 ---
 import {getPlan,money,path} from '../data/plans';
-const markets=[
- ['北美','洛杉矶 DC6 / DC9','国内运营北美商城，可先看洛杉矶。电信 CN2 GIA、移动 CMIN2 和联通 Premium 覆盖三家运营商。客户集中在美东时，另比较纽约 DC8。','USCA_9','bwh-dc6-dc9'],
- ['欧洲','阿姆斯特丹 DC1 / DC2','欧洲采购商看目录、发询盘，预算有限可选 DC2。国内销售频繁登录后台，DC1 另有电信 CTGNet、移动 CMIN2 和联通 Premium。','EUNL_1','bwh-export'],
- ['日本','东京 DC1 / 大阪 DC6','东京 DC1 有 SoftBank 互联，适合先比较电商款。要用大阪 CN2 GIA、对接关西仓储系统，可看大阪 Ultra。','JPOS_6','bwh-asia'],
- ['东南亚','新加坡 DC8','面向新加坡及周边买家，优先测当地商品页、支付回调和物流接口。国内运营可参考电信 CN2 GIA 与移动 CMIN2 线路。','SG_8','bwh-singapore'],
- ['中东','迪拜 AEDXB_1','服务阿联酋采购商，可利用 DU 和 Etisalat 本地互联。短期展会先看独立月付款，长期商城再比较电商系列的流量额度。','AEDXB_1','bwh-dubai']
-];
 const pro=getPlan(88);
 const base=getPlan(45);
 ---
-<section id="markets">
- <div class="split"><h2>你的买家在哪里？</h2><a href="/articles/bwh-export/">出海选型指南 →</a></div>
- <p>先按买家所在地区选机房，再看国内办公网络到后台的表现。实际线路会随地区和时段变化。<a href="/datacenters/">查看机房编号与线路表 →</a></p>
- <div class="marketbox">
-  <div class="switch" aria-label="目标市场" hidden>
-    {markets.map(([market],i)=><button type="button" aria-pressed={i===0?'true':'false'}>{market}</button>)}
-  </div>
-  {markets.map(([market,city,desc,dc,slug])=><article>
-    <div><small>{market}市场</small><h3>{city}</h3><p>{desc}</p></div>
-    <div class="actions"><a class="btn" href={'/plans/?dc='+dc}>查看{market}方案 →</a><a href={'/articles/'+slug+'/'}>阅读分析</a></div>
-  </article>)}
- </div>
-</section>
 <section>
- <h2>经营独立站，先算好这三笔账</h2>
+ <h2>线路、备份和工单，怎么安排预算？</h2>
  <div class="reading">
   <a href={path(pro)}><small>服务器费用</small><h3>40G 电商款年付省 {money(pro.prices[3]*4-pro.prices[12])}</h3>
    <p>连续四季共 {money(pro.prices[3]*4)}，年付 {money(pro.prices[12])}。只做产品展示，Basic 40G 年付 {money(base.prices[12])}，可把差价留给投放。</p><span>查看付款周期 →</span></a>
-  <a href="/articles/bwh-store-operations/"><small>恢复成本</small><h3>免费自动备份与快照</h3><p>KiwiVM 提供自动备份。换主题、升级支付插件前还可手动建快照，方便恢复。新增订单需另做异地备份。</p><span>看店铺备份步骤 →</span></a>
+  <a href="/articles/bwh-store-operations/"><small>恢复成本</small><h3>免费自动备份与快照</h3><p>KiwiVM 提供自动备份。更新 ERP 接口或支付插件前可手动建快照，便于回退。新增订单仍需单独备份。</p><span>看订单备份步骤 →</span></a>
   <a href="/articles/bwh-store-operations/#support"><small>故障处理</small><h3>全天候监控与工单支持</h3><p>BWH 全天监控宿主机和网络。基础设施异常可提交工单，团队可同时通过应急控制台排查系统，网站程序由自己维护。</p><span>查看英文工单模板 →</span></a>
  </div>
 </section>
-<script>
- const root=document.querySelector('#markets')!;
- const bar=root.querySelector<HTMLElement>('.switch')!;
- const buttons=bar.querySelectorAll('button');
- const panels=root.querySelectorAll('article');
- function select(index:number){
-   panels.forEach((panel,i)=>panel.hidden=i!==index);
-   buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
- }
- buttons.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)));
- bar.hidden=false;
- select(0);
-</script>
-<style>
- .marketbox{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px}
- .switch{display:grid;grid-template-columns:repeat(5,1fr);background:#ecf2ff}
- button{border:none;background:none;font-size:15px;font-weight:650;padding:13px 0}
- button[aria-pressed=true]{background:var(--blue);color:white}
- article{display:flex;align-items:center;justify-content:space-between;padding:26px;gap:30px}
- article p{max-width:665px;font-size:15px;margin-bottom:0}
- .actions{flex-shrink:0}
- @media(max-width:880px){article{display:block;padding:20px}.actions{margin-top:16px}button{font-size:14px}}
-</style>

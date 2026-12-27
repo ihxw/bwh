@@ -8,13 +8,13 @@ import Base from '../layouts/Base.astro';
     <h1>关于 BWH VPS 指南</h1>
     <p class="updated">独立整理的 BWH VPS 选购与使用指南</p>
     <div class="page-box">
-      <p>我们为中国外贸企业和跨境电商团队整理 BWH（搬瓦工）VPS 选购信息，关注海外客户访问、国内后台操作、长期成本和订单数据保护。</p>
+      <p>我们为中国外贸企业和跨境电商团队整理 BWH（搬瓦工）VPS 选购信息，覆盖平台卖家的跨境线路、ERP 订单同步、海外仓协作、商品素材传输和外贸独立站。</p>
       <p>本站是独立运营的 BWH VPS 信息与推广网站，不是搬瓦工官方网站，也不代表服务商。套餐和服务信息会变化，购买前请以官方页面为准。</p>
       <h2>价格如何整理？</h2>
       <p>当前收录 {plans.length} 款套餐，报价日期为北京时间 <time datetime={updated}>{updated}</time>。本站按产品编号合并 BWH 官方订购目录中的机房和周期，保留各周期的美元总价。迪拜独立产品页只展示月价，未核实实时库存。</p>
       <p>月均成本由应付金额除以月数得出。比较首付时按一次付款金额排序，年付栏只列实际收录的全年报价。<a href="/plans/">查看套餐</a>或<a href="/datacenters/">按机房查价</a>。</p>
       <h2>如何读评测？</h2>
-      <p>文章由 BWH VPS 指南整理。当前汇总 {Object.keys(samples).length} 份公开记录，主要取自 NodeSeek，并参考 VPS.app、StockVPS、VPS 侦探、VPSDuo 和 WZE。每个折叠栏保留能确认的数值、来源名称、帖子编号或报告日期。日期、产品或工具无法核实时会注明范围，缺失项不补写。</p>
+      <p>文章由 BWH VPS 指南整理。当前汇总 {Object.keys(samples).length} 份公开记录，主要取自 NodeSeek 与对应的 TCPQuality 公开报告，通过 MJJIT 交叉核对部分记录，并参考 VPS.app、StockVPS、VPS 侦探、VPSDuo 和 WZE。每个折叠栏保留能确认的数值、来源名称、帖子编号或报告日期。日期、产品或工具无法核实时会注明范围，缺失项不补写。</p>
       <p>第三方样机有不同的配置和测试时段。运行脚本的峰值只适用于那次测试。批量上传、支付回调和库存同步等是本站给出的业务验收建议。带推广链接的页面遵循<a href="/disclosure/">推广披露</a>。</p>
       <h2>订阅与数据</h2>
       <p>可订阅<a href="/rss.xml">文章 RSS</a>，也可查看<a href="/plans.json">套餐数据</a>、<a href="/benchmarks.json">测试表格</a>和<a href="/llms.txt">文本阅读目录</a>。各页的 Markdown 版本保留测试表格和对应网页地址，引用时请附上原页面与数据日期。</p>
