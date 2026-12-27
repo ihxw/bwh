@@ -1,4 +1,4 @@
-import {articles} from './articles';
+import {articles,commerceRevision} from './articles';
 import {plans,path,cycles,traffic,money,catalogChanged,planChanged} from './plans';
 import {centers} from './datacenters';
 
@@ -10,8 +10,8 @@ const productEdition=p=>latest(planChanged(p.id),edition);
 const articleEdition=articles.map(a=>a.modified).sort().at(-1);
 const sections={
   '/': [siteName,[planEdition,articleEdition].sort().at(-1),'WebPage','store'],
-  '/plans/':['套餐对比',planEdition,'CollectionPage','server'],
-  '/datacenters/':['机房线路',planEdition,'CollectionPage','routes'],
+  '/plans/':['套餐对比',latest(planEdition,commerceRevision),'CollectionPage','server'],
+  '/datacenters/':['机房线路',latest(planEdition,commerceRevision),'CollectionPage','routes'],
   '/articles/':['实测与攻略',articleEdition,'CollectionPage','routes'],
   '/about/':['关于本站',planEdition,'AboutPage','server'],
   '/disclosure/':['推广披露','2026-12-27','WebPage','server']

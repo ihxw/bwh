@@ -4,15 +4,25 @@ import Benchmarks from './Benchmarks.astro';
 import {articleSamples} from '../data/benchmarks';
 import {updated} from '../data/plans';
 const {article:a}=Astro.props;
+const jumps={
+  platform:[['erp-check','排查订单同步'],['transfer-time','估算传图时间'],['first-month','算首付']],
+  export:[['monthly-traffic','算月流量'],['yearly-cost','比较全年费用']],
+  hangzhou:[['round-trips','估算接口等待'],['sample-hangzhou','查 15 个机房原始读数']],
+  operations:[['backup','升级与备份'],['reconcile','恢复对账'],['support','客服工单模板']],
+  asia:[['workload','按任务选机房'],['asia-prices','对比月付和年付']],
+  routes:[['us-warehouse','美西与美东'],['sample-tqUs6','DC6 三网测速'],['sample-tqUs9','DC9 三网测速']]
+}[a.key];
 ---
 <img src={'/images/'+a.topic+'.png'} alt={{routes:'机房网络互联示意图',store:'跨境电商服务器示意图',backup:'服务器备份保护示意图',server:'VPS 计算资源示意图'}[a.topic]} width="160" height="90" loading="eager" data-no-markdown />
 <small>{a.tag}</small>
 <h1>{a.title}</h1>
 <p class="updated"><a href="/about/" rel="author">BWH VPS 指南</a>　更新于 <time datetime={a.modified}>{a.modified.slice(0,10)}</time>（北京时间）{a.pid && a.modified.slice(0,10)!==updated && <> · 报价日期 <time datetime={updated}>{updated}</time></>}</p>
 <p class="takeaway">{a.answer}</p>
+{jumps&&<div class="quick" data-no-markdown>{jumps.map(([id,title])=><a href={'#'+id}>{title} ↓</a>)}</div>}
 <Benchmarks ids={articleSamples[a.key]} label={a.key==='asia'?'香港、东京、大阪 · 三网速度、晚高峰与跑分':a.key==='routes'?'双向速度、晚高峰、路由与硬件':undefined}/>
 <ArticleLines article={a}/>
 <style>
+ .quick{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 22px;font-size:14px;font-weight:600;clear:both}
  img{float:right;object-fit:cover;margin:6px 0 10px 20px;border-radius:13px;border:1px solid var(--line)}
  @media(max-width:700px){img{display:none}}
  .takeaway{border-left:3px solid var(--blue);padding:3px 0 3px 16px;font-weight:550;color:#243c62}

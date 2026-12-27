@@ -8,10 +8,10 @@ import {regions,offersAt,centers} from '../../data/datacenters';
 import {path,money,cycles,updated,plans} from '../../data/plans';
 import {guide} from '../../data/articles';
 ---
-<Base title="搬瓦工机房线路对照表｜BWH 三网实测、机房编号、套餐与价格" description={'查 31 个地区电信、联通、移动回程线路、延迟与丢包，对比 CN2 GIA、CMIN2、联通 Premium、SoftBank 等互联，查看搬瓦工 '+centers.length+' 个机房的线路、最低首付和年付，区分洛杉矶 DC2、DC5、DC6、DC9，东京 DC1 和 DC8，查找对应套餐与三网实测。'}>
+<Base title="搬瓦工机房线路对比｜CN2 GIA、CMIN2 与三网回程实测" description={'查 31 个地区电信、联通、移动的回程、延迟和丢包，比较京沪粤双向测速。按搬瓦工 '+centers.length+' 个机房的官方互联筛选 CN2 GIA、CMIN2 和联通 Premium 套餐，核对最低首付和年付。'}>
 <div class="wrap section directory">
   <small>BandwagonHost · <time datetime={updated}>{updated}</time> 北京时间</small>
-  <h1>搬瓦工机房线路对照表</h1>
+  <h1>搬瓦工机房线路对比</h1>
   <p>从 {plans.length} 款 BWH VPS 查找 {centers.length} 个机房。首付是本次目录里该机房单次应付最少的一笔，年付是最便宜的全年报价，二者可能来自不同配置。</p>
   <div class="shortcuts"><a href="#network-samples">查三网回程与速度 ↓</a>{regions.map(r=><a href={'#'+r.id}>{r.name} ↓</a>)}<a href="#line-key">线路与 AS 编号 ↓</a></div>
   <RegionalSpeeds/>

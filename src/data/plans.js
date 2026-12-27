@@ -67,4 +67,5 @@ export const plans = catalog.plans.map(p=>{
   const first = periods[0] || Number(Object.keys(p.prices)[0]);
   return {...p, series,use,intro,article,note,title,periods,first,available:periods.length>0};
 }).sort((a,b)=>a.prices[a.first]-b.prices[b.first]);
+export const transferLevels = [...new Set(plans.filter(p=>p.available).map(p=>p.traffic))].sort((a,b)=>a-b);
 export const getPlan = id => plans.find(p=>p.id===id);

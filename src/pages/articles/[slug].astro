@@ -1,16 +1,17 @@
 ---
+import StoreTraffic from '../../components/StoreTraffic.astro';
 import TransferTime from '../../components/TransferTime.astro';
 import Latency from '../../components/Latency.astro';
 import ArticleHeader from '../../components/ArticleHeader.astro';
 import Base from '../../layouts/Base.astro';
-import Buy from '../../components/Buy.astro';
+import ArticleOffers from '../../components/ArticleOffers.astro';
+import {lines} from '../../data/lines';
 import {articles} from '../../data/articles';
-import {getPlan,path,money,traffic,ram} from '../../data/plans';
+import {getPlan,path,money,traffic,ram,cycles} from '../../data/plans';
 export function getStaticPaths(){
  return articles.filter(a=>a.pid).map(a=>({params:{slug:a.slug},props:{a}}));
 }
 const {a}=Astro.props;
-const p=getPlan(a.pid);
 const cost=(id,m)=>money(getPlan(id).prices[m]);
 const extra=(x,y,m)=>money(getPlan(x).prices[m]-getPlan(y).prices[m]);
 const sections=import.meta.glob('../../reviews/*.md',{eager:true});
@@ -24,17 +25,20 @@ const next=articles[(articles.indexOf(articles.find(v=>v.key===a.key))+1)%articl
   <Content/>
   {a.key==='platform'&&<>
     <TransferTime/>
-    <h2>只试一个月，先付多少？</h2>
-    <p>美西、日本 DC1 和荷兰可以先从电商系列比较。<a href="/plans/89/">80G 月付 {cost(89,1)}</a>，<a href="/plans/88/">40G 季付 {cost(88,3)}</a>。连续用三个月，80G 按月付合计 {money(getPlan(89).prices[1]*3)}。确定流量、内存和机房满足业务后，再决定是否需要更长周期。</p>
+    <h2 id="first-month">只试一个月，先付多少？</h2>
+    <p>先在<a href="/datacenters/#network-samples">三网回程表</a>核对自己的办公网络，确认目标机房可选，再考虑首期预算。<a href="/plans/89/">80G 月付 {cost(89,1)}</a>，<a href="/plans/88/">40G 季付 {cost(88,3)}</a>。连续用三个月，80G 按月付合计 {money(getPlan(89).prices[1]*3)}。如果 2 GB 内存就够用且打算用满一季，40G 季付可以省下 {money(getPlan(89).prices[1]*3-getPlan(88).prices[3])}。</p>
+    <p>首月记录同一批订单从发出到仓库确认的总时长、失败重试和重复订单数。若等待主要发生在平台队列里，优先调同步程序。<a href="/plans/?group=pro&cycle=1">查看可月付的电商套餐 →</a></p>
   </>}
   {a.key==='export'&&<>
-   <h2>同样做一年，线路和配置各要多花多少？</h2>
-   <table><thead><tr><th>方案</th><th>年付</th><th>短周期付满一年</th></tr></thead><tbody>
-    {[45,88,89,165].map(id=>{const v=getPlan(id);return <tr><td><a href={path(v)}>{v.title}</a></td><td>{cost(id,12)}</td><td>{money(v.prices[v.first]*12/v.first)}</td></tr>})}
+   <StoreTraffic/>
+   <h2 id="yearly-cost">同样做一年，线路和配置各要多花多少？</h2>
+   <table class="expense"><thead><tr><th scope="col">方案</th><th scope="col">首付</th><th scope="col">年付</th><th scope="col">短周期合计</th></tr></thead><tbody>
+    {[45,88,89,165].map(id=>{const v=getPlan(id);return <tr><th scope="row"><a href={path(v)}>{v.title}</a></th><td><span>{cycles[v.first]}</span> {cost(id,v.first)}</td><td>{cost(id,12)}</td><td>{money(v.prices[v.first]*12/v.first)}</td></tr>})}
    </tbody></table>
    <p>Basic 40G 和电商 40G 的核心数、内存和月流量相同。电商款年付多 {extra(88,45,12)}，换来更多机房选择和 2.5 Gbps 标称端口。电商款从 40G 升到 80G 一年再多 {extra(89,88,12)}，主要增加内存和存储。两项差价可以分开判断。</p>
    <p>如果每笔成交可贡献 50 美元毛利，线路升级每年需要多带来 {Math.ceil((getPlan(88).prices[12]-getPlan(45).prices[12])/5000)} 笔成交才能覆盖这笔差价。这个算例用于设置投入门槛，实际收益需要用询盘和成交记录评估。</p>
-   <p class="updated">短周期按每款收录的最短周期连续支付计算。仅含 VPS 租金，不含域名、运维、税费或第三方服务。</p>
+   <p><a href="/plans/?dc=EUNL_2&cycle=12">荷兰 DC2 的年付方案</a>适合先给欧洲询盘站定预算。美国商城需要兼顾国内后台时，可比较<a href="/plans/?dc=USCA_9&cycle=12">洛杉矶 DC9 的年付方案</a>。要求书面 SLA 的项目再核对<a href="/articles/bwh-dc5-sla/">洛杉矶 DC5 的保障范围</a>。</p>
+   <p class="updated">首付按该款的最短周期计算。短周期合计按这个周期连续付满一年，不含促销折扣。仅含 VPS 租金，不含域名、运维、税费或第三方服务。</p>
   </>}
   {a.key==='basic'&&<>
     <h2>五档的年付成本</h2>
@@ -44,10 +48,28 @@ const next=articles[(articles.indexOf(articles.find(v=>v.key===a.key))+1)%articl
     <p>如果项目只做两个月，80G 连付两个月是 {money(2*getPlan(46).prices[1])}，40G 半年付是 {cost(45,6)}。项目做满一年时，换成 40G 年付可以少花 {extra(46,45,12)}。先定项目期限，再看月均价。</p>
   </>}
   {a.key==='sla'&&<p>同为 40G、3 核、2 TB 月流量，DC5 年付 {cost(165,12)}，普通电商款年付 {cost(88,12)}，一年差 {extra(165,88,12)}。如果 CPU 大部分时间空闲，也没有合同要求，<a href="/plans/88/">普通款</a>允许你选择更多地区。</p>}
-  {a.key==='asia'&&<p>以 40G 月价比较，香港 {cost(95,1)}、<a href="/plans/108/">东京</a> {cost(108,1)}、<a href="/plans/134/">大阪</a> {cost(134,1)}。若三个城市都能满足访问要求，大阪每月比香港少付 {extra(95,134,1)}。</p>}
+  {a.key==='asia'&&<>
+    <h2 id="asia-prices">香港和日本的 40G Ultra，一年相差多少？</h2>
+    <table>
+     <thead><tr><th scope="col">机房</th><th scope="col">月流量</th><th scope="col">月付</th><th scope="col">年付</th></tr></thead>
+     <tbody>{[95,108,134].map(id=>{const v=getPlan(id);return <tr>
+       <th scope="row"><a href={path(v)}>{lines[v.locations[0]].name}</a></th>
+       <td>{traffic(v.traffic)}</td><td>{cost(id,1)}</td><td>{cost(id,12)}</td>
+     </tr>})}</tbody>
+    </table>
+    <p>同档月付，大阪比香港少 {extra(95,134,1)}。都按年付，差额为 {extra(95,134,12)}。如果大阪到办公室和仓库的实测都符合要求，这笔差价可留给备份和图片分发。香港与东京同价，按实际工作时段的表现选。<a href="/articles/bwh-export/#monthly-traffic">先算 500 GB 够不够用 →</a></p>
+  </>}
   {a.key==='dubai'&&<p>同为 80G、4 核、4 GB 内存，<a href="/plans/116/">迪拜独立款</a>月付 {cost(116,1)}，<a href="/plans/89/">E-Commerce 80G</a> 月付 {cost(89,1)}。前者 2 TB、1 Gbps，后者 3 TB、2.5 Gbps。两款都能选迪拜时，流量较大的项目优先核对后者的可选机房。</p>}
-  <div class="note"><b>关联套餐 · <a href={path(p)}>{p.title}</a></b><p>{p.note}</p><Buy plan={p} label="查看 BWH 官方报价"/>　<a href="/plans/">比较其他套餐</a></div>
-  <p class="updated">通过上方推广链接下单，本站可能获得佣金。请在官网核对机房、周期和订单总额。</p>
+  <ArticleOffers article={a}/>
   <a href={next.url}>继续读 · {next.title} →</a>
  </article>
 </Base>
+<style>
+ .expense td{white-space:nowrap}
+ .expense td span{display:block;font-size:13px;color:var(--muted)}
+ .expense th[scope=row]{background:white;font-weight:550}
+ @media(max-width:410px){
+  .expense td,.expense th{padding:9px 4px;font-size:12px}
+  .expense thead th:last-child{width:6em}
+ }
+</style>

@@ -217,7 +217,7 @@ export const samples=Object.fromEntries(Object.entries({...reports,...networkRep
 
 export const articleSamples = {
   platform:['sgSh','hangzhou'],export:['guangdong','tqNl1','telecom','unicom'],hangzhou:['hangzhou','zhengzhou','tqNl9'],
-  routes:['guangdong','tqUs6','tqUs9','tqTokyo','dc9Peak','telecom','unicom','dc6','dc9'],
+  routes:['guangdong','tqUs6','tqUs9','tqTokyo','dc9Peak','telecom','unicom','dc6','dc9','hangzhou'],
   asia:['hkBench','tokyo','osakaNet','osakaJs','tqHk','tqOsakaDay','tqOsakaNight','henan','hkProbe','hkNight','osaka'],
   sla:['dc5'],singapore:['sgSh','tqSg','sgJs','sg160','sg1'],
   basic:['dc2'],dubai:['dubai','guangdong'],limited:['megabox'],roundup:['hkProbe','dc9Small','minibox']

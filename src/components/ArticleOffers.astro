@@ -1,0 +1,49 @@
+---
+import Buy from './Buy.astro';
+import {getPlan,path,money,cycles,traffic,ram} from '../data/plans';
+const {article}=Astro.props;
+const regular=getPlan(article.pid);
+const firstMonth=[89,1,'先测一个月的订单同步和上传'];
+const quarter=[88,3,'轻量接口，确定至少运行一季'];
+const options={
+ platform:[firstMonth,quarter],
+ hangzhou:[firstMonth,quarter],
+ routes:[quarter,firstMonth],
+ export:[[45,12,'外贸产品目录与询盘表单'],[88,12,'国内团队频繁维护后台'],[89,1,'商城先按月验证负载']],
+ asia:[[95,1,'国内高频查库存'],[108,1,'东京已有订单系统'],[134,1,'仓库或数据库在关西']]
+}[article.key];
+---
+{options?<div class="offers" id="offers">
+ <h2>按业务核对套餐</h2>
+ {options.map(([id,m,reason])=>{
+   const v=getPlan(id);
+   const offered=v.periods.includes(m);
+   return <div class="option">
+    <div><strong>{reason}</strong>
+     <p><a href={path(v)}>{v.title}</a> <span>{ram(v)} 内存 · 每月 {traffic(v.traffic)}</span></p>
+    </div>
+    <b>{offered?cycles[m]+' '+money(v.prices[m]):'该周期暂无报价'}</b>
+    {offered?<Buy plan={v} label="官网选购" subtle/>:<a href={path(v)}>查看其他周期 →</a>}
+   </div>
+ })}
+ <a href="/plans/">按机房、线路和预算比较更多套餐 →</a>
+</div>:<div class="note"><b>关联套餐 · <a href={path(regular)}>{regular.title}</a></b><p>{regular.note}</p><Buy plan={regular} label="查看 BWH 官方报价"/>　<a href="/plans/">比较其他套餐</a></div>}
+<p class="updated">通过上方推广链接下单，本站可能获得佣金。请在官网核对机房、周期和订单总额。</p>
+<style>
+ .offers{background:white;border:1px solid #cbdcf7;border-radius:15px;padding:18px 20px;margin:28px 0 16px}
+ .offers h2{font-size:21px;margin:0 0 5px}
+ .option{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+ .option p{font-size:14px;margin:2px 0 0;line-height:1.6}
+ .option p span{white-space:nowrap}
+ .option b{white-space:nowrap}
+ .option :global(.btn){padding:9px 13px;font-size:14px}
+ .offers>a{display:inline-block;margin-top:12px;font-size:14px}
+ @media(max-width:640px){
+  .offers{padding:14px}
+  .option{grid-template-columns:1fr auto;gap:8px}
+  .option>div{grid-column:1/-1}
+  .option p span{display:block}
+  .option b{font-size:15px}
+  .option :global(.btn){padding:8px 10px}
+ }
+</style>

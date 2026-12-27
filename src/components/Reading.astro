@@ -4,6 +4,17 @@ import {articles} from '../data/articles';
 import {locations,lines} from '../data/lines';
 const {list=articles,searchable=false}=Astro.props;
 const Heading=searchable?'h2':'h3';
+// Business terms that also occur in the guide body, outside the card and benchmark data.
+const topics={
+ platform:'跨境ERP 跨境电商ERP 平台店铺 Shopify独立站 海外VPS 订单接口 传图',
+ hangzhou:'跨境ERP 美国海外仓 接口等待 仓库 库存',
+ export:'海外VPS Shopify独立站 WooCommerce 跨境电商独立站 流量估算 询盘站',
+ operations:'WooCommerce 快照 自动备份 退款 发货 对账 支付插件',
+ routes:'美国海外仓 美国VPS 美西 美东',
+ asia:'日本VPS 香港VPS 上传素材 查库存',
+ basic:'海外服务器 海外VPS 询盘站',
+ selection:'海外服务器 海外VPS 自管'
+};
 function searchText(a){
  const terms=(articleSamples[a.key]||[]).flatMap(id=>{
   const item=samples[id];
@@ -11,7 +22,7 @@ function searchText(a){
   return [item.name,item.label,item.source,item.method,item.machine,labels,item.caveat,...item.tables.flatMap(t=>[t.caption,...t.headings,...(t.route?t.rows.flat():t.rows.map(r=>r[0]))])];
  });
  const declared=a.datacenters.flatMap(code=>[code,lines[code].name,lines[code].summary,...lines[code].carriers.map(c=>c?.asn)]);
- let text=[a.answer,...declared,...terms].join(' ');
+ let text=[a.answer,topics[a.key],...declared,...terms].join(' ');
  if(/VPS 发送|VPS 接收|去程为国内/.test(text))text+=' 上传 下载 双向测速';
  if(text.includes('TCPQuality'))text+=' TQ 单线程 上传 下载 回程';
  if(text.includes('NodeQuality'))text+=' NQ';

@@ -17,7 +17,7 @@ const markets=[
 ---
 <section id="markets">
  <div class="split"><h2>先按业务地区选线路</h2><a href="/datacenters/#network-samples">查三网实测 →</a></div>
- <p>平台店铺无需自建商城。先选业务地区，再按<a href="/datacenters/#network-samples">办公网运营商查看延迟与速度</a>。<a href="/articles/bwh-platform-network/">只需要线路，怎么选？</a></p>
+ <p>先选平台或仓库所在地区，再按<a href="/datacenters/#network-samples">办公网运营商查延迟与速度</a>。<a href="/articles/bwh-platform-network/#erp-check">排查订单同步</a>　<a href="#guide">按业务选套餐 ↓</a></p>
  <div class="marketbox">
   <div class="switch" aria-label="业务地区" hidden>
     {markets.map(([market],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'market-'+i}>{market}</button>)}

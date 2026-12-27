@@ -5,10 +5,10 @@ const defaults=probes.map(p=>p.speed.find(([target])=>target==='广东电信'));
 ---
 <section id="network-samples" aria-labelledby="probe-title">
  <div class="split">
-  <h2 id="probe-title">查办公网络到海外机房的表现</h2>
+  <h2 id="probe-title">查三网回程与双向速度</h2>
   <a href="/articles/bwh-platform-network/">平台店铺选线指南 →</a>
  </div>
- <p>选办公室所在地区和运营商，查看 VPS 回到国内的线路、延迟和丢包。京沪粤另有单连接双向测速。点机房名称查看脚本明细。</p>
+ <p>选办公地区和运营商，查 VPS 回到国内的线路、延迟和丢包。京沪粤另有单连接双向测速。点机房名查看测试脚本，点「选购」筛选对应机房。</p>
  <div class="probe-panel">
   <div class="selectors" hidden data-no-markdown>
    <label>所在地区<select id="probe-area" aria-controls="network-table">
@@ -19,6 +19,7 @@ const defaults=probes.map(p=>p.speed.find(([target])=>target==='广东电信'));
    </div>
    <span role="status"></span>
   </div>
+  <p class="guide"><strong>怎么看线路？</strong> 目录里的 <a href="/plans/?line=cn2-gia">CN2 GIA</a> 和 <a href="/plans/?line=cmin2">CMIN2</a> 表示机房提供的互联。下表是当次回程实测，国内上传的去程可能走另一条路。</p>
   <table id="network-table">
    <caption>广东电信 · TCPQuality IPv4 公开样本（北京时间）</caption>
    <thead>
@@ -83,6 +84,8 @@ const defaults=probes.map(p=>p.speed.find(([target])=>target==='广东电信'));
  update();
 </script>
 <style>
+ .probe-panel .guide{font-size:14px;margin:0;padding:12px 18px;background:#f3f7ff}
+ .guide strong{color:var(--ink)}
  .probe-panel{margin:16px 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
  .selectors{display:flex;align-items:center;gap:16px;padding:18px 20px 12px;flex-wrap:wrap}
  label{font-size:14px;font-weight:600}

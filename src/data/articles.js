@@ -1,10 +1,11 @@
 import {getPlan,money,planChanged} from './plans';
 const cost=(pid,m)=>money(getPlan(pid).prices[m]);
+export const commerceRevision='2026-12-27T12:18:38+08:00';
 const meta={
- platform:['2026-12-27T10:03:14+08:00','routes','不建独立站，也可以用搬瓦工 VPS 跑平台订单同步、海外仓接口或文件传输。先按办公网和业务地区实测线路，再决定内存与付款周期。'],
- hangzhou:['2026-12-27T09:43:48+08:00','routes','在杭州阿里云的白天样本中，东京 DC1 的平均往返时间为 36.6 ms，洛杉矶 DC9 为 139.1 ms。频繁查库存先看往返次数，批量拉订单再比较 HTTP 下载。'],
+ platform:['2026-12-27T10:03:14+08:00','routes','先查订单卡在跨境 ERP、传输途中，还是海外仓回执。能自行部署同步程序，才值得试搬瓦工 VPS。小订单先看往返时间和重试次数，批量上新先测国内上传。'],
+ hangzhou:['2026-12-27T09:43:48+08:00','routes','杭州阿里云到洛杉矶 DC9 的平均往返时间为 139.1 ms。一次库存更新若要串行往返 3 次，单这一段就要约 417 ms。美国海外仓收到请求后还要等多久，需另测仓库接口。'],
  export:['2026-12-27T09:15:38+08:00','store','欧美询盘站可以从 Basic 40G 年付 '+cost(45,12)+' 起步。国内团队每天维护北美商城，可先用月付 '+cost(89,1)+' 的 80G 电商款比较洛杉矶 DC6 和 DC9。'],
- operations:['2026-12-27T09:15:38+08:00','backup','升级前用 KiwiVM 手动保留快照，再单独备份订单数据库。主机或网络问题可提交工单，插件回退和新订单对账需要店铺自己处理。'],
+ operations:['2026-12-27T09:15:38+08:00','backup','升级前单独备份 WooCommerce 数据库和站点文件，再用 KiwiVM 手动创建快照。整机回退前保存新增订单和支付流水，恢复后核对支付、库存和发货记录，再开放结账。'],
  routes:['2026-12-27T09:12:01+08:00','routes','深圳电信样本从本地测到 DC9 约 156 ms、DC6 约 162 ms。换到广东联通，服务器回深圳的末跳是 DC6 低约 4 ms。选机房先对齐运营商和测试方向。'],
  asia:['2026-12-27T09:12:01+08:00','routes','同为 40G 和每月 500 GB 流量，大阪 Ultra 月付 '+cost(134,1)+'，香港 '+cost(95,1)+'，东京 '+cost(108,1)+'。有频繁跨区查询时，把到数据库的往返时间也算进去。'],
  sla:['2026-12-27T09:12:01+08:00','server','DC5 的 40G SLA 方案年付 '+cost(165,12)+'，常规电商 40G 年付 '+cost(88,12)+'。需要持续使用 CPU 或书面可用率承诺的团队，更有理由支付差价。'],
@@ -24,7 +25,8 @@ const products={
 // 只列文中涉及的在售机房。旧机房与限量样机单列在对应记录里。
 const articleDC={
  platform:['SG_8','USCA_6','USCA_9','JPTY_1','JPOS_1','EUNL_9'],
- export:['EUNL_2','EUNL_1','USNY_8','USCA_6','USCA_9'],
+ export:['EUNL_2','EUNL_1','USNY_8','USCA_6','USCA_9','USCA_5'],
+ operations:['USCA_5'],
  hangzhou:['JPTY_1','JPOS_1','USCA_6','USCA_9','EUNL_9','EUNL_2'],
  routes:['USCA_6','USCA_9','USCA_SJC5','CABC_6','USNY_8','JPTY_1','JPTY_8'],
  asia:['HK_8','JPTY_8','JPOS_6','JPTY_1','JPOS_1'],sla:['USCA_5'],singapore:['SG_8'],
@@ -33,12 +35,12 @@ const articleDC={
  roundup:['HK_8','USCA_9']
 };
 export const articles = [
- ['platform','bwh-platform-network','平台店铺选线','跨境电商只需要优质线路，怎么选搬瓦工 VPS？','不建独立站，如何为平台上新、订单同步和海外仓选线路？结合上传、下载、延迟和重传判断。',89],
- ['export','bwh-export','外贸独立站','外贸独立站怎么选搬瓦工机房？欧美询盘站与跨境商城对比','用欧美询盘站和跨境商城两个场景，比较线路和全年账单。',88],
- ['hangzhou','bwh-hangzhou-network','跨境数据同步','搬瓦工 15 个机房实测对比，杭州同步海外订单要等多久？','从杭州阿里云到东京、洛杉矶、荷兰等地，查看 Ping、iPerf3 与 HTTP 下载结果，估算库存接口等待时间。',89],
- ['operations','bwh-store-operations','店铺运维','搬瓦工 KiwiVM 自动备份、快照与客服工单怎么用？','用一次支付插件升级，说明 KiwiVM 的自动备份、快照和客服分工。',89],
- ['routes','bwh-dc6-dc9','线路对比','搬瓦工 DC6、DC9 和东京 DC1 怎么选？广东电信与联通实测','对照 DC6、DC9 和东京 DC1 的三网延迟、上传、下载与重传，另有两台洛杉矶样机的 TCP、UDP 回程与硬件测试。',88],
- ['asia','bwh-asia','亚太评测','香港、东京、大阪 Ultra，哪些访问值得多花钱？','对比浙江三网下载、香港和大阪的双向速度、东京丢包率与 YABS 跑分。',95],
+ ['platform','bwh-platform-network','平台店铺选线','跨境电商 ERP 订单同步慢，怎么选搬瓦工 VPS 线路？','从国内 ERP 到海外仓，分段查订单超时和重试。用上海移动上传实测估算传图时间，再比较 80G 月付与 40G 季付。',89],
+ ['export','bwh-export','外贸独立站','外贸独立站服务器怎么选？搬瓦工欧美询盘站与商城成本对比','为欧美询盘站和跨境电商独立站选择海外服务器。按浏览量、商品图片和备份估算月流量，再比较 Basic 与电商款的首付和全年成本。',88],
+ ['hangzhou','bwh-hangzhou-network','海外仓同步','海外仓订单同步慢？杭州到搬瓦工 15 个机房的网络实测','根据杭州阿里云到美西、日本和荷兰等地的 Ping、iPerf3 与 HTTP 记录，估算对接美国海外仓时，库存接口往返 1、3、10 次分别要等多久。',89],
+ ['operations','bwh-store-operations','店铺运维','WooCommerce 升级前如何备份？搬瓦工快照与订单恢复步骤','以支付插件升级为例，说明 KiwiVM 自动备份、手动快照与客服工单的分工。按清单核对回退期间的订单、收款、库存与发货。',89],
+ ['routes','bwh-dc6-dc9','美国 VPS 评测','美国 VPS 怎么选？搬瓦工洛杉矶 DC6、DC9 三网实测与东京对照','对照 DC6、DC9 和东京 DC1 的三网延迟、上传、下载与重传，另有两台洛杉矶样机的 TCP、UDP 回程与硬件测试。',88],
+ ['asia','bwh-asia','亚太评测','搬瓦工香港 VPS 与日本机房怎么选？三网延迟、上传与成本对比','对照香港、东京和大阪 Ultra 的同周期报价与月流量。结合浙江三网下载、广东电信上传和河南延迟，判断传商品图和查库存该选哪里。',95],
  ['sla','bwh-dc5-sla','性能与保障','搬瓦工 DC5 SLA 评测，和普通电商款一年差多少？','查看 DC5 对国内三网的双向测速和 NQ 硬件成绩，核对持续使用规则与 SLA 补偿。',165],
  ['singapore','bwh-singapore','新加坡评测','搬瓦工新加坡 SG8 评测，晚高峰下载和白天差多少？','比较上海移动昼夜上传下载、京沪粤三网重传和 6 核机器的跑分。',173],
  ['basic','bwh-basic','建站预算','Basic 从 40G 到 480G，建站该在哪一档停下？','按项目时长、内存和月流量判断升级时机。',45],
@@ -49,7 +51,8 @@ export const articles = [
  ['selection','bwh-2026-vps-selection','购买入门','首次购买 BWH VPS，如何选线路和估算运维成本？','判断业务是否适合自管 VPS，了解开通后的维护工作。']
 ].map(([key,slug,tag,title,desc,pid])=>{
   const [published,topic,answer]=meta[key];
-  const revision=key==='coupon'?'2026-12-27T09:36:19+08:00':'2026-12-27T11:08:02+08:00';
+  const revision=['platform','hangzhou','export','operations','asia','routes'].includes(key)?commerceRevision:
+    key==='coupon'?'2026-12-27T09:36:19+08:00':'2026-12-27T11:08:02+08:00';
   const modified=[revision,...(products[key]||[pid].filter(Boolean)).map(planChanged)].sort().at(-1);
   return {key,slug,tag,title,desc,pid,datacenters:articleDC[key]||[],url:'/articles/'+slug+'/',published,modified,topic,answer};
 });

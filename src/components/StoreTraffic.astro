@@ -1,0 +1,117 @@
+---
+import {getPlan,traffic,transferLevels} from '../data/plans';
+import {estimateTraffic,quantity,trafficCases} from '../data/trafficEstimate';
+const fields=[
+ ['views','每天浏览量（页）'],['page','每页源站流量（MB）'],
+ ['orders','订单接口（GB/月）'],['backup','异地备份（GB/月）']
+];
+const quotas=transferLevels.map(gb=>[gb,traffic(gb)]);
+---
+<div id="monthly-traffic" class="traffic">
+ <h2>跨境电商独立站每月需要多少流量？</h2>
+ <p>用每天的页面浏览量乘以每页由 VPS 传输的 MB 数，再乘 30 天、除以 1,000，最后加上订单接口和异地备份的 GB 数。商品图片由 CDN 缓存时，只算实际经过源站的流量。已经计入页面的请求不要重复加。</p>
+ <div class="editor" hidden data-no-markdown data-quotas={JSON.stringify(quotas)}>
+  <div class="cases" role="group" aria-label="套用流量示例">
+    {trafficCases.map((item,i)=><button type="button" data-case={i} aria-pressed={String(i===0)}>{item.name}</button>)}
+  </div>
+  <div class="fields">
+   {fields.map(([key,label],i)=><label>{label}
+    <input type="number" id={'traffic-'+key} value={trafficCases[0].values[i]} inputmode={i===0?'numeric':'decimal'} min="0" step={i===0?'1':'any'} required />
+   </label>)}
+  </div>
+  <div class="result">
+   <output for={fields.map(([key])=>'traffic-'+key).join(' ')}>
+    <span data-summary></span>
+    <strong data-budget></strong>
+   </output>
+   <a class="btn" hidden></a>
+  </div>
+ </div>
+ <table>
+  <caption>两个假设场景 · 30 天流量（GB）</caption>
+  <thead><tr><th scope="col">每天页数 × 每页大小</th><th scope="col">接口+备份</th><th scope="col">月合计</th><th scope="col">加 20%</th></tr></thead>
+  <tbody>{trafficCases.map(({name,values})=>{
+    const {total,budget}=estimateTraffic(values);
+    const [views,mb,orders,backups]=values;
+    return <tr>
+     <th scope="row">{name}<span>每天 {quantity(views)} 页 × {mb} MB</span></th>
+     <td>{orders} + {backups}</td><td>{quantity(total)}</td><td>{quantity(budget)}</td>
+    </tr>})}
+  </tbody>
+ </table>
+ <p>按上面的商城示例，<a href="/plans/45/">Basic 40G</a> 与<a href="/plans/88/">电商 40G</a> 每月都有 {traffic(getPlan(88).traffic)} 流量，平时够用，但留出 20% 余量就会超出。若每页从 3 MB 降到 2 MB，加上余量只需 {quantity(estimateTraffic([20000,2,20,80]).budget)} GB。若图片已压缩，仍需更多流量，再对比 <a href="/plans/89/">电商 80G 的 {traffic(getPlan(89).traffic)}</a>。</p>
+ <p class="fine">20% 是本例为促销和重试预留的空间。按 1 GB = 1,000 MB、1 TB = 1,000 GB 估算。实际用量请以 KiwiVM 记录为准。筛选只核对流量，还要检查机房、CPU、内存与磁盘。</p>
+</div>
+<script>
+ import {estimateTraffic,quantity,trafficCases} from '../data/trafficEstimate';
+ const root=document.querySelector<HTMLElement>('#monthly-traffic .editor')!;
+ const levels=JSON.parse(root.dataset.quotas!) as [number,string][];
+ const fields=Array.from(root.querySelectorAll('input'));
+ const presets=Array.from(root.querySelectorAll('button'));
+ const summary=root.querySelector<HTMLElement>('[data-summary]')!;
+ const result=root.querySelector<HTMLElement>('[data-budget]')!;
+ const link=root.querySelector('a')!;
+ function calculate(){
+   const values=fields.map(input=>input.valueAsNumber);
+   presets.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(trafficCases[i].values.every((n,j)=>n===values[j]))));
+   link.hidden=true;
+   link.removeAttribute('href');
+   result.textContent='';
+   if(fields.some(el=>!el.validity.valid)||!values.every(Number.isFinite)){
+     summary.textContent='请填完四项，浏览量填非负整数，其他用量可填 0 或正数。';
+     return;
+   }
+   const {pages,total,budget}=estimateTraffic(values);
+   if(total===0||!Number.isSafeInteger(Math.ceil(budget))){
+     summary.textContent=total===0?'至少填写一项实际用量。':'用量过大，请核对输入的单位。';
+     return;
+   }
+   summary.textContent='页面约 '+quantity(pages)+' GB，每月合计约 '+quantity(total)+' GB。';
+   const next=levels.find(([gb])=>gb>=budget);
+   result.textContent='预留 20% 后约 '+quantity(budget)+' GB。';
+   if(!next){
+     result.textContent+='超过本表最大月流量，可先检查图片缓存和备份传输量。';
+     return;
+   }
+   link.href='/plans/?transfer='+next[0]+'#matches';
+   link.textContent='筛选 '+next[1]+' 及以上 →';
+   link.hidden=false;
+ }
+ presets.forEach((button,i)=>button.addEventListener('click',()=>{
+   fields.forEach((field,j)=>field.value=String(trafficCases[i].values[j]));
+   calculate();
+ }));
+ root.addEventListener('input',calculate);
+ calculate();
+ root.hidden=false;
+</script>
+<style>
+ .traffic{margin:28px 0;scroll-margin-top:18px}
+ .traffic h2{margin-top:0}
+ .editor{padding:20px;background:white;border-radius:15px;border:1px solid #cbddfa}
+ .cases{display:flex;gap:8px;flex-wrap:wrap}
+ button{color:#2045ac;background:white;border:1px solid #cbdaf6;border-radius:8px;padding:6px 12px;font-weight:600;font-size:14px}
+ button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+ .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:16px 0}
+ input{display:block;font-size:16px;border:1px solid #b9cbe6;border-radius:8px;width:100%;margin-top:4px;padding:7px 10px;font-weight:400}
+ .result{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ice);border-radius:10px;padding:14px 16px;justify-content:space-between}
+ output{font-size:14px;color:#34517c}
+ .result strong{display:block;color:#143dac;font-size:18px}
+ .btn{font-size:14px;padding:10px 14px}
+ caption{text-align:left;margin:5px 0 8px;font-weight:650}
+ td{white-space:nowrap}
+ th span{display:block;font-size:13px;font-weight:400}
+ .traffic .fine{font-size:14px}
+ @media(max-width:540px){
+  .editor{padding:14px}
+  .cases button{font-size:13px;padding:7px 8px}
+  .fields{gap:10px}
+  label{font-size:13px;display:flex;flex-direction:column;justify-content:space-between}
+  .result{padding:12px;gap:8px}
+  .result strong{font-size:16px}
+  .btn{width:100%}
+  th span{font-size:12px}
+  td,th{font-size:12px;padding-inline:4px}
+  th[scope=col]:not(:first-child){min-width:4.1em}
+ }
+</style>

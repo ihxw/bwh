@@ -50,6 +50,8 @@ NodeSeek 公开索引中的帖子编号供复核。数据均为第三方观察�
 - `src/data/benchmarks.js` 保存公开数值、方法、单位和已知限制。编辑时核实线路方向、测试时段、样机所属系列和机房编号。只记录确认过的项目，避免把历史活动款、迁移样机当成常规在售套餐。
 - `articleSamples` 和 `planSamples` 让相应文章和套餐页展示原生折叠栏。内容随静态 HTML 返回。脚本关闭时仍能用键盘或触屏展开。检索页按机房、运营商、脚本、帖号和文章主题在本地筛选。
 - 在 `src/data/articles.js` 写明发布日期、实际修订日期及文章涉及的产品。新增文章如果带有 PID，在 `src/reviews/` 增加对应的 Markdown。需要图表时，可参考 `src/components/Latency.astro` 从同一份样本生成默认值和交互图。
+- 外贸商城流量计算器在 `src/components/StoreTraffic.astro`。静态算例和浏览器都用 `src/data/trafficEstimate.js` 的公式。按 30 天、十进制 GB 测算，多留 20% 作为示例余量。流量档位来自当前套餐的 `transferLevels`。更新案例要同步检查正文、无脚本表格和跳转筛选条件。
+- `src/components/ArticleOffers.astro` 定义按场景推荐的套餐与付款周期，按 PID 读取现价。相关产品也要登记到 `src/data/articles.js` 的 `products`，使价格变化能够反映到文章修改时间。
 - 单次执行 `npm run catalog` 会更新报价核对日期，并保留没有改动的报价上次变化日期。只有内容有变化时才调整网页的修改日期。常设栏目日期和站点结构在 `src/data/discovery.js`。
 
 ## 抓取与阅读入口
