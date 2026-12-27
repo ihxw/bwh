@@ -1,4 +1,4 @@
-# VPS 选购笔记
+# BWH VPS 指南
 
 基于 Astro 的中文静态站，部署在 Nginx：<https://bwh.wmzhj.com>
 
