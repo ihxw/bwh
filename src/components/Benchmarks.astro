@@ -1,6 +1,6 @@
 ---
 import {samples} from '../data/benchmarks';
-const {ids=[]}=Astro.props;
+const {ids=[],label}=Astro.props;
 const reports=ids.map(id=>samples[id]);
 ---
 {reports.length>0&&
@@ -10,7 +10,7 @@ const reports=ids.map(id=>samples[id]);
       <span>
         <strong class="closed" data-no-markdown>点击查看测试脚本详细结果</strong>
         <strong class="opened" data-no-markdown>点击收起测试脚本详细结果</strong>
-        <span class="summary-note">{reports.length} 份公开记录 · {reports.map(r=>r.name.split(' · ')[0]).join(' / ')}</span>
+        <span class="summary-note">{reports.length} 份公开记录 · {label||reports.map(r=>r.name.split(' · ')[0]).join(' / ')}</span>
       </span>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
     </summary>
@@ -70,10 +70,15 @@ const reports=ids.map(id=>samples[id]);
   .summary-note{font-size:12px}
   .tablebox table{font-size:13px}
   td,th{padding:8px 5px}
-  th[scope=row]{white-space:normal;min-width:4.5em}
   thead th{white-space:normal;word-break:normal;overflow-wrap:normal}
-  tr:has(>:nth-child(3):last-child) td:nth-child(2){white-space:normal;word-break:normal;overflow-wrap:normal}
-  thead th:first-child{word-break:normal}
-  .tablebox:has(th:nth-child(5))::after{content:'可左右滑动查看完整数据';display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  td{white-space:normal;overflow-wrap:normal;word-break:normal}
+  th[scope=row]{white-space:normal;min-width:4.5em;overflow-wrap:normal}
+  thead th:nth-child(2),thead th:nth-child(3){min-width:4.4em}
+  table:has(th:nth-child(5)) th{min-width:3em}
+ }
+ @media(max-width:360px){
+  .reports{padding:12px 10px}
+  .tablebox table{font-size:12px}
+  td,th{padding:8px 4px}
  }
 </style>

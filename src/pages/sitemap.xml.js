@@ -1,9 +1,7 @@
-import {plans,path} from '../data/plans';
-import {articles} from '../data/articles';
+import {allPages} from '../data/discovery';
+import {xml} from '../data/xml';
+
 export function GET({site}){
-  const urls=['/','/about/','/disclosure/','/plans/','/articles/',...articles.map(a=>a.url),...plans.map(path)];
-  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-    urls.map(url=>'<url><loc>'+new URL(url,site).href+'</loc></url>').join('\n')+'\n</urlset>',{
-    headers:{'Content-Type':'application/xml'}
-  });
+ const urls=allPages.map(({url,modified})=>'<url><loc>'+xml(new URL(url,site).href)+'</loc><lastmod>'+modified+'</lastmod></url>');
+ return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join('\n')+'\n</urlset>', {headers:{'Content-Type':'application/xml; charset=utf-8'}});
 }

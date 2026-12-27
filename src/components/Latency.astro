@@ -1,0 +1,61 @@
+---
+import {hangzhou} from '../data/benchmarks';
+import {locations} from '../data/plans';
+const rows=hangzhou.filter(([code])=>['JPTY_1','JPOS_1','USCA_6','USCA_9','EUNL_9','EUNL_2'].includes(code));
+const latency=code=>rows.find(([dc])=>dc===code)[1];
+const gap=latency('USCA_9')-latency('JPTY_1');
+const maximum=Math.max(...rows.map(([,ms])=>ms));
+---
+<div class="estimator" id="round-trips" data-gap={gap}>
+ <h2>库存接口的网络等待估算</h2>
+ <p>用杭州样本的平均 RTT 乘以串行往返次数。默认以 3 次计算，只估算已建立连接后的网络等待。</p>
+ <div class="choices" hidden data-no-markdown>
+  <label for="round-count">每笔业务的串行往返次数</label>
+  <input type="range" id="round-count" min="1" max="10" step="1" value="3"/>
+  <output for="round-count">3 次</output>
+ </div>
+ <div class="plot">{rows.map(([code,ms])=>
+   <div class="barrow" data-latency={ms}>
+    <a href={'/datacenters/#'+code}>{locations[code][0]}</a>
+    <div class="track" aria-hidden="true"><div style={'width:'+ms/maximum*100+'%'}></div></div>
+    <b>{(ms*3).toFixed(1)} ms</b>
+   </div>)}
+ </div>
+ <p class="comparison" aria-live="polite">3 次串行往返中，洛杉矶 DC9 比东京 DC1 多等约 {(gap*3).toFixed(1)} ms。</p>
+ <p class="fine">数据来自 NodeSeek #945932。图中条形长度表示相同往返次数下的相对等待时间。实际 HTTP 请求还会受服务端处理和网络波动影响。</p>
+</div>
+<script>
+ const card=document.querySelector<HTMLElement>('#round-trips');
+ if(card){
+  const input=card.querySelector<HTMLInputElement>('input')!;
+  const entries=Array.from(card.querySelectorAll<HTMLElement>('.barrow'));
+  const gap=Number(card.dataset.gap);
+  const refresh=()=>{
+    const n=Number(input.value);
+    card.querySelector('output')!.textContent=n+' 次';
+    for(const entry of entries)entry.querySelector('b')!.textContent=(n*Number(entry.dataset.latency)).toFixed(1)+' ms';
+    card.querySelector('.comparison')!.textContent=n+' 次串行往返中，洛杉矶 DC9 比东京 DC1 多等约 '+(n*gap).toFixed(1)+' ms。';
+  };
+  input.addEventListener('input',refresh);
+  card.querySelector<HTMLElement>('.choices')!.hidden=false;
+  refresh();
+ }
+</script>
+<style>
+ .estimator{margin:28px 0;background:white;padding:24px;border:1px solid var(--line);border-radius:14px}
+ .estimator h2{margin:0}
+ .choices,.barrow{display:grid;grid-template-columns:9em 1fr 6em;align-items:center;gap:12px;margin:14px 0;font-size:14px}
+ .choices{grid-template-columns:auto 1fr 3em;background:#f0f6ff;padding:10px 14px;margin-bottom:22px;border-radius:10px}
+ .choices input{accent-color:var(--blue);cursor:pointer;width:100%}
+ .track{background:#edf3ff;border-radius:6px;overflow:hidden}
+ .track div{background:linear-gradient(90deg,#3372ff,#214fd3);height:12px;border-radius:5px}
+ .barrow b,output{text-align:right}
+ .estimator .comparison{font-size:15px;font-weight:600}
+ .estimator .fine{margin-bottom:0;font-size:13px}
+ @media(max-width:600px){
+ .estimator{padding:15px}
+ .choices{grid-template-columns:1fr auto;gap:6px 14px}
+ label{grid-column:1/-1}
+ .barrow{grid-template-columns:8em 1fr 5.8em;font-size:12px;gap:7px}
+ }
+</style>

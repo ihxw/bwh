@@ -1,6 +1,28 @@
 ---
-import {articleSamples} from '../data/benchmarks';
+import {articleSamples,samples} from '../data/benchmarks';
 import {articles} from '../data/articles';
-const {list=articles}=Astro.props;
+import {locations} from '../data/plans';
+const {list=articles,searchable=false}=Astro.props;
+const Heading=searchable?'h2':'h3';
+function searchText(a){
+ const terms=(articleSamples[a.key]||[]).flatMap(id=>{
+  const item=samples[id];
+  return [item.name,item.source,item.method,item.machine,...item.tables.flatMap(t=>[t.caption,...t.headings,...t.rows.map(r=>r[0])])];
+ });
+ const text=[a.answer,...terms].join(' ');
+ const places=Object.entries(locations).flatMap(([dc,[name]])=>text.includes(dc)||text.includes(name)?[dc,name]:[]);
+ const japan=/东京|大阪|JPTY|JPOS/.test(text)?'日本':'';
+ return [text,...places,japan].join(' ');
+}
 ---
-<div class="reading">{list.map(a=><a href={a.url}><small>{a.tag}</small><h3>{a.title}</h3><p>{a.desc}</p><span>{articleSamples[a.key]?'查看 '+articleSamples[a.key].length+' 份测试记录':'阅读全文'} →</span></a>)}</div>
+<div class="reading">{list.map(a=>{
+ const count=articleSamples[a.key]?.length;
+ return <a href={a.url} data-search={searchable?searchText(a):undefined} data-results={searchable&&count?count:undefined}>
+   <small>{a.tag}</small><Heading>{a.title}</Heading>
+   <p>{a.desc}</p>
+   <span>{count?'查看 '+count+' 份测试记录':'阅读全文'} →</span>
+  </a>
+})}</div>
+<style>
+ .reading h2{font-size:20px;margin:10px 0;color:var(--ink)}
+</style>

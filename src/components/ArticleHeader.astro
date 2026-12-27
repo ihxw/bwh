@@ -4,11 +4,14 @@ import {articleSamples} from '../data/benchmarks';
 import {updated} from '../data/plans';
 const {article:a}=Astro.props;
 ---
+<img src={'/images/'+a.topic+'.png'} alt={{routes:'机房网络互联示意图',store:'跨境电商服务器示意图',backup:'服务器备份保护示意图',server:'VPS 计算资源示意图'}[a.topic]} width="160" height="90" loading="eager" data-no-markdown />
 <small>{a.tag}</small>
 <h1>{a.title}</h1>
 <p class="updated"><a href="/about/" rel="author">BWH VPS 指南</a>　更新于 <time datetime={a.modified}>{a.modified.slice(0,10)}</time>（北京时间）{a.pid && a.modified.slice(0,10)!==updated && <> · 报价日期 <time datetime={updated}>{updated}</time></>}</p>
 <p class="takeaway">{a.answer}</p>
-<Benchmarks ids={articleSamples[a.key]}/>
+<Benchmarks ids={articleSamples[a.key]} label={a.key==='asia'?'香港、东京、大阪 · 三网、CPU 与磁盘':undefined}/>
 <style>
+ img{float:right;object-fit:cover;margin:6px 0 10px 20px;border-radius:13px;border:1px solid var(--line)}
+ @media(max-width:700px){img{display:none}}
  .takeaway{border-left:3px solid var(--blue);padding:3px 0 3px 16px;font-weight:550;color:#243c62}
 </style>

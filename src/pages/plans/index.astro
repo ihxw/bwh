@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
-import {plans,cycles,money,locations,groups,path,ram,updated,traffic} from '../../data/plans';
+import {plans,getPlan,cycles,money,locations,groups,path,ram,updated,traffic} from '../../data/plans';
 ---
 <Base title="搬瓦工全套餐价格对比｜按预算、机房、内存筛选 BWH VPS" description="查看 BWH 各档配置和付款周期，比较月均成本、流量、带宽与实际首付金额。">
 <div class="wrap section">
-  <small>美元计价　/　{updated} 价格快照</small>
+  <small>美元计价　/　<time datetime={updated}>{updated}</time> 价格快照</small>
   <h1>搬瓦工套餐对比</h1>
-  <p>默认显示各款最短周期的应付金额。勾选 2 至 3 款即可并排比较。</p>
+  <p>收录 {plans.length} 款方案，默认显示最短周期应付总额。勾选 2 至 3 款即可并排比较。</p>
+  <p>基础建站可从 <a href="/plans/45/">Basic 40G 年付 {money(getPlan(45).prices[12])}</a> 起步，跨境电商可比较 <a href="/plans/88/">CN2 GIA-E 40G 季付 {money(getPlan(88).prices[3])}</a>。<a href="/datacenters/">按机房查看线路和最低年付 →</a></p>
   <form id="filters" class="filters">
    <label>用途 / 系列<select name="group"><option value="">全部系列</option>{Object.entries(groups).map(([id,[name,use]])=><option value={id}>{use} · {name}</option>)}</select></label>
    <label>机房<select name="dc"><option value="">全部机房</option>{Object.entries(locations).map(([dc,[city]])=><option value={dc}>{city} · {dc}</option>)}</select></label>
@@ -22,13 +23,13 @@ import {plans,cycles,money,locations,groups,path,ram,updated,traffic} from '../.
   <div class="results"><b id="count" aria-live="polite">共 {plans.length} 款</b>　<span>官网购买为推广链接，机房与周期请在结账时选择。迪拜独立款只收录月价。</span></div>
   <div class="list" id="list">
   {plans.map(p=><article data-id={p.id}>
-    <div><small>{p.use} · {p.locations.length} 个机房</small><h3><a href={path(p)}>{p.title}</a></h3><p>{p.cpu} 核 · {ram(p)} 内存 · {p.disk} GB SSD · {traffic(p.traffic)}/月 · {p.port/1000} Gbps</p></div>
+    <div><small>{p.use} · {p.locations.length} 个机房</small><h2><a href={path(p)}>{p.title}</a></h2><p>{p.cpu} 核 · {ram(p)} 内存 · {p.disk} GB SSD · {traffic(p.traffic)}/月 · {p.port/1000} Gbps</p></div>
     <div><b data-cost>{money(p.prices[p.first])} / {cycles[p.first]}</b><p data-avg>月均 {money(p.prices[p.first]/p.first)}</p></div>
     <div class="actions"><label><input type="checkbox" value={p.id} aria-label={'对比 '+p.title}/> 对比</label><a href={path(p)}>看点评</a><Buy plan={p} label="官网购买"/></div>
   </article>)}
   </div>
-  <div id="empty" hidden class="note">没有符合条件的套餐。可以提高单次预算、换个付款周期或<a href="/plans/">重置所有条件</a>。</div>
-  <div id="tray" hidden><div class="wrap split"><b id="selected"></b><div class="actions"><button class="btn light" id="clear">清空</button><button id="show" class="btn">并排对比</button></div></div></div>
+  <div id="empty" data-no-markdown hidden class="note">没有符合条件的套餐。可以提高单次预算、换个付款周期或<a href="/plans/">重置所有条件</a>。</div>
+  <div id="tray" data-no-markdown hidden><div class="wrap split"><b id="selected"></b><div class="actions"><button class="btn light" id="clear">清空</button><button id="show" class="btn">并排对比</button></div></div></div>
   <dialog aria-label="套餐比较"><div class="split"><h2>套餐对比</h2><button class="btn light" id="close">关闭</button></div><div class="scroll"><table id="compare"></table></div><p class="fine">支持左右滑动。金额为各周期总价，破折号表示未收录该周期或无可用报价。</p></dialog>
 </div>
 </Base>

@@ -1,6 +1,8 @@
 import catalog from './catalog.json';
 
 export const updated = catalog.date;
+export const catalogChanged = catalog.catalogChanged || updated;
+export const planChanged = id => catalog.lastChange?.[id] || updated;
 export const affiliate = id => 'https://bwh88.net/aff.php?aff=76333' + (id ? '&pid=' + id : '');
 export const money = cents => '$' + (cents/100).toFixed(2);
 export const cycles = {1:'月付',3:'季付',6:'半年付',12:'年付'};

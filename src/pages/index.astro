@@ -17,9 +17,9 @@ const picks=[
 <Base title="搬瓦工 BWH VPS 外贸建站指南｜跨境电商独立站、CN2 GIA 线路与价格对比" description="中国外贸团队如何兼顾海外买家访问与国内运营？比较搬瓦工各系列价格、三网线路、KiwiVM 自动备份、快照和工单服务。">
   <div class="lead"><div class="wrap hero">
     <div>
-      <small><i></i> BWH 独立选购指南　/　{updated} 北京时间</small>
+      <small><i></i> BWH 独立选购指南　/　<time datetime={updated}>{updated}</time> 北京时间</small>
       <h1>外贸独立站出海<br/>怎么选<em>搬瓦工 VPS</em>？</h1>
-      <p>海外买家打开商品页，国内团队上架、查单、回询盘。<br/>从 {Object.keys(locations).length} 个机房里选线路，按实际业务算一年的服务器费用。</p>
+      <p>海外买家打开商品页，国内团队上架、查单、回询盘。<br/>从 <a href="/datacenters/">{Object.keys(locations).length} 个机房</a>里选线路，按实际业务算一年的服务器费用。</p>
       <div class="actions"><a class="btn" href="#guide">按业务选套餐　↓</a><a class="btn light" href="#markets">按目标市场选机房</a></div>
     </div><Network/>
   </div></div>

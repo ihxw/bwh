@@ -81,7 +81,9 @@ label{font-size:14px;font-weight:600;min-width:0}
 .results b,.page strong{color:var(--ink)}
 .list article{display:grid;grid-template-columns:1fr 180px auto;align-items:center;gap:20px;padding:21px 24px}
 .list article+article{border-top:1px solid var(--line)}
-.list h3,.list p{margin:4px 0}
+.list h2,.list p{margin:4px 0}
+.list h2{font-size:20px}
+.list h2 a{color:var(--ink)}
 .list input{accent-color:var(--blue);width:16px;height:16px;vertical-align:middle}
 .list .actions{gap:18px}
 #tray{position:fixed;bottom:0;left:0;right:0;padding:15px 0;background:#122544;color:white;z-index:4}
@@ -166,3 +168,18 @@ dialog td:not(:first-child){min-width:172px}
  .pick h3{font-size:18px}
  .price{font-size:21px}
 }
+
+.skip{position:absolute;top:-12rem;background:white;padding:10px;z-index:8}
+.skip:focus{top:0;left:0}
+.crumbs{display:block;margin-top:24px}
+.crumbs.narrow{width:min(780px,92%)}
+.crumbs ol{list-style:none;display:flex;align-items:center;gap:10px;padding:0;margin:0;overflow:hidden}
+.crumbs li,.crumbs a{font-size:13px;color:var(--muted);white-space:nowrap}
+.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis}
+.crumbs li+li:before{content:'/';margin-right:10px;color:#71829b}
+.crumbs+main>.page{margin-top:24px}
+.crumbs+main>.section{padding-top:20px}
+.crumbs+main>.section>.detail:first-child{margin-top:4px}
+footer .links{display:flex;gap:10px 18px;flex-wrap:wrap}
+footer .split{flex-wrap:wrap;row-gap:12px}
+@media(max-width:780px){.crumbs{margin-top:15px}.crumbs+main>.page{margin-top:15px}}

@@ -1,38 +1,68 @@
 ---
 import '../styles/site.css';
 import Buy from '../components/Buy.astro';
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname,Astro.site);
+import {articleSamples} from '../data/benchmarks';
+import {describe,siteName} from '../data/discovery';
+const {title,description,article,noindex=false}=Astro.props;
+const pathname=Astro.url.pathname.replace(/\/?$/,'/');
+const info=noindex?null:describe(Astro.site,Astro.props,pathname);
+const nav=[['/','首页'],['/#markets','外贸选线'],['/plans/','套餐对比'],['/datacenters/','机房线路'],['/articles/','实测与攻略']];
+const absolute=(url)=>new URL(url,Astro.site);
 ---
 <!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:site_name" content="BWH VPS 指南" />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex?'noindex,follow':'max-image-preview:large'} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
+  <link rel="alternate" type="application/rss+xml" title="BWH 评测与攻略" href={absolute('/rss.xml')} />
+  {info&&<>
+    <link rel="canonical" href={info.url} />
+    <link rel="alternate" type="text/markdown" title="Markdown 版本" href={new URL('index.md',info.url)} />
+    <link rel="describedby" type="text/plain" href={absolute('/llms.txt')} />
+    {pathname==='/plans/'&&<link rel="alternate" type="application/json" title="BWH 套餐配置和报价" href={absolute('/plans.json')} />}
+    {(pathname==='/articles/'||articleSamples[article?.key])&&<link rel="describedby" type="application/json" title="BWH 实测数据" href={absolute('/benchmarks.json')} />}
+    <meta property="og:type" content={article?'article':'website'} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={info.url} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={info.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="BWH VPS 服务器与跨境业务示意图" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {article&&<>
+     <meta property="article:published_time" content={article.published} />
+     <meta property="article:modified_time" content={info.modified} />
+     <meta property="article:section" content={article.tag} />
+    </>}
+    <script type="application/ld+json" is:inline set:html={info.json}></script>
+  </>}
 </head>
 <body>
+  <a class="skip" href="#main">跳至正文</a>
   <header><div class="wrap bar">
     <a class="brand" href="/"><img src="/favicon.svg" width="35" height="35" alt=""/>BWH <span>VPS 指南</span></a>
     <nav aria-label="主导航">
-      <a href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>首页</a>
-      <a href="/#markets">外贸选线</a>
-      <a href="/plans/" aria-current={Astro.url.pathname.startsWith('/plans/')?'page':undefined}>套餐对比</a>
-      <a href="/articles/" aria-current={Astro.url.pathname.startsWith('/articles/')?'page':undefined}>实测与攻略</a>
-      <a href="/#faq">常见问题</a>
+      {nav.map(([href,text])=><a href={href} aria-current={pathname===href?'page':href!=='/' && pathname.startsWith(href)?'location':undefined}>{text}</a>)}
     </nav>
     <Buy label="前往 BWH 官网" subtle />
   </div></header>
-  <main><slot /></main>
+  {info?.crumbs.length>0&&
+   <nav class:list={['wrap','crumbs',{narrow:article||pathname==='/about/'||pathname==='/disclosure/'}]} aria-label="面包屑导航">
+     <ol>{info.crumbs.map((c,i)=><li>{i===info.crumbs.length-1?<span aria-current="page">{c.name}</span>:<a href={c.url}>{c.name}</a>}</li>)}</ol>
+   </nav>
+  }
+  <main id="main"><slot /></main>
   <footer><div class="wrap">
-    <div class="split"><b>BWH VPS 指南</b><div><a href="/about/">关于本站</a>　<a href="/disclosure/">推广披露</a></div></div>
+    <div class="split"><b>{siteName}</b><div class="links"><a href="/#faq">常见问题</a><a href="/about/">关于本站</a><a href="/disclosure/">推广披露</a><a href="/rss.xml">RSS 订阅</a>{info&&<a href={new URL('index.md',info.url)}>Markdown</a>}</div></div>
     <p>本站独立运营，与搬瓦工官方无隶属关系。通过推广链接购买，本站可能获得佣金。价格、库存、机房及服务条件以官方结账页和条款为准。</p>
   </div></footer>
 </body>

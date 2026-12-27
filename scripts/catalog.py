@@ -45,6 +45,23 @@ if count != 6 or len(plans)<40:
     raise ValueError("Incomplete response")
 data = {"date":datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(), "plans":[plans[k] for k in sorted(plans)]}
 out = Path("src/data/catalog.json")
+# Keep lastmod tied to actual offer changes, independently of the last check.
+if out.exists():
+    old = json.loads(out.read_text())
+    old_by_id = {p["id"]: p for p in old["plans"]}
+    stamps = {}
+    for p in data["plans"]:
+        pid = p["id"]
+        if p == old_by_id.get(pid):
+            last = old.get("lastChange", {}).get(str(pid), old["date"])
+            if last != data["date"]:
+                stamps[str(pid)] = last
+    if stamps:
+        data["lastChange"] = stamps
+    if data["plans"] == old["plans"]:
+        last = old.get("catalogChanged", old["date"])
+        if last != data["date"]:
+            data["catalogChanged"] = last
 out.parent.mkdir(exist_ok=True)
 out.with_suffix(".tmp").write_text(json.dumps(data, ensure_ascii=False,indent=2)+"\n")
 out.with_suffix(".tmp").replace(out)

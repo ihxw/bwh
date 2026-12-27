@@ -25,11 +25,48 @@ NodeSeek 公开索引中的帖子编号供复核。数据均为第三方观察�
 
 | 选题 | 帖号 |
 | --- | --- |
+| 杭州十五机房与郑州三网回程 | 945932、942908 |
 | 广东电信、广东联通、DC6 与 DC9 跑分 | 943221、939065、1097051、1105481 |
-| 香港、大阪、亚太样机 | 615014、1070191、711928 |
+| 香港、大阪、亚太样机 | 615014、1070191、711928、715179 |
 | 新加坡 | 1078593、763580 |
 | DC5 SLA | 707928 |
 | MEGABOX PRO | 1153690 |
 | DC2、迪拜电商系列 | 594371、594894 |
 
-复核 [上海移动两轮测试](https://www.vpszhentan.com/1288.html)、[香港测试](https://vps.app/posts/bandwagonhost-hkhk8-review/)、[服务条款](https://bwh88.net/terms-of-service) 和 [SLA](https://bwh88.net/sla) 时留意日期和产品范围。
+复核 [东京迁入样机](https://www.stockvps.org/review/jptyo_8)、[MINIBOX 短期监测](https://wze.me/reports/bwh.html)、[DC9 轻量样机](https://vpsduo.com/review/bandwagonhost-dc9-review.html)、[上海移动两轮测试](https://www.vpszhentan.com/1288.html)、[香港测试](https://vps.app/posts/bandwagonhost-hkhk8-review/)、[服务条款](https://bwh88.net/terms-of-service) 和 [SLA](https://bwh88.net/sla) 时留意日期和产品范围。
+
+## 发布评测
+
+- `src/data/benchmarks.js` 保存公开数值、方法、单位和已知限制。编辑时核实线路方向、测试时段、样机所属系列和机房编号。只记录确认过的项目，避免把历史活动款、迁移样机当成常规在售套餐。
+- `articleSamples` 和 `planSamples` 让相应文章和套餐页展示原生折叠栏。内容随静态 HTML 返回。脚本关闭时仍能用键盘或触屏展开。检索页按机房、运营商、脚本、帖号和文章主题在本地筛选。
+- 在 `src/data/articles.js` 写明发布日期、实际修订日期及文章涉及的产品。新增文章如果带有 PID，在 `src/reviews/` 增加对应的 Markdown。需要图表时，可参考 `src/components/Latency.astro` 从同一份样本生成默认值和交互图。
+- 单次执行 `npm run catalog` 会更新报价核对日期，并保留没有改动的报价上次变化日期。只有内容有变化时才调整网页的修改日期。常设栏目日期和站点结构在 `src/data/discovery.js`。
+
+## 抓取与阅读入口
+
+[站点地图](https://bwh.wmzhj.com/sitemap.xml) 仅收录规范 HTML 地址。筛选参数共享列表页的规范地址。可用 [RSS](https://bwh.wmzhj.com/rss.xml) 订阅文章，或在 [机房表](https://bwh.wmzhj.com/datacenters/) 查找线路和对应配置。
+
+- [文本目录](https://bwh.wmzhj.com/llms.txt)、[套餐 JSON](https://bwh.wmzhj.com/plans.json) 和 [测试记录 JSON](https://bwh.wmzhj.com/benchmarks.json) 都由同一套站内数据生成。表格顺序、单位与来源说明以各记录为准。
+- `scripts/markdown.mjs` 在静态构建结束时读取网页主体并输出同目录 `index.md`。开发模式下需先构建才能看到这些静态文件。
+- Nginx 的 HTTPS 虚拟主机包含 `/etc/nginx/snippets/bwh-discovery.conf`。更新 `deploy/bwh-discovery.conf` 后使用下列命令同步。明确将 `text/markdown` 列为首选的客户端可以使用原页面地址请求文本。默认访问仍为 HTML。
+
+```sh
+install -m 644 deploy/bwh-discovery.conf /etc/nginx/snippets/bwh-discovery.conf
+nginx -t
+systemctl reload nginx
+curl -I https://bwh.wmzhj.com/articles/bwh-hangzhou-network/
+curl -I -H 'Accept: text/markdown' https://bwh.wmzhj.com/articles/bwh-hangzhou-network/
+```
+
+## 通知搜索引擎与查看日志
+
+仅在实际发布更新后手动调用 [IndexNow](https://www.indexnow.org/documentation)。传入已上线的规范路径。构建和预览均不会提交。HTTP 200 表示收到，202 表示收到后待验证。收录及排名由搜索引擎决定。
+
+```sh
+python3 scripts/indexnow.py /articles/bwh-hangzhou-network/
+python3 scripts/discovery_report.py
+```
+
+本机密钥位于 `~/.config/bwh-aff-site/indexnow.key`，对应的域名验证文件在站点根目录独立维护。迁移服务器时保留或更换两者。密钥、验证文件、运行日志均不进入仓库。发布时不要清除该验证文件。
+
+报告默认读取 `/var/log/nginx/bwh-access.log`，也可指定一个或多个日志文件，包括 gzip 归档。只汇总状态码、页面数和来源，不输出 IP 和查询参数。User-Agent 可以伪造，Cloudflare 缓存命中和边缘拦截不一定到达源站。应结合 Cloudflare 事件和站长平台的收录报告判断。

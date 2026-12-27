@@ -5,20 +5,76 @@ const disk = (tool, values) => table(tool+' · 磁盘吞吐量（MB/s）',['块�
   ['4K 随机 Q1','4K 随机 Q32','1M 顺序 Q1','1M 顺序 Q8'].map((name,i)=>[name,...values[i]]));
 const yabs = (read,write) => table('YABS · fio 混合读写（各占 50%）',['块大小','读速率','写速率'],
   ['4K','64K','512K','1M'].map((name,i)=>[name,read[i],write[i]]));
-const nq = (name, id, when, machine, sysbench, gb5, io) => ({
+const nq = (name, id, when, machine, sysbench, gb5, io, tool='fio') => ({
   name, source:'NodeSeek #'+id, when, method:'NodeQuality 硬件报告', machine,
   tables:[
     scores([['Sysbench',...sysbench],...(gb5 ? [['Geekbench 5',...gb5]] : [])]),
-    disk(gb5?'fio':'Crystal',io)
+    disk(tool,io)
   ]
 });
 
+// 杭州机房测试。依次为平均 RTT（ms）、未回复数、单连接下载、八连接下载、HTTP 下载（Mbps）。
+export const hangzhou=[
+ ['JPTY_1',36.6,0,622,1914,657],
+ ['JPOS_1',49.3,6,433,301,204],
+ ['USCA_SJC5',134.0,0,181,138,170],
+ ['USCA_6',135.8,0,171,155,171],
+ ['USCA_9',139.1,0,174,347,171],
+ ['USCA_FMT',144.4,0,184,178,169],
+ ['CABC_6',157.3,0,157,81,146],
+ ['USCA_8',159.8,0,160,33,148],
+ ['EUNL_9',161.6,4,44,20,36],
+ ['USCA_2',178.3,0,139,15,37],
+ ['CABC_1',181.5,0,137,79,129],
+ ['USNY_8',195.5,0,132,68,122],
+ ['USNY_6',215.1,7,44,9,53],
+ ['AEDXB_1',243.3,0,99,46,94],
+ ['EUNL_2',302.4,11,19,8,16]
+];
+
 export const samples = {
+  hangzhou:{
+    name:'杭州阿里云到 15 个机房',source:'NodeSeek #945932',when:'2026-09-24 09:07–10:52 北京时间',method:'Ping、iPerf3、curl',
+    machine:'杭州多线 BGP 云主机，目标为同一台按顺序迁移的旧款 20G VPS。各机房发 150 个 Ping，间隔 0.2 秒。下载方向均为 VPS 到杭州。',
+    tables:[
+      table('各站平均 RTT、未回复数与 HTTP 下载',['机房编号','平均 RTT','未回复','HTTP'],
+        hangzhou.map(([code,ms,lost,,,http])=>[code,ms.toFixed(1)+' ms',lost+' / 150',http+' Mbps'])),
+      table('iPerf3 接收端速率（Mbps）',['机房编号','单连接下载','八连接下载'],
+        hangzhou.map(([code,,,one,eight])=>[code,one,eight]))
+    ],
+    caveat:'iPerf3 每项测速 10 秒，去掉起始 2 秒。HTTP 用 1 GB 文件、限时 30 秒，按实际收到的字节数换算。USCA_8 是历史测试节点，当前目录无此项。'
+  },
+  zhengzhou:{
+    name:'五个电商机房回郑州三网',source:'NodeSeek #942908',method:'回程路由追踪',
+    machine:'BWH E-Commerce 系列，五个机房分别探测郑州三家运营商。现有摘录未标明具体测试日期。',
+    tables:[table('目标端路由往返延迟（ms）',['机房','电信','联通','移动'],[
+      ['洛杉矶 DC6','157.07','163.42','151.17'],['圣何塞','154.65','169.37','151.36'],
+      ['温哥华 DC6','176.29','176.54','173.54'],['荷兰 DC9','216.05','156.08','251.28'],['迪拜','238.23','361.16','209.04']
+    ])],
+    caveat:'相同机房到不同运营商的回程差异可能比跨城市更大。客户在海外时还需观察买家端。'
+  },
+  tokyo:{
+    name:'东京 JPTYO_8 · 香港 40G 迁入',source:'StockVPS',when:'2026-04-30 23:36 PDT',method:'YABS',
+    machine:'香港 CN2 GIA 套餐迁入日本东京后的样机，AMD EPYC Genoa，2 核、2.0 GiB 内存、39.3 GiB 磁盘，Debian 12。',
+    tables:[scores([['Geekbench 5',1017,2028],['Geekbench 6',1340,2420]]),
+      yabs(['131.73 MB/s','1.23 GB/s','2.15 GB/s','2.63 GB/s'],['132.07 MB/s','1.24 GB/s','2.27 GB/s','2.81 GB/s'])],
+    caveat:'这是迁入东京后的硬件结果。不能据此推断新购东京款的硬件、迁移权限或晚高峰带宽。'
+  },
+  henan:{
+    name:'河南三网与三个 Ultra 机房',source:'NodeSeek #715179',method:'网络质量报告、Sysbench',
+    machine:'临时 Ultra 样机依次测试香港、东京和大阪。报告提供河南三网大致延迟区间，摘录未明确日期。',
+    tables:[table('河南地区观测范围和同帖多核跑分',['机房','大致 RTT','Sysbench 多核'],[
+      ['香港','40–50 ms',6651],['东京','70–90 ms',3184],['大阪','80–105 ms',8011]
+    ]),table('磁盘顺序吞吐量（MB/s）',['机房','读取','写入'],[
+      ['香港',6690,4613],['东京',5543,3894],['大阪',10334,7087]
+    ])],
+    caveat:'这些区间是作者的区域概括，不能当作同一条家宽的最低和最高值。顺序读写不代表数据库随机 I/O。'
+  },
   telecom:{
     name:'深圳电信与北美五机房',source:'NodeSeek #943221',method:'ITDOG、NextTrace 与 Geekbench 5',
-    machine:'E-Commerce 的五台 2 核、约 1 GB 内存、20 GB 硬盘样机。原记录未明确测试日期。',
+    machine:'E-Commerce 的五台 2 核、约 1 GB 内存、20 GB 硬盘样机。现有摘录未标明测试日期。',
     tables:[
-      table('两端分别探测的往返延迟（约数）',['机房','深圳发起','VPS 发起','深圳发起的末跳丢包'],[
+      table('两端分别探测的往返延迟（约数）',['机房','深圳发起','VPS 发起','去程末跳丢包'],[
         ['洛杉矶 DC9','156 ms','156 ms','0%'],['洛杉矶 DC6','162 ms','156 ms','0%'],
         ['圣何塞','170 ms','165 ms','0%'],['温哥华 DC6','192 ms','187 ms','0%'],['纽约 USNY_8','223 ms','218 ms','0%']
       ]),
@@ -31,7 +87,7 @@ export const samples = {
   },
   unicom:{
     name:'五机房回深圳联通',source:'NodeSeek #939065',method:'NextTrace',
-    machine:'E-Commerce 的五台 VPS 探测同一广东联通目标。原记录未明确测试日期。',
+    machine:'E-Commerce 的五台 VPS 探测同一广东联通目标。现有摘录未标明测试日期。',
     tables:[table('末跳 RTT 与途经网络',['出发机房','途经网络或节点','末跳 RTT'],[
       ['东京 DC1','上海移动 CMI 转广东联通','59.82 ms'],['洛杉矶 DC6','广州 CN2 转联通','168.54 ms'],
       ['圣何塞 SJC5','广州 CN2 转联通','171.14 ms'],['洛杉矶 DC9','上海 AS10099、广州 AS9929','172.69 ms'],
@@ -44,12 +100,12 @@ export const samples = {
   dc9:nq('洛杉矶 DC9 · 两核样机',1105481,'2026-12-04 10:40 CST','AMD EPYC Genoa，2 核、2.0 GB 内存、系统识别磁盘 38G。',
     ['3467.78','6761.17'],[966,1735],[[20.8,26.8],[353,327],[1401,2398],[7915,5835]]),
   dc5:nq('洛杉矶 DC5 · E-Commerce SLA',707928,'2026-04-30 13:03 CST','AMD EPYC Genoa，3 核、2.0 GB 内存、系统识别磁盘 39G。',
-    ['3625.93','10669.17'],null,[[26.6,35.5],[413,372],[2490,2447],[10296,6282]]),
+    ['3625.93','10669.17'],null,[[26.6,35.5],[413,372],[2490,2447],[10296,6282]],'Crystal'),
   sg160:nq('新加坡 SG8 · 六核样机',763580,'2026-06-06 08:57 CST','AMD EPYC Genoa，6 核、7.8 GB 内存、系统识别磁盘 157G。',
     ['4356.30','25333.02'],[1349,7231],[['29.0',42.1],[462,394],[1787,3380],[11432,10449]]),
   megabox:{
     ...nq('洛杉矶 · NODESEEK-MEGABOX-PRO',1153690,'2026-12-24 21:10 CST','限量版样机。AMD EPYC Genoa，2 核、2.0 GB 内存、系统识别磁盘 40G。',
-      ['1456.21','2485.86'],null,[[15.3,22.3],[254,209],[957,1253],[4368,3593]]),
+      ['1456.21','2485.86'],null,[[15.3,22.3],[254,209],[957,1253],[4368,3593]],'Crystal'),
     extra:table('同帖 TCP 大包延迟（ms）',['地区','电信','联通','移动'],[['北京',154,154,201]]),
     caveat:'本次只列能确认的北京方向读数。该限量版不在当前常规产品目录内。'
   },
@@ -96,8 +152,8 @@ export const samples = {
   osaka:{
     name:'西安移动到大阪 · 两种 ICMP 探测',source:'NodeSeek #1070191',when:'2026-11-21 下午',method:'ICMP 往返及逐跳探测',
     machine:'大阪 CN2 GIA，2 核、2 GB 内存、40 GB 硬盘。西安移动家宽，macOS 客户端。',
-    tables:[table('两组独立记录',['测量方法','收到 / 发出','未回复','平均 RTT'],[
-      ['五轮 Ping','1,500 / 1,500','0%','107.9–110.0 ms'],['逐跳第 17 跳','498 / 500','0.4%','111.9 ms']
+    tables:[table('两组独立记录',['测量方法','收到 / 发出','未回复','均值（ms）'],[
+      ['五轮 Ping','1500/1500','0%','107.9–110.0'],['第 17 跳','498/500','0.4%','111.9']
     ]),table('16:32 起逐跳发送，间隔 0.2 秒',['终点最小值','终点平均值','终点最大值'],[['93.1 ms','111.9 ms','184.5 ms']])],
     caveat:'两组发包方式与时间窗口不同。中间节点不回复 ICMP，无法据此判定终点有同样的丢包率。'
   },
@@ -145,8 +201,8 @@ export const samples = {
 };
 
 export const articleSamples = {
-  export:['telecom','unicom'],routes:['telecom','unicom','dc6','dc9'],
-  asia:['hkProbe','hkNight','hkBench','osaka'],sla:['dc5'],singapore:['sgJs','sgSh','sg160'],
+  export:['telecom','unicom'],hangzhou:['hangzhou','zhengzhou'],routes:['telecom','unicom','dc6','dc9'],
+  asia:['henan','hkProbe','hkNight','hkBench','tokyo','osaka'],sla:['dc5'],singapore:['sgJs','sgSh','sg160'],
   basic:['dc2'],dubai:['dubai'],limited:['megabox'],roundup:['hkProbe','dc9Small','minibox']
 };
-export const planSamples = {95:['hkNight','hkBench','hkProbe'],134:['osaka'],165:['dc5'],173:['sgSh'],175:['sg160']};
+export const planSamples = {95:['hkNight','hkBench','hkProbe'],108:['tokyo'],134:['osaka'],165:['dc5'],173:['sgSh'],175:['sg160']};
