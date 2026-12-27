@@ -1,0 +1,37 @@
+---
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="VPS 选购笔记首页"><span class="brand-mark">V</span> VPS 选购笔记</a>
+      <nav aria-label="主导航">
+        <a href="#guide">选购指南</a>
+        <a href="#faq">常见问题</a>
+        <a href="/about/">关于本站</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <div class="footer-inner">
+        <span>独立整理的 VPS 选购与使用笔记</span>
+        <div><a href="/disclosure/">推广披露</a><a href="/about/">关于本站</a></div>
+      </div>
+      <p class="copyright">页面信息可能变化；购买前请以服务商官网条款、套餐页和结账页为准。</p>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","Microsoft YaHei",sans-serif;color:#172033;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.7}a{color:inherit}.topbar{height:72px;padding:0 max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e7ebf2}.brand{text-decoration:none;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#174ea6;color:white;font-size:16px}.topbar nav{display:flex;gap:26px}.topbar nav a,footer a{font-size:14px;text-decoration:none;color:#526078}.topbar nav a:hover,footer a:hover{color:#174ea6}main{max-width:1120px;margin:auto;padding:52px 24px 80px}.hero{display:grid;grid-template-columns:1.35fr .8fr;gap:44px;align-items:center;padding:46px 0 58px}.eyebrow{display:inline-block;color:#174ea6;background:#e8f0ff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:650}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.17;letter-spacing:-.045em;margin:18px 0}.hero p{font-size:17px;color:#59667c;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:700;transition:transform .15s,background .15s}.button:hover{transform:translateY(-1px)}.primary{background:#174ea6;color:#fff;box-shadow:0 5px 14px #174ea626}.primary:hover{background:#103e89}.secondary{background:#fff;border:1px solid #dbe2ec;color:#26354d}.hero-card{background:#fff;border:1px solid #e4e9f1;border-radius:20px;padding:27px;box-shadow:0 16px 44px #2538580b}.hero-card h2{font-size:18px;margin:0 0 16px}.checklist{padding:0;margin:0;list-style:none}.checklist li{display:flex;gap:11px;padding:11px 0;border-top:1px solid #eff2f6;color:#47556c}.check{color:#16845b;font-weight:800}.disclosure{font-size:13px;color:#6a7689;margin-top:16px}.section{padding:48px 0 8px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section h2{font-size:29px;letter-spacing:-.035em;margin:0}.section-heading p{margin:5px 0 0;color:#657187}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid #e5eaf1;border-radius:15px;padding:21px}.card .number{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#174ea6;font-weight:750}.card h3{font-size:18px;margin:7px 0}.card p{margin:0;color:#647188;font-size:14px}.note{background:#eef4ff;border:1px solid #dce8ff;border-radius:14px;padding:18px 20px;color:#40516b;margin-top:20px}.note strong{color:#1c3d73}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fact{padding:19px;background:#fff;border:1px solid #e5eaf1;border-radius:13px}.fact h3{font-size:16px;margin:0 0 5px}.fact p{color:#647188;margin:0;font-size:14px}.faq{border-top:1px solid #e1e7ef}.faq details{padding:17px 2px;border-bottom:1px solid #e1e7ef}.faq summary{cursor:pointer;font-weight:700}.faq details p{color:#5e6b80;margin:10px 0 0}.small-link{color:#174ea6;text-underline-offset:3px}footer{background:#fff;border-top:1px solid #e7ebf2;padding:23px max(24px,calc((100% - 1072px)/2));color:#526078}.footer-inner{display:flex;justify-content:space-between;gap:20px}.footer-inner div{display:flex;gap:20px}.copyright{font-size:12px;color:#8993a3;margin:10px 0 0}.page{max-width:760px;margin:0 auto}.page h1{font-size:40px;line-height:1.2;letter-spacing:-.04em}.page h2{font-size:23px;margin-top:32px}.page p,.page li{color:#526078}.page .updated{font-size:13px;color:#8791a2}.page-box{background:#fff;border:1px solid #e5eaf1;border-radius:16px;padding:28px;margin-top:22px}
+  @media(max-width:720px){.topbar{height:62px;padding:0 18px}.topbar nav{gap:13px}.topbar nav a{font-size:12px}.brand{font-size:14px}.hero{grid-template-columns:1fr;padding:34px 0;gap:25px}.hero h1{font-size:39px}.hero p{font-size:16px}.cards{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.section{padding-top:36px}.section-heading{display:block}.footer-inner{display:block}.footer-inner div{margin-top:9px}.page h1{font-size:34px}}
+</style>

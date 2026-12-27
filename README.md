@@ -1,0 +1,32 @@
+# VPS 选购笔记
+
+基于 Astro 的中文静态站，部署在 Nginx：<https://bwh.wmzhj.com>
+
+## 本地构建
+
+需要 Node.js 24 或兼容的 LTS 版本。
+
+```sh
+npm ci
+npm run build
+```
+
+构建结果在 `dist/`。当前服务器的站点目录是 `/var/www/bwh-aff-site`，Nginx 配置位于 `/etc/nginx/sites-available/bwh-aff-site`。
+
+在服务器更新内容后可运行：
+
+```sh
+npm ci
+npm run build
+cp -a dist/. /var/www/bwh-aff-site/
+```
+
+## 编辑内容
+
+- 首页：`src/pages/index.astro`
+- 页面布局和样式：`src/layouts/Base.astro`
+- 关于页：`src/pages/about.astro`
+- 推广披露：`src/pages/disclosure.astro`
+- 站点规范域名：`astro.config.mjs`
+
+套餐价格、库存和服务条件会变化，发布前应核对官方信息。推广链接和披露文案也应保持准确。

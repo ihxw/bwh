@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+const affiliateUrl = 'https://bwh88.net/aff.php?aff=76333';
+---
+<Base title="搬瓦工 VPS 选购指南｜套餐、机房与购买前检查" description="独立整理搬瓦工 VPS 选购思路、机房与套餐核对事项，以及购买前应了解的自主管理要求。">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">独立 VPS 选购笔记</span>
+      <h1>先弄清需求，<br />再挑一台 VPS</h1>
+      <p>整理套餐核对方法、机房选择思路和购买前的注意事项。价格、库存与可用地区会变化，最终请以服务商当前页面为准。</p>
+      <div class="actions">
+        <a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">查看官方套餐 ↗</a>
+        <a class="button secondary" href="#guide">阅读选购指南</a>
+      </div>
+      <p class="disclosure">本站含推广链接。通过链接购买可能为本站带来佣金，你支付的价格不因此增加。</p>
+    </div>
+    <aside class="hero-card">
+      <h2>购买前先确认这 4 件事</h2>
+      <ul class="checklist">
+        <li><span class="check">✓</span><span>用途需要多少 CPU、内存和磁盘</span></li>
+        <li><span class="check">✓</span><span>月流量与网络线路是否适合你的地区</span></li>
+        <li><span class="check">✓</span><span>你能否自行维护 Linux 系统与应用</span></li>
+        <li><span class="check">✓</span><span>结账页的价格、续费周期和退款条件</span></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="section-heading"><div><h2>怎么选一台合适的 VPS</h2><p>先从实际用途出发，再比较参数和成本。</p></div></div>
+    <div class="cards">
+      <article class="card"><span class="number">01 / 用途</span><h3>明确要运行什么</h3><p>个人网站、开发测试、代理或其他服务，对内存、带宽和系统配置的要求不同。先列出应用及其最低资源需求。</p></article>
+      <article class="card"><span class="number">02 / 线路</span><h3>按访问者位置选机房</h3><p>地理距离只是参考。网络线路、运营商互联和高峰期表现都会影响体验；下单前查看近期实测并确认迁移规则。</p></article>
+      <article class="card"><span class="number">03 / 成本</span><h3>比较完整账单</h3><p>核对计费周期、续费价格、流量额度和退款条件。促销库存及套餐金额可能变化，以官方下单页展示为准。</p></article>
+    </div>
+    <div class="note"><strong>管理方式提醒：</strong>VPS 是自主管理型服务。你通常需要自行安装系统软件、维护安全更新、配置备份并排查应用问题。购买前先阅读<a class="small-link" href="https://bwh88.net/terms-of-service" target="_blank" rel="noopener">官方服务条款</a>。</div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><h2>查看套餐时重点核对</h2><p>不要只看首期价格，也要看资源和服务条件是否匹配。</p></div></div>
+    <div class="facts">
+      <div class="fact"><h3>计算资源</h3><p>确认 CPU 核数、内存和存储空间；留出系统与应用升级所需余量。</p></div>
+      <div class="fact"><h3>流量和端口</h3><p>查看月流量额度、链路速度以及流量耗尽后的处理方式。</p></div>
+      <div class="fact"><h3>可用地区</h3><p>核对具体机房是否有货，以及购买后能否迁移、迁移是否收费。</p></div>
+      <div class="fact"><h3>服务条款</h3><p>了解退款期限、支持范围和允许用途；以官网当时有效的条款为准。</p></div>
+    </div>
+    <div class="actions"><a class="button primary" href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往官方页面查看实时信息 ↗</a></div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-heading"><div><h2>常见问题</h2></div></div>
+    <div class="faq">
+      <details><summary>这是不是搬瓦工官方网站？</summary><p>不是。这是独立整理的选购笔记，与服务商没有官方代表关系。站内按钮会打开服务商页面。</p></details>
+      <details><summary>套餐价格和库存会一直一样吗？</summary><p>不会。套餐价格、库存、地区和促销可能调整，请在购买前重新核对官方页面及结账信息。</p></details>
+      <details><summary>买了 VPS 后有人帮忙管理吗？</summary><p>服务支持范围以官方条款为准。VPS 通常需要用户自行管理操作系统和部署的软件；如果不熟悉 Linux 运维，建议先评估学习成本或选择托管服务。</p></details>
+      <details><summary>点击推广链接会增加购买价格吗？</summary><p>本站可能从符合条件的购买中获得推广佣金。本站不加收费用，具体订单金额由官方结账页面显示。</p></details>
+    </div>
+  </section>
+</Base>
