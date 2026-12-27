@@ -54,14 +54,14 @@ export const samples = {
     caveat:'相同机房到不同运营商的回程差异可能比跨城市更大。客户在海外时还需观察买家端。'
   },
   tokyo:{
-    name:'东京 JPTYO_8 · 香港 40G 迁入',source:'StockVPS',when:'2026-04-30 23:36 PDT',method:'YABS',
+    name:'东京 JPTYO_8 · 香港 40G 迁入',label:'东京迁入样机',source:'StockVPS',when:'2026-04-30 23:36 PDT',method:'YABS',
     machine:'香港 CN2 GIA 套餐迁入日本东京后的样机，AMD EPYC Genoa，2 核、2.0 GiB 内存、39.3 GiB 磁盘，Debian 12。',
     tables:[scores([['Geekbench 5',1017,2028],['Geekbench 6',1340,2420]]),
       yabs(['131.73 MB/s','1.23 GB/s','2.15 GB/s','2.63 GB/s'],['132.07 MB/s','1.24 GB/s','2.27 GB/s','2.81 GB/s'])],
     caveat:'这是迁入东京后的硬件结果。不能据此推断新购东京款的硬件、迁移权限或晚高峰带宽。'
   },
   henan:{
-    name:'河南三网与三个 Ultra 机房',source:'NodeSeek #715179',method:'网络质量报告、Sysbench',
+    name:'河南三网与三个 Ultra 机房',label:'河南三网',source:'NodeSeek #715179',method:'网络质量报告、Sysbench',
     machine:'临时 Ultra 样机依次测试香港、东京和大阪。报告提供河南三网大致延迟区间，摘录未明确日期。',
     tables:[table('河南地区观测范围和同帖多核跑分',['机房','大致 RTT','Sysbench 多核'],[
       ['香港','40–50 ms',6651],['东京','70–90 ms',3184],['大阪','80–105 ms',8011]
@@ -127,7 +127,7 @@ export const samples = {
     caveat:'这些节点测的是跨地区链路，没有测到阿联酋买家访问本地商店的时间。'
   },
   hkProbe:{
-    name:'香港 HKHK_8 · 三网探针',source:'VPS.app',when:'2026-05-04',method:'Ping、YABS',
+    name:'香港 HKHK_8 · 三网探针',label:'香港三网 Ping',source:'VPS.app',when:'2026-05-04',method:'Ping、YABS',
     machine:'AMD EPYC Genoa，2 核、2 GiB 内存、40 GB 磁盘。使用超过 80 个探测点。',
     tables:[table('各组探针往返时间（ms）',['探针','最小','平均','最大'],[
       ['联通',9,38.7,72],['电信',9,46.6,86],['移动',42,'57.0',92],['全部',2,46.2,92]
@@ -135,7 +135,7 @@ export const samples = {
     caveat:'全部探针中的最小值来自香港本地。少量移动探针超时，均值不能代表每个省份。'
   },
   hkNight:{
-    name:'香港 40G · 晚高峰单连接',source:'NodeSeek #615014',method:'Ping 与单连接吞吐测试',
+    name:'香港 40G · 晚高峰单连接',label:'香港晚高峰',source:'NodeSeek #615014',method:'Ping 与单连接吞吐测试',
     machine:'香港 HKHK_8，40 GB 硬盘、500 GB 月流量。摘录未标明具体日期。',
     tables:[table('原报告接收端记录',['时长','接收数据量','平均速率','发送端重传'],[
       ['30 秒','1.12 GBytes','321 Mbps','45,454'],['60 秒','2.64 GBytes','377 Mbps','131,425'],['60 秒','1.25 GBytes','179 Mbps','97,643']
@@ -143,7 +143,7 @@ export const samples = {
     caveat:'三轮输出没有逐条注明运营商。正文中的电信和联通、移动速率区间来自发帖者多日观察，不能直接分配给表中三行。'
   },
   hkBench:{
-    name:'香港 Ultra · 商家提供的 40G 样机',source:'NodeSeek #711928',when:'2026-04-30 PDT',method:'YABS',
+    name:'香港 Ultra · 商家提供的 40G 样机',label:'香港 YABS 跑分',source:'NodeSeek #711928',when:'2026-04-30 PDT',method:'YABS',
     machine:'香港 HKHK_8 部分，AMD EPYC Genoa，2 核、2.0 GiB 内存、系统可见 39.3 GiB 磁盘。',
     tables:[scores([['Geekbench 5',1013,1869],['Geekbench 6',1346,2394]]),
       yabs(['195.77 MB/s','1.91 GB/s','4.37 GB/s','4.92 GB/s'],['196.29 MB/s','1.92 GB/s','4.60 GB/s','5.25 GB/s'])],

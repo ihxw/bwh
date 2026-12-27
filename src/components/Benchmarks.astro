@@ -10,13 +10,16 @@ const reports=ids.map(id=>samples[id]);
       <span>
         <strong class="closed" data-no-markdown>点击查看测试脚本详细结果</strong>
         <strong class="opened" data-no-markdown>点击收起测试脚本详细结果</strong>
-        <span class="summary-note">{reports.length} 份公开记录 · {label||reports.map(r=>r.name.split(' · ')[0]).join(' / ')}</span>
+        <span class="summary-note">{reports.length} 份公开记录 · {label||reports.map(r=>r.label||r.name.split(' · ')[0]).join(' / ')}</span>
       </span>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
     </summary>
     <div class="reports">
       <h2>测试脚本详细结果</h2>
       <p class="scope">下表按公开记录整理，保留可核实的字段和单位。每组仅代表当时的样机和网络，本站未复测。</p>
+      {reports.length>1&&<div class="jump" data-no-markdown>
+        {reports.map((r,i)=><a href={'#sample-'+ids[i]}>{i+1}. {r.label||r.name.split(' · ')[0]}</a>)}
+      </div>}
       {reports.map((r,i)=><div class="report" id={'sample-'+ids[i]}>
         <h3>{r.name}</h3>
         <p class="source">{[r.source,r.when,r.method].filter(Boolean).join(' · ')}</p>
@@ -30,10 +33,26 @@ const reports=ids.map(id=>samples[id]);
         </div>)}
         {r.caveat&&<p class="scope">{r.caveat}</p>}
       </div>)}
-      <a data-no-markdown href="#results">回到折叠栏 ↑</a>
+      <div class="report-end" data-no-markdown>
+        <a href="#results">回到结果顶部 ↑</a>
+        <button type="button" class="btn light" hidden>收起并继续阅读 ↓</button>
+      </div>
     </div>
   </details>
 }
+<script>
+ const results=document.querySelector<HTMLDetailsElement>('details.benchmarks');
+ const close=results?.querySelector<HTMLButtonElement>('.report-end button');
+ if(results && close){
+   close.hidden=false;
+   close.addEventListener('click',()=>{
+    results.open=false;
+    if(location.hash.startsWith('#sample-'))history.replaceState(history.state,'','#results');
+    results.querySelector('summary')?.focus({preventScroll:true});
+    results.scrollIntoView({block:'start'});
+   });
+ }
+</script>
 <style>
  .benchmarks{border:1px solid #adc6fc;background:#fff;border-radius:14px;padding:0;margin:20px 0;box-shadow:0 3px 8px #284ce40a;scroll-margin-top:16px;overflow-wrap:anywhere}
  summary{list-style:none;display:flex;align-items:center;padding:17px 18px;gap:14px;border-radius:13px;background:linear-gradient(102deg,#143bb4,#245ae2);color:white}
@@ -50,6 +69,12 @@ const reports=ids.map(id=>samples[id]);
  [open] svg{transform:rotate(180deg)}
  .reports{padding:20px 22px}
  .reports h2{margin:0;font-size:22px}
+ .jump,.report-end{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+ .jump{margin:14px 0}
+ .jump a{background:var(--ice);padding:6px 10px;border-radius:7px;font-weight:600}
+ .report-end{justify-content:space-between}
+ .report-end .btn{font-size:14px;padding:9px 12px}
+ .report:target h3{color:var(--blue)}
  .report{border-top:1px solid var(--line);margin:18px 0;padding-top:8px;scroll-margin-top:10px}
  .reports p{margin:7px 0;font-size:15px;line-height:1.75}
  .reports .source{font-size:13px;font-weight:600;color:var(--blue)}
@@ -66,6 +91,7 @@ const reports=ids.map(id=>samples[id]);
   .report h3{font-size:18px}
   summary{padding:14px 12px;gap:10px}
   summary strong{font-size:16px}
+  .jump a,.report-end a,.report-end .btn{font-size:13px}
   .terminal{font-size:15px;width:29px;height:29px}
   .summary-note{font-size:12px}
   .tablebox table{font-size:13px}
