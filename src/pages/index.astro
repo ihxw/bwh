@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Export from '../components/Export.astro';
 import Match from '../components/Match.astro';
 import Network from '../components/Network.astro';
 import Reading from '../components/Reading.astro';
@@ -7,40 +8,44 @@ import Buy from '../components/Buy.astro';
 import {articles} from '../data/articles';
 import {plans,getPlan,updated,path,money,cycles,ram,traffic,locations} from '../data/plans';
 const picks=[
- [45,'省钱建站','适合个人博客和海外站点，支持半年付和年付。'],
- [88,'国内访问','优先比较洛杉矶 DC6、DC9，还可选东京和大阪。'],
- [134,'日本低延迟','关西业务可按月试用，关注移动晚高峰表现。'],
- [165,'企业应用','洛杉矶 DC5，提供 99.99% 月度 SLA。']
+ [45,'外贸展示站','面向欧美采购商，展示产品目录、接收询盘。优先选靠近买家的机房。'],
+ [88,'国内运营 · 北美获客','国内团队经常上架、改价，优先比较洛杉矶 DC6、DC9 的三网优化线路。'],
+ [89,'跨境商城','4 GB 内存给商品搜索和数据库留出空间。可月付，适合先跑一轮广告。'],
+ [165,'订单与库存系统','洛杉矶 DC5 提供 99.99% 月度 SLA，适合有持续计算任务的业务。']
 ];
 ---
-<Base title="BWH 搬瓦工 VPS 选购指南｜套餐价格对比与 NodeSeek 机房评测" description="按预算、用途、机房比较搬瓦工 Basic、CN2 GIA-E、SLA、Ultra 和迪拜套餐，查看社区实测与购买建议。">
+<Base title="搬瓦工 BWH VPS 外贸建站指南｜跨境电商独立站、CN2 GIA 线路与价格对比" description="中国外贸团队如何兼顾海外买家访问与国内运营？比较搬瓦工各系列价格、三网线路、KiwiVM 自动备份、快照和工单服务。">
   <div class="lead"><div class="wrap hero">
     <div>
-      <small><i></i> 独立选购指南　/　{updated} 价格快照（北京时间）</small>
-      <h1>搬瓦工 <em>VPS</em> 怎么选？</h1>
-      <p>从 {plans.length} 款套餐、{Object.keys(locations).length} 个机房里，按预算和访客地区挑选。<br/>结合 NodeSeek 社区实测，看看哪条线路更适合你。</p>
-      <div class="actions"><a class="btn" href="/plans/">对比全部套餐　→</a><a class="btn light" href="#budget">按预算推荐</a></div>
+      <small><i></i> BWH 独立选购指南　/　{updated} 北京时间</small>
+      <h1>外贸独立站出海<br/>怎么选<em>搬瓦工 VPS</em>？</h1>
+      <p>海外买家打开商品页，国内团队上架、查单、回询盘。<br/>从 {Object.keys(locations).length} 个机房里选线路，按实际业务算一年的服务器费用。</p>
+      <div class="actions"><a class="btn" href="#guide">按业务选套餐　↓</a><a class="btn light" href="#markets">按目标市场选机房</a></div>
     </div><Network/>
   </div></div>
   <div class="wrap">
     <section id="guide">
-      <div class="split"><h2>按用途选套餐</h2><a href="/plans/">全部 {plans.length} 款 →</a></div>
+      <div class="split"><h2>按外贸业务选套餐</h2><a href="/plans/">全部 {plans.length} 款 →</a></div>
       <div class="picks">{picks.map(([id,label,brief])=>{
         const p=getPlan(id), m=id===45?12:p.first;
         return <article class:list={['pick',{chosen:id===88}]}>
           <small>{label}</small><h3><a href={path(p)}>{p.title}</a></h3>
           <div class="price">{money(p.prices[m])}<span> / {cycles[m]}</span></div>
+          {p.prices[12] && <div class="annual">{m===12?"按年付款":"年付 "+money(p.prices[12])} · 月均 {money(p.prices[12]/12)}</div>}
           <p class="spec">{p.cpu} 核　{ram(p)} 内存　{traffic(p.traffic)} / 月</p>
           <p>{brief}</p>
           <div class="split"><Buy plan={p} label="官网购买" subtle={id!==88}/><a href={path(p)}>看点评 →</a></div>
         </article>
       })}</div>
       <p class="fine">价格为美元，按所示周期一次支付。官网购买为推广链接，本站可能获得佣金。请在购物车确认机房、周期与库存。</p>
-      <div class="shortcuts"><b>更多需求</b>{[['只看月付','cycle=1'],['香港','group=HK_8'],['东京','dc=JPTY_8'],['新加坡','group=SG_8'],['荷兰','dc=EUNL_1'],['迪拜','dc=AEDXB_1'],['大流量','transfer=10000']].map(([name,q])=><a href={'/plans/?'+q}>{name} ↗</a>)}</div>
+      <div class="shortcuts"><a href="#budget">按预算推荐 ↓</a>{[['只看月付','cycle=1'],['香港','group=HK_8'],['东京','dc=JPTY_8'],['新加坡','group=SG_8'],['荷兰','dc=EUNL_1'],['迪拜','dc=AEDXB_1'],['大流量','transfer=10000']].map(([name,q])=><a href={'/plans/?'+q}>{name} ↗</a>)}</div>
     </section>
+    <Export/>
     <Match/>
-    <section><div class="split"><h2>机房实测与选购攻略</h2><a href="/articles/">全部文章 →</a></div><Reading list={articles.slice(0,6)}/></section>
+    <section><div class="split"><h2>出海攻略与机房实测</h2><a href="/articles/">全部文章 →</a></div><Reading list={articles.slice(0,6)}/></section>
     <section id="faq"><h2>购买前常见问题</h2>
+      <details><summary>海外客户访问和国内运营，先照顾哪一边？</summary><p>商品页、询盘和结账直接影响客户体验，先从主要买家所在地区找机房。国内同事频繁操作后台时，再对比当地晚高峰的联通、移动或电信线路。<a href="/articles/bwh-export/">查看外贸选型案例</a>。</p></details>
+      <details><summary>快照能自动保住每一笔新订单吗？</summary><p>自动备份按服务商周期生成，手动快照适合保留发布前的状态。两次备份之间的新订单要单独保护。建议将数据库备份放到独立位置，并定期演练恢复。</p></details>
       <details><summary>只想花一个月的钱试线路，选哪款？</summary><p>打开<a href="/plans/?cycle=1">月付列表</a>。40G 基础款和 40G 电商款都没有月付，80G 反而能单月购买。注意续费前后的总成本。</p></details>
       <details><summary>点击购买后能直接选好机房吗？</summary><p>按钮按产品编号进入 BWH。请在购物车重新选择机房和付款周期，特别注意东京 DC1 和东京 DC8 属于不同系列。若产品缺货或跳回首页，请重新核对套餐名称。</p></details>
       <details><summary>30 天内一定能退款吗？</summary><p>退款有条件，包括新订单不超过 30 天、月流量使用低于 10%、账户及 IP 状态符合要求等。退款会终止账户下所有服务并删除数据和快照，先做好异地备份。详见<a href="https://bwh88.net/terms-of-service">官方条款</a>。</p></details>

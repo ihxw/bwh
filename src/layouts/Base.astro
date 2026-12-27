@@ -23,6 +23,7 @@ const canonical = new URL(Astro.url.pathname,Astro.site);
     <a class="brand" href="/"><img src="/favicon.svg" width="35" height="35" alt=""/>BWH <span>VPS 指南</span></a>
     <nav aria-label="主导航">
       <a href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>首页</a>
+      <a href="/#markets">外贸选线</a>
       <a href="/plans/" aria-current={Astro.url.pathname.startsWith('/plans/')?'page':undefined}>套餐对比</a>
       <a href="/articles/" aria-current={Astro.url.pathname.startsWith('/articles/')?'page':undefined}>实测与攻略</a>
       <a href="/#faq">常见问题</a>

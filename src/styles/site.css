@@ -148,3 +148,21 @@ dialog td:not(:first-child){min-width:172px}
  .list .actions{justify-content:space-between;gap:8px}
  .hero br{display:none}
 }
+
+.annual{font-size:13px;font-weight:600;color:#116e5b;margin-top:5px;grid-column:1/-1}
+.hero h1{font-size:clamp(33px,3.75vw,52px)}
+.hero p{font-size:16px}
+.page blockquote{margin:22px 0;border-left:4px solid #537ae8;padding:4px 22px;background:#eef3fc}
+.page blockquote p{font-size:15px}
+@media(max-width:780px){
+ .bar nav{gap:4px}
+ .bar nav a{font-size:clamp(11px,3.4vw,14px)}
+ .hero h1 br{display:block}
+ .hero p{font-size:15px}
+}
+@media(max-width:420px){
+ .hero .actions{gap:8px}
+ .hero .actions a{font-size:13px;padding:10px}
+ .pick h3{font-size:18px}
+ .price{font-size:21px}
+}

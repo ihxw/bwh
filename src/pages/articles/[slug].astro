@@ -18,8 +18,17 @@ const next=articles[(articles.indexOf(articles.find(v=>v.key===a.key))+1)%articl
  <article class="page">
   <a href="/articles/">全部攻略</a>　/　<small>{a.tag}</small>
   <h1>{a.title}</h1>
-  <p class="updated">整理于 2026-12-27（北京时间） · 价格快照 {updated} · 测试数据来自第三方公开记录</p>
+  <p class="updated">整理于 2026-12-27（北京时间） · 价格快照 {updated} {a.key==='operations'?'· 自管 VPS 操作建议':'· 测试数据来自第三方公开记录'}</p>
   <Content/>
+  {a.key==='export'&&<>
+   <h2>同样做一年，线路和配置各要多花多少？</h2>
+   <table><thead><tr><th>方案</th><th>年付</th><th>短周期付满一年</th></tr></thead><tbody>
+    {[45,88,89,165].map(id=>{const v=getPlan(id);return <tr><td><a href={path(v)}>{v.title}</a></td><td>{cost(id,12)}</td><td>{money(v.prices[v.first]*12/v.first)}</td></tr>})}
+   </tbody></table>
+   <p>Basic 40G 和电商 40G 的核心数、内存和月流量相同。电商款年付多 {extra(88,45,12)}，换来更多机房选择和 2.5 Gbps 标称端口。电商款从 40G 升到 80G 一年再多 {extra(89,88,12)}，主要增加内存和存储。两项差价可以分开判断。</p>
+   <p>如果每笔成交可贡献 50 美元毛利，线路升级每年需要多带来 {Math.ceil((getPlan(88).prices[12]-getPlan(45).prices[12])/5000)} 笔成交才能覆盖这笔差价。这个算例用于设置投入门槛，实际收益需要用询盘和成交记录评估。</p>
+   <p class="updated">短周期按每款收录的最短周期连续支付计算。仅含 VPS 租金，不含域名、运维、税费或第三方服务。</p>
+  </>}
   {a.key==='basic'&&<>
     <h2>五档的年付成本</h2>
     <table><thead><tr><th>配置</th><th>内存</th><th>月流量</th><th>年付</th></tr></thead><tbody>
